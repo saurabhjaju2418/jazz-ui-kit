@@ -19,7 +19,7 @@ test("all 7 animated logins exported, re-exported, catalogued (182 total)", () =
   assert.equal(catalogue.components.length, 182);
 });
 test("each pattern's signature animation exists", () => {
-  assert.ok(src.includes("jk-la-fingerprint") && css.includes("--jk-la-draw"));
+  assert.ok(src.includes("jk-la-fingerprint") && src.includes("strokeDashoffset") && vanilla.includes("jk-la-fingerprint path"));
   assert.ok(src.includes("passwordStrength") && css.includes("jk-la-morph-button"));
   assert.ok(css.includes("jk-la-torch-wrap") && css.includes("--jk-la-x"));
   assert.ok(src.includes("jk-la-lamp__cord") && src.includes("aria-pressed={lit}"));

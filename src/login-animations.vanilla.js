@@ -36,7 +36,13 @@
     if (otpInputs.length) {
       var syncOtp = function () {
         var filled = otpInputs.filter(function (i) { return i.value; }).length;
-        root.style.setProperty("--jk-la-draw", String(filled / otpInputs.length));
+        var ridges = root.querySelectorAll(".jk-la-fingerprint path");
+        ridges.forEach(function (path, i) {
+          var local = Math.max(0, Math.min(1,
+            filled - (i * otpInputs.length) / ridges.length));
+          path.style.strokeDashoffset = String(100 - local * 100);
+          path.style.opacity = local > 0 ? "1" : "0.18";
+        });
         if (submitBtn) submitBtn.disabled = filled < otpInputs.length;
       };
       otpInputs.forEach(function (input, i) {
