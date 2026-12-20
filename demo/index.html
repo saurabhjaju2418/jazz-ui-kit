@@ -153,6 +153,7 @@ margin-inline:auto;background:var(--jk-reading);border-radius:var(--jk-radius-pi
 <link rel="stylesheet" href="../src/themes.css">
 <link rel="stylesheet" href="../src/components.css">
 <link rel="stylesheet" href="../src/variants.css">
+<link rel="stylesheet" href="../src/aurora.css">
 
 <style>
 /* Demo-only layout (prefix: demo-). Uses kit tokens with safe fallbacks. */
@@ -1133,6 +1134,44 @@ console.log(JazzIcons.names().length); // 160</code></pre>
         <div class="jk-reveal jk-reveal--fade"><div class="jk-card"><h3 class="jk-card__title">Fade</h3><p class="jk-muted">Reveal preset</p></div></div>
         <div class="jk-reveal jk-reveal--slide-up" style="animation-delay:120ms"><div class="jk-card"><h3 class="jk-card__title">Slide up</h3><p class="jk-muted">Stagger delay</p></div></div>
         <div class="jk-reveal jk-reveal--scale" style="animation-delay:240ms"><div class="jk-hover-lift"><div class="jk-card"><h3 class="jk-card__title">Scale + HoverLift</h3><p class="jk-muted">Hover me</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="demo-section" id="aurora-login" aria-labelledby="aurora-login-h">
+    <h2 id="aurora-login-h">Aurora Login</h2>
+    <p>A living aurora behind glass. Typing pulses the light, a wrong
+      password brings a red storm + shake, the correct one floods the
+      scene and assembles the welcome word. Demo password:
+      <strong>aurora</strong> (dummy data). Reduced-motion gets a still scene.</p>
+    <div class="jk-aurora jk-aurora--idle" data-jk-aurora data-demo-password="aurora" data-aurora-state="idle">
+      <canvas class="jk-aurora__canvas" aria-hidden="true"></canvas>
+      <span class="jk-aurora__veil" aria-hidden="true"></span>
+      <div class="jk-aurora__content">
+        <section class="jk-aurora-login" aria-label="Aurora sign in demo">
+          <div class="jk-aurora-card">
+            <div class="jk-login-brand">Jazz</div>
+            <div data-jk-aurora-welcome data-word="Welcome" hidden>
+              <div class="jk-aurora-welcome" role="status"><h2 aria-label="Welcome"></h2>
+              <p class="jk-muted">Sign in under the aurora.</p></div>
+            </div>
+            <form data-jk-aurora-form novalidate>
+              <h2>Welcome back</h2>
+              <p class="jk-muted">Sign in under the aurora.</p>
+              <div class="jk-field"><label for="aurora-email">Email</label>
+                <input class="jk-input" id="aurora-email" name="email" type="email"
+                  autocomplete="email" placeholder="name@example.com"></div>
+              <div class="jk-field"><label for="aurora-password">Password</label>
+                <input class="jk-input" id="aurora-password" name="password" type="password"
+                  autocomplete="current-password" aria-describedby="aurora-hint aurora-error">
+                <span class="jk-hint" id="aurora-hint">Demo only — password is “aurora”.</span>
+                <span class="jk-error" id="aurora-error" data-jk-aurora-error role="alert" hidden>
+                  That password did not match. Check it and try again.</span></div>
+              <button class="jk-button jk-button--primary jk-button--block" type="submit">Sign in</button>
+            </form>
+          </div>
+        </section>
       </div>
     </div>
   </section>
@@ -2269,5 +2308,6 @@ renderI18n();
     burger.textContent=open?"\u2715":"\u2630";});
 })();
 </script>
+<script src="../src/aurora.vanilla.js"></script>
 </body>
 </html>

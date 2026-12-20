@@ -1,0 +1,72 @@
+/* Jazz UI Kit — Aurora Login styles (original).
+   Load AFTER tokens.css + themes.css + components.css + variants.css.
+   Canvas ribbons do the living part; this file is the scene, the CSS
+   fallback, the glass card, shake and split-text welcome.
+   Reduced motion / transparency: still gradient, no shake, instant text. */
+
+.jk-aurora { position: relative; overflow: hidden; isolation: isolate;
+  border-radius: var(--jk-radius-shell); color: var(--jk-text);
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(34, 211, 238, .28), transparent 60%),
+    radial-gradient(90% 70% at 85% 10%, rgba(167, 139, 250, .30), transparent 55%),
+    radial-gradient(80% 60% at 10% 20%, rgba(52, 211, 153, .22), transparent 55%),
+    linear-gradient(180deg, #070b1a, #0b1026 55%, #070812); }
+.jk-aurora--error { background:
+    radial-gradient(120% 90% at 50% -10%, rgba(239, 68, 68, .38), transparent 60%),
+    radial-gradient(90% 70% at 85% 10%, rgba(249, 115, 22, .30), transparent 55%),
+    linear-gradient(180deg, #1a0707, #260b0b 55%, #120707); }
+.jk-aurora--success { background:
+    radial-gradient(130% 100% at 50% -10%, rgba(52, 211, 153, .45), transparent 65%),
+    radial-gradient(100% 80% at 85% 10%, rgba(34, 211, 238, .40), transparent 60%),
+    radial-gradient(90% 70% at 10% 20%, rgba(250, 204, 21, .28), transparent 55%),
+    linear-gradient(180deg, #071a12, #0b2618 55%, #07120c); }
+.jk-aurora__canvas { position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; }
+.jk-aurora--still .jk-aurora__canvas { display: none; }
+.jk-aurora__veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .35)); }
+.jk-aurora__content { position: relative; z-index: 1; }
+
+.jk-aurora-login { display: grid; place-items: center;
+  padding: var(--jk-space-6) var(--jk-space-4); min-height: 560px; }
+.jk-aurora-card { width: min(440px, 100%); display: grid; gap: var(--jk-space-3);
+  background: var(--jk-reading); color: var(--jk-text);
+  border: 1px solid var(--jk-border); border-radius: var(--jk-radius-shell);
+  padding: var(--jk-space-6);
+  box-shadow: var(--jk-specular), var(--jk-inner-shadow), var(--jk-shadow);
+  -webkit-backdrop-filter: blur(var(--jk-blur-reading)) saturate(var(--jk-saturate));
+  backdrop-filter: blur(var(--jk-blur-reading)) saturate(var(--jk-saturate)); }
+.jk-aurora-card h2 { margin: 0; }
+.jk-aurora-card form { display: grid; gap: var(--jk-space-3); }
+
+@keyframes jk-aurora-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+.jk-aurora-card--shake { animation: jk-aurora-shake 450ms ease-out;
+  border-color: var(--jk-danger); }
+
+.jk-aurora-welcome { text-align: center; display: grid; gap: var(--jk-space-2);
+  padding-block: var(--jk-space-5); }
+.jk-aurora-welcome h2 { font-size: var(--jk-text-3xl, 2.25rem); letter-spacing: .02em; }
+.jk-aurora-welcome h2 span { display: inline-block; opacity: 0;
+  animation: jk-aurora-letter 500ms cubic-bezier(.22, .8, .32, 1) forwards; }
+@keyframes jk-aurora-letter {
+  from { opacity: 0; transform: translateY(18px) scale(.85); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 560px) {
+  .jk-aurora-login { min-height: 480px; padding: var(--jk-space-4); }
+  .jk-aurora-card { padding: var(--jk-space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jk-aurora-card--shake { animation: none; }
+  .jk-aurora-welcome h2 span { animation: none; opacity: 1; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .jk-aurora-card { background: var(--jk-solid);
+    -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

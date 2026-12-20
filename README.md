@@ -2,13 +2,13 @@
 
 # Jazz UI Kit
 
-### Liquid-glass design system for the web — 163 components, 44 themes, 22 languages, one AI command
+### Liquid-glass design system for the web — 165 components, 44 themes, 22 languages, one AI command
 
 **React + TypeScript and vanilla CSS · zero runtime dependencies · accessible by default**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](./package.json)
-[![Components](https://img.shields.io/badge/components-163-8b5cf6.svg)](#component-inventory-163-implemented)
+[![Components](https://img.shields.io/badge/components-165-8b5cf6.svg)](#component-inventory-165-implemented)
 [![Themes](https://img.shields.io/badge/themes-44-9333ea.svg)](#themes)
 [![Icons](https://img.shields.io/badge/icons-160%20original-0ea5e9.svg)](#icons)
 [![i18n](https://img.shields.io/badge/i18n-22%20languages%20(RTL)-f59e0b.svg)](#internationalisation)
@@ -42,7 +42,7 @@ server-rendered page, and a single self-contained HTML file.
 
 | Feature | What's included |
 |---|---|
-| Components | **163 implemented** — 111 core + 52 login/theme/dashboard/header/footer/sidebar/navbar/breadcrumb variants |
+| Components | **165 implemented** — 111 core + 52 login/theme/dashboard/header/footer/sidebar/navbar/breadcrumb variants |
 | Icons | **160 original** SVG icons, 24×24, 1.75px stroke |
 | Themes | **44 themes** — 14 gem, 10 material, 20 scene; ThemePicker on every website |
 | Modes | Dark / Day / System, preserved user choice |
@@ -72,7 +72,7 @@ server-rendered page, and a single self-contained HTML file.
   theme pickers (list/dock/floating/preview/switcher), dashboard widgets,
   header, footer, sidebar, navbar, breadcrumbs + animation presets.
   See [docs/variants.md](./docs/variants.md).
-- **Honest status** — 163 components are implemented in `src/` (111 core in
+- **Honest status** — 165 components are implemented in `src/` (111 core in
   `src/components.tsx` + 52 variants in `src/variants.tsx`, React + `jk-*`
   CSS classes; Glass* aliases not counted). Nothing is dressed up as
   shipped when it is not.
@@ -259,14 +259,14 @@ Take only the components your site needs — not the whole kit:
 
 Full guide: [`docs/pick-what-you-need.md`](docs/pick-what-you-need.md).
 
-## Component inventory (163 implemented)
+## Component inventory (165 implemented)
 
 **How to read the Status column — this is the honest part:**
 
 - **✅ Implemented** — in `src/`: a React export from `src/index.ts`
   (components in `src/components.tsx`) with matching `jk-*` CSS classes in
-  `src/components.css` / `src/variants.css` for vanilla use. 163 exported
-  component functions (111 core + 52 variants),
+  `src/components.css` / `src/variants.css` for vanilla use. 165 exported
+  component functions (111 core + 52 variants + 2 aurora),
   plus 9 `Glass*` aliases (`GlassShell`, `GlassCard`, `GlassButton`, …)
   for liquid-glass-ui compatibility — aliases are **not** counted.
 - The previously documented-only patterns (password, OTP, date/time,
@@ -438,6 +438,8 @@ Full guide: [`docs/pick-what-you-need.md`](docs/pick-what-you-need.md).
 | 161 | BreadcrumbDropdown | Breadcrumbs variant | ✅ Implemented |
 | 162 | BreadcrumbSteps | Breadcrumbs variant | ✅ Implemented |
 | 163 | BreadcrumbBack | Breadcrumbs variant | ✅ Implemented |
+| 164 | AuroraBackground | Aurora login | ✅ Implemented |
+| 165 | AuroraLogin | Aurora login | ✅ Implemented |
 
 Full catalogue with markup, states and ARIA for every row:
 [docs/components.md](./docs/components.md).
@@ -579,7 +581,7 @@ Details and customisation notes: [docs/templates.md](./docs/templates.md).
 | [docs/ui-rules.md](./docs/ui-rules.md) | The 7 UI design rules, with do/don't for each |
 | [docs/accessibility.md](./docs/accessibility.md) | Contrast, focus, keyboard, ARIA, reduced motion/transparency |
 | [docs/i18n.md](./docs/i18n.md) | i18n library: 22 languages, RTL, plurals, Intl formatting, React hook, vanilla JS |
-| [docs/components.md](./docs/components.md) | Full 163-component catalogue |
+| [docs/components.md](./docs/components.md) | Full 165-component catalogue |
 | [docs/templates.md](./docs/templates.md) | The six page templates |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How to contribute, and the rules a PR must pass |
 
@@ -602,7 +604,7 @@ Install into any project (never overwrites an existing `AGENTS.md`):
 ./ai/install.sh /path/to/your-project
 ```
 
-`ai/component-index.json` is the machine-readable catalogue: all 163
+`ai/component-index.json` is the machine-readable catalogue: all 165
 components with categories and CSS classes, 160 icon names, 44 themes,
 tokens and rules.
 

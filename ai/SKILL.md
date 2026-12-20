@@ -1,11 +1,11 @@
 ---
 name: jazz-liquid-glass
-description: Build or restyle any website/app UI with Jazz UI Kit — 163 liquid-glass React + CSS components, 160 icons, 44 themes with ThemePicker on every website, Dark/Day/System modes, i18n library, 22 languages RTL. Use whenever creating pages, dashboards, portfolios, forms or components for Jazz, or when he asks for liquid glass UI.
+description: Build or restyle any website/app UI with Jazz UI Kit — 165 liquid-glass React + CSS components, 160 icons, 44 themes with ThemePicker on every website, Dark/Day/System modes, i18n library, 22 languages RTL. Use whenever creating pages, dashboards, portfolios, forms or components for Jazz, or when he asks for liquid glass UI.
 ---
 
 # Jazz UI Kit — AI agent guide
 
-Liquid-glass design system by Saurabh Jaju: **163 implemented React + CSS
+Liquid-glass design system by Saurabh Jaju: **165 implemented React + CSS
 components, 160 original icons, 44 themes** (14 gem, 10 material,
 20 scene) with a ThemePicker on every website, Dark/Day/System modes,
 i18n library in 22 languages (Arabic/Urdu RTL), zero runtime
@@ -57,7 +57,7 @@ pagination + page size, row selection, column show/hide, CSV export,
 loading/empty/no-results states. Give columns `sortValue`/`filterValue`/
 `exportValue` when render is not plain text. Localise via `labels`.
 
-## Component catalogue (163)
+## Component catalogue (165)
 
 - **Layout & surfaces:** Scene, Container, Shell, Card, Reading, Divider, Sidebar, Hero, Footer
 - **Data display:** Kbd, Avatar, Table, Stat, ChartBars, DonutChart, List, Timeline, PricingCard, CalendarChip, Accordion
@@ -84,6 +84,15 @@ loading/empty/no-results states. Give columns `sortValue`/`filterValue`/
 Glass aliases for compatibility: GlassShell, GlassCard, GlassNav, GlassDock,
 GlassButton, GlassPill, GlassInput, GlassModal, GlassToast.
 Full props/classes: `docs/components.md`. Machine index: `ai/component-index.json`.
+
+## Aurora Login
+
+`AuroraLogin` + `AuroraBackground` (import `jazz-ui-kit/aurora.css`
+after variants.css): typing pulses the aurora, wrong password = red
+storm + shake + explained error, correct = colour flood + split-text
+welcome. Demo password `aurora` is labelled dummy data — always wire
+`onAuthenticate` to a real server. Reduced-motion = still scene.
+Guide: `docs/aurora.md`.
 
 ## Themes (44) — ThemePicker on EVERY website
 

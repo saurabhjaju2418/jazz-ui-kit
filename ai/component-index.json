@@ -1,2886 +1,2922 @@
 {
- "name": "jazz-ui-kit",
- "skill": "jazz-liquid-glass",
- "commands": {
-  "claudeCode": "/jazz-glass",
-  "claudeCodeAlias": "/jazz-ui",
-  "cursor": "/use-jazz-glass",
-  "cursorAlias": "/use-jazz-ui"
- },
- "version": "1.4.0",
- "author": "Saurabh Jaju",
- "license": "MIT",
- "description": "Liquid-glass design system: 111 React+CSS components, 160 original icons, 44 themes, Dark/Day/System, i18n library with 22 languages (RTL, plurals, Intl formatting).",
- "imports": {
-  "react": "jazz-ui-kit",
-  "tokensCss": "jazz-ui-kit/tokens.css",
-  "componentsCss": "jazz-ui-kit/components.css",
-  "cssLoadOrder": [
-   "tokens.css",
-   "themes.css",
-   "components.css"
+  "name": "jazz-ui-kit",
+  "skill": "jazz-liquid-glass",
+  "commands": {
+    "claudeCode": "/jazz-glass",
+    "claudeCodeAlias": "/jazz-ui",
+    "cursor": "/use-jazz-glass",
+    "cursorAlias": "/use-jazz-ui"
+  },
+  "version": "1.5.0",
+  "author": "Saurabh Jaju",
+  "license": "MIT",
+  "description": "Liquid-glass design system: 111 React+CSS components, 160 original icons, 44 themes, Dark/Day/System, i18n library with 22 languages (RTL, plurals, Intl formatting).",
+  "imports": {
+    "react": "jazz-ui-kit",
+    "tokensCss": "jazz-ui-kit/tokens.css",
+    "componentsCss": "jazz-ui-kit/components.css",
+    "cssLoadOrder": [
+      "tokens.css",
+      "themes.css",
+      "components.css",
+      "variants.css",
+      "aurora.css"
+    ],
+    "themesCss": "jazz-ui-kit/themes.css",
+    "variants.css": "jazz-ui-kit/variants.css",
+    "aurora.css": "jazz-ui-kit/aurora.css"
+  },
+  "htmlAttributes": {
+    "data-theme": [
+      "dark",
+      "day",
+      "system"
+    ],
+    "data-gem": [
+      "amber",
+      "ruby",
+      "emerald",
+      "sapphire",
+      "amethyst",
+      "topaz",
+      "aquamarine",
+      "rose",
+      "onyx",
+      "pearl",
+      "rubellite",
+      "peridot",
+      "tourmaline",
+      "diamond"
+    ],
+    "lang": [
+      "en",
+      "hi",
+      "ar"
+    ],
+    "dir": {
+      "ar": "rtl",
+      "en": "ltr",
+      "hi": "ltr"
+    },
+    "data-jk-theme": [
+      "amber",
+      "ruby",
+      "emerald",
+      "sapphire",
+      "amethyst",
+      "topaz",
+      "aquamarine",
+      "rose",
+      "onyx",
+      "pearl",
+      "rubellite",
+      "peridot",
+      "tourmaline",
+      "diamond",
+      "neumorphic",
+      "skeuomorphic",
+      "material-dark",
+      "soft",
+      "frosted",
+      "chrome",
+      "acrylic",
+      "clay",
+      "glossy",
+      "iridescent",
+      "liquid-glass",
+      "classical-painting",
+      "dubai-night",
+      "marble",
+      "sunset",
+      "ocean",
+      "forest",
+      "rose-gold",
+      "midnight",
+      "arctic",
+      "desert",
+      "neon-cyber",
+      "pastel",
+      "mono",
+      "royal",
+      "coffee",
+      "mint",
+      "lavender",
+      "coral",
+      "indigo"
+    ]
+  },
+  "tokens": {
+    "shell": "rgba(20,16,12,.28)",
+    "card": "rgba(15,12,10,.55)",
+    "reading": "rgba(10,8,7,.82)",
+    "blurShell": "14px",
+    "blurCard": "18px",
+    "blurReading": "20px",
+    "saturate": 1.25,
+    "border": "rgba(255,235,200,.42)",
+    "specular": "inset 0 1px 0 rgba(255,255,255,.38)",
+    "shadow": "0 24px 60px rgba(0,0,0,.42)",
+    "accentDefault": "#f59e0b",
+    "target": "48px",
+    "iconSize": "16-20px",
+    "iconStroke": 1.75,
+    "radius": {
+      "shell": "22px",
+      "card": "16px",
+      "control": "12px",
+      "pill": "999px"
+    },
+    "motion": "150-250ms ease-out, user action only"
+  },
+  "rules": {
+    "opacityLadder": "Shell=atmosphere, Card=information, Reading=focus; text never directly on Shell",
+    "oneAccentPerSite": "one accent at a time (active theme)",
+    "neonNever": true,
+    "noCardsInCards": true,
+    "englishDefaultNoLocaleAutoSwitch": true,
+    "contrastMin": "4.5:1",
+    "maxBackdropLayersPerScreen": 8,
+    "themePickerEveryWebsite": true,
+    "themeCount": 44
+  },
+  "components": [
+    {
+      "name": "Scene",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-scene"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Scene"
+    },
+    {
+      "name": "Container",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-container"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Container"
+    },
+    {
+      "name": "Shell",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-shell"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Shell"
+    },
+    {
+      "name": "Card",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-card",
+        "jk-card--hover",
+        "jk-card__title"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Card"
+    },
+    {
+      "name": "Reading",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-reading"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Reading"
+    },
+    {
+      "name": "Divider",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-divider",
+        "jk-divider--label"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Divider"
+    },
+    {
+      "name": "Kbd",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-kbd"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Kbd"
+    },
+    {
+      "name": "Nav",
+      "category": "Navigation",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-nav",
+        "jk-nav__brand",
+        "jk-row"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Nav"
+    },
+    {
+      "name": "Sidebar",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-sidebar",
+        "jk-sidebar__label"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Sidebar"
+    },
+    {
+      "name": "Dock",
+      "category": "Navigation",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-dock"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Dock"
+    },
+    {
+      "name": "Hero",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-hero",
+        "jk-hero__sub",
+        "jk-hero__title",
+        "jk-row"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Hero"
+    },
+    {
+      "name": "Footer",
+      "category": "Layout & surfaces",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-footer"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Footer"
+    },
+    {
+      "name": "Button",
+      "category": "Actions",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-button",
+        "jk-button--",
+        "jk-button--block",
+        "jk-button--sm",
+        "jk-disabled-reason"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Button"
+    },
+    {
+      "name": "IconButton",
+      "category": "Actions",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-icon-button"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs IconButton"
+    },
+    {
+      "name": "Pill",
+      "category": "Actions",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-pill"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Pill"
+    },
+    {
+      "name": "Badge",
+      "category": "Feedback & status",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-badge",
+        "jk-badge--"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Badge"
+    },
+    {
+      "name": "Chip",
+      "category": "Actions",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-chip",
+        "jk-chip__remove"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Chip"
+    },
+    {
+      "name": "Avatar",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-avatar",
+        "jk-avatar--"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Avatar"
+    },
+    {
+      "name": "AvatarGroup",
+      "category": "Other",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-avatar",
+        "jk-avatar-group"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AvatarGroup"
+    },
+    {
+      "name": "Field",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-error",
+        "jk-field",
+        "jk-hint"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Field"
+    },
+    {
+      "name": "Input",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-input"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Input"
+    },
+    {
+      "name": "Textarea",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-textarea"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Textarea"
+    },
+    {
+      "name": "Select",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-select"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Select"
+    },
+    {
+      "name": "Checkbox",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-check",
+        "jk-checkbox"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Checkbox"
+    },
+    {
+      "name": "Radio",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-check",
+        "jk-radio"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Radio"
+    },
+    {
+      "name": "Switch",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-switch",
+        "jk-switch__track"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Switch"
+    },
+    {
+      "name": "Slider",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-field",
+        "jk-slider"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Slider"
+    },
+    {
+      "name": "SearchInput",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-input",
+        "jk-search",
+        "jk-search__icon",
+        "jk-search__kbd"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SearchInput"
+    },
+    {
+      "name": "SegmentedControl",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-segmented"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SegmentedControl"
+    },
+    {
+      "name": "ThemeSwitch",
+      "category": "Foundation pickers",
+      "import": "jazz-ui-kit",
+      "cssClasses": [],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ThemeSwitch"
+    },
+    {
+      "name": "GemPicker",
+      "category": "Foundation pickers",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-row"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs GemPicker"
+    },
+    {
+      "name": "ThemePicker",
+      "category": "Foundation pickers",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-theme-picker",
+        "jk-theme-gallery",
+        "jk-theme-card"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ThemePicker"
+    },
+    {
+      "name": "LanguagePicker",
+      "category": "Foundation pickers",
+      "import": "jazz-ui-kit",
+      "cssClasses": [],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LanguagePicker"
+    },
+    {
+      "name": "FileUpload",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-file-upload",
+        "jk-hint"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs FileUpload"
+    },
+    {
+      "name": "Rating",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-accent",
+        "jk-rating",
+        "jk-rating__value",
+        "jk-text-faint",
+        "jk-text-xl"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Rating"
+    },
+    {
+      "name": "Table",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-table",
+        "jk-table-wrap"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Table"
+    },
+    {
+      "name": "Stat",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-stat",
+        "jk-stat__delta",
+        "jk-stat__label",
+        "jk-stat__value"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Stat"
+    },
+    {
+      "name": "ChartBars",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-chart-bars",
+        "jk-chart-bars__bar",
+        "jk-chart-bars__col",
+        "jk-chart-bars__label",
+        "jk-chart-bars__value"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ChartBars"
+    },
+    {
+      "name": "DonutChart",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-donut",
+        "jk-donut-size",
+        "jk-donut-value",
+        "jk-donut__centre",
+        "jk-donut__label",
+        "jk-donut__value"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs DonutChart"
+    },
+    {
+      "name": "List",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-list",
+        "jk-list__item",
+        "jk-list__main",
+        "jk-list__sub",
+        "jk-list__title"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs List"
+    },
+    {
+      "name": "Timeline",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-muted",
+        "jk-timeline",
+        "jk-timeline__dot",
+        "jk-timeline__item",
+        "jk-timeline__time"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Timeline"
+    },
+    {
+      "name": "KanbanCard",
+      "category": "Other",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-kanban-card"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs KanbanCard"
+    },
+    {
+      "name": "KanbanColumn",
+      "category": "Other",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-kanban-col",
+        "jk-kanban-col__head"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs KanbanColumn"
+    },
+    {
+      "name": "KanbanBoard",
+      "category": "Other",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-kanban"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs KanbanBoard"
+    },
+    {
+      "name": "PricingCard",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-pricing",
+        "jk-pricing__features",
+        "jk-pricing__name",
+        "jk-pricing__period",
+        "jk-pricing__price",
+        "jk-row"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs PricingCard"
+    },
+    {
+      "name": "CalendarChip",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-calendar-chip",
+        "jk-calendar-chip__date",
+        "jk-calendar-chip__day"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs CalendarChip"
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "Navigation",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-breadcrumb",
+        "jk-breadcrumb__sep",
+        "jk-row",
+        "jk-space-2"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Breadcrumb"
+    },
+    {
+      "name": "Pagination",
+      "category": "Navigation",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-pagination"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Pagination"
+    },
+    {
+      "name": "Stepper",
+      "category": "Navigation",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-sr-only",
+        "jk-stepper",
+        "jk-stepper__bar",
+        "jk-stepper__dot"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Stepper"
+    },
+    {
+      "name": "Tabs",
+      "category": "Navigation",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-tabpanel",
+        "jk-tabs"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Tabs"
+    },
+    {
+      "name": "Accordion",
+      "category": "Data display",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-accordion",
+        "jk-accordion__button",
+        "jk-accordion__chevron",
+        "jk-accordion__item",
+        "jk-accordion__panel"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Accordion"
+    },
+    {
+      "name": "Modal",
+      "category": "Overlays",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-modal",
+        "jk-modal-backdrop",
+        "jk-modal__actions",
+        "jk-modal__title",
+        "jk-rise"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Modal"
+    },
+    {
+      "name": "Drawer",
+      "category": "Overlays",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-drawer",
+        "jk-drawer--start",
+        "jk-drawer-backdrop",
+        "jk-modal__title",
+        "jk-row",
+        "jk-slide-in"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Drawer"
+    },
+    {
+      "name": "Toast",
+      "category": "Feedback & status",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-rise",
+        "jk-toast"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Toast"
+    },
+    {
+      "name": "Alert",
+      "category": "Feedback & status",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-alert",
+        "jk-alert--",
+        "jk-alert__title"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Alert"
+    },
+    {
+      "name": "Progress",
+      "category": "Feedback & status",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-field",
+        "jk-label",
+        "jk-muted",
+        "jk-progress",
+        "jk-progress--",
+        "jk-progress__fill",
+        "jk-row"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Progress"
+    },
+    {
+      "name": "Skeleton",
+      "category": "Feedback & status",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-skeleton"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Skeleton"
+    },
+    {
+      "name": "Spinner",
+      "category": "Feedback & status",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-row",
+        "jk-spinner",
+        "jk-sr-only"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Spinner"
+    },
+    {
+      "name": "EmptyState",
+      "category": "Feedback & status",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-empty",
+        "jk-empty__title"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs EmptyState"
+    },
+    {
+      "name": "Tooltip",
+      "category": "Overlays",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-tooltip",
+        "jk-tooltip-wrap"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Tooltip"
+    },
+    {
+      "name": "Popover",
+      "category": "Overlays",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-popover",
+        "jk-rise"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Popover"
+    },
+    {
+      "name": "Menu",
+      "category": "Overlays",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-menu",
+        "jk-menu__sep",
+        "jk-rise"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Menu"
+    },
+    {
+      "name": "CommandPalette",
+      "category": "Overlays",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-command",
+        "jk-command-backdrop",
+        "jk-command__hint",
+        "jk-command__input",
+        "jk-command__item",
+        "jk-command__list",
+        "jk-rise"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs CommandPalette"
+    },
+    {
+      "name": "SkipLink",
+      "category": "Navigation",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-skip-link"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SkipLink"
+    },
+    {
+      "name": "TextLink",
+      "category": "Actions",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-sr-only",
+        "jk-text-link"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs TextLink"
+    },
+    {
+      "name": "ButtonGroup",
+      "category": "Actions",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-button-group",
+        "jk-button-group--attached",
+        "jk-button-group--vertical"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ButtonGroup"
+    },
+    {
+      "name": "PasswordInput",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-input",
+        "jk-password",
+        "jk-password__meter",
+        "jk-password__strength",
+        "jk-password__toggle"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs PasswordInput"
+    },
+    {
+      "name": "OtpInput",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-error",
+        "jk-field",
+        "jk-hint",
+        "jk-input",
+        "jk-label",
+        "jk-otp",
+        "jk-otp__cell"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs OtpInput"
+    },
+    {
+      "name": "DateInput",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-date-input"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs DateInput"
+    },
+    {
+      "name": "TimeInput",
+      "category": "Other",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-time-input"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs TimeInput"
+    },
+    {
+      "name": "QuantityStepper",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-input",
+        "jk-quantity",
+        "jk-quantity__input"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs QuantityStepper"
+    },
+    {
+      "name": "ValidationSummary",
+      "category": "Forms",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-validation-summary",
+        "jk-validation-summary__title"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ValidationSummary"
+    },
+    {
+      "name": "Carousel",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-carousel",
+        "jk-carousel__controls",
+        "jk-carousel__dot",
+        "jk-carousel__dots",
+        "jk-carousel__slide",
+        "jk-carousel__viewport",
+        "jk-icon-button",
+        "jk-muted"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Carousel"
+    },
+    {
+      "name": "Calendar",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-calendar",
+        "jk-calendar__day",
+        "jk-calendar__grid",
+        "jk-calendar__head",
+        "jk-calendar__mark",
+        "jk-calendar__month",
+        "jk-calendar__today-dot",
+        "jk-calendar__weekday"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Calendar"
+    },
+    {
+      "name": "DataGrid",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-checkbox",
+        "jk-datagrid",
+        "jk-datagrid--sticky",
+        "jk-datagrid-shell",
+        "jk-datagrid-wrap",
+        "jk-datagrid__check",
+        "jk-datagrid__columns",
+        "jk-datagrid__filter",
+        "jk-datagrid__footer",
+        "jk-datagrid__search",
+        "jk-datagrid__sort",
+        "jk-datagrid__toolbar",
+        "jk-muted",
+        "jk-table"
+      ],
+      "features": [
+        "sort asc/desc aria-sort",
+        "global search",
+        "column text/select filters",
+        "pagination + page size",
+        "row selection",
+        "column visibility",
+        "CSV export",
+        "loading/empty states",
+        "sticky header",
+        "mobile scroll/card mode",
+        "i18n labels"
+      ],
+      "props": [
+        "searchable",
+        "columnFilters",
+        "pageSize",
+        "pageSizeOptions",
+        "columnVisibility",
+        "exportCsv",
+        "loading",
+        "stickyHeader",
+        "mobileMode",
+        "selectable",
+        "labels"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs DataGrid"
+    },
+    {
+      "name": "FileManager",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-button",
+        "jk-button--sm",
+        "jk-file-manager",
+        "jk-file-manager__icon",
+        "jk-file-manager__item",
+        "jk-file-manager__items",
+        "jk-file-manager__items--grid",
+        "jk-file-manager__name"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs FileManager"
+    },
+    {
+      "name": "ChatThread",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-chat",
+        "jk-chat__bubble",
+        "jk-chat__composer",
+        "jk-chat__composer-field",
+        "jk-chat__log",
+        "jk-chat__meta",
+        "jk-chat__msg",
+        "jk-chat__msg--own"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ChatThread"
+    },
+    {
+      "name": "VideoPlayer",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-media-caption",
+        "jk-video",
+        "jk-video__el"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs VideoPlayer"
+    },
+    {
+      "name": "AudioPlayer",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-audio",
+        "jk-audio__el",
+        "jk-audio__label",
+        "jk-media-caption"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AudioPlayer"
+    },
+    {
+      "name": "MapPlaceholder",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-hint",
+        "jk-map",
+        "jk-map__body",
+        "jk-map__canvas",
+        "jk-map__pin",
+        "jk-map__pin-dot",
+        "jk-map__pin-list",
+        "jk-muted"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs MapPlaceholder"
+    },
+    {
+      "name": "CodeBlock",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-button",
+        "jk-button--sm",
+        "jk-code",
+        "jk-code__head",
+        "jk-code__line",
+        "jk-code__lineno",
+        "jk-code__pre",
+        "jk-hint"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs CodeBlock"
+    },
+    {
+      "name": "DiffViewer",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-diff",
+        "jk-diff__head",
+        "jk-diff__line",
+        "jk-diff__line--",
+        "jk-diff__pre",
+        "jk-muted",
+        "jk-sr-only"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs DiffViewer"
+    },
+    {
+      "name": "TreeView",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-tree",
+        "jk-tree__label",
+        "jk-tree__list",
+        "jk-tree__row",
+        "jk-tree__toggle"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs TreeView"
+    },
+    {
+      "name": "SplitPane",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-split",
+        "jk-split--vertical",
+        "jk-split__handle",
+        "jk-split__pane",
+        "jk-split__pane--rest"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SplitPane"
+    },
+    {
+      "name": "ResizablePanel",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-resizable",
+        "jk-resizable__body",
+        "jk-resizable__handle"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ResizablePanel"
+    },
+    {
+      "name": "ContextMenu",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-button",
+        "jk-button--sm",
+        "jk-context-menu",
+        "jk-context-menu__menu",
+        "jk-menu",
+        "jk-menu__sep",
+        "jk-rise"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ContextMenu"
+    },
+    {
+      "name": "Combobox",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-combobox",
+        "jk-combobox__toggle",
+        "jk-input",
+        "jk-listbox",
+        "jk-listbox__empty",
+        "jk-listbox__option"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Combobox"
+    },
+    {
+      "name": "MultiSelect",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-combobox",
+        "jk-error",
+        "jk-field",
+        "jk-hint",
+        "jk-input",
+        "jk-listbox",
+        "jk-listbox__empty",
+        "jk-listbox__option"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs MultiSelect"
+    },
+    {
+      "name": "TagInput",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-error",
+        "jk-field",
+        "jk-hint",
+        "jk-tag-input",
+        "jk-tag-input__field"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs TagInput"
+    },
+    {
+      "name": "ColorPicker",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-color-picker",
+        "jk-color-picker__hex",
+        "jk-color-picker__swatch",
+        "jk-color-picker__swatch-input",
+        "jk-color-picker__swatches",
+        "jk-error",
+        "jk-field",
+        "jk-hint"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ColorPicker"
+    },
+    {
+      "name": "DualRangeSlider",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-dual-range",
+        "jk-dual-range__track",
+        "jk-label",
+        "jk-row",
+        "jk-slider"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs DualRangeSlider"
+    },
+    {
+      "name": "Countdown",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-countdown",
+        "jk-countdown__done",
+        "jk-countdown__label",
+        "jk-countdown__part",
+        "jk-countdown__parts",
+        "jk-sr-only"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Countdown"
+    },
+    {
+      "name": "Marquee",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-marquee",
+        "jk-marquee__group",
+        "jk-marquee__item",
+        "jk-marquee__track"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Marquee"
+    },
+    {
+      "name": "Testimonial",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-muted",
+        "jk-testimonial",
+        "jk-testimonial__author",
+        "jk-testimonial__quote"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Testimonial"
+    },
+    {
+      "name": "Faq",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-faq",
+        "jk-faq__heading"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Faq"
+    },
+    {
+      "name": "NewsletterForm",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-form-card",
+        "jk-form-card__title",
+        "jk-muted"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs NewsletterForm"
+    },
+    {
+      "name": "AuthForm",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-form-card",
+        "jk-form-card__title",
+        "jk-row"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AuthForm"
+    },
+    {
+      "name": "CheckoutForm",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-checkout",
+        "jk-checkout__row",
+        "jk-checkout__section",
+        "jk-checkout__summary",
+        "jk-form-card",
+        "jk-form-card__title",
+        "jk-hint"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs CheckoutForm"
+    },
+    {
+      "name": "Invoice",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-invoice",
+        "jk-invoice__head",
+        "jk-invoice__parties",
+        "jk-invoice__title",
+        "jk-invoice__total",
+        "jk-muted",
+        "jk-table",
+        "jk-table-wrap"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Invoice"
+    },
+    {
+      "name": "ProfileCard",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-muted",
+        "jk-profile-card",
+        "jk-profile-card__bio",
+        "jk-profile-card__body",
+        "jk-profile-card__cover",
+        "jk-profile-card__name",
+        "jk-profile-card__stats",
+        "jk-row"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ProfileCard"
+    },
+    {
+      "name": "NotificationCenter",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-hint",
+        "jk-muted",
+        "jk-notifications",
+        "jk-notifications__dot",
+        "jk-notifications__head",
+        "jk-notifications__item",
+        "jk-notifications__list",
+        "jk-notifications__main"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs NotificationCenter"
+    },
+    {
+      "name": "ActivityFeed",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-activity",
+        "jk-activity__item",
+        "jk-activity__list",
+        "jk-activity__main",
+        "jk-hint",
+        "jk-muted"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ActivityFeed"
+    },
+    {
+      "name": "Leaderboard",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-leaderboard",
+        "jk-leaderboard__item",
+        "jk-leaderboard__list",
+        "jk-leaderboard__name",
+        "jk-leaderboard__rank",
+        "jk-leaderboard__title",
+        "jk-muted",
+        "jk-sr-only"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Leaderboard"
+    },
+    {
+      "name": "WeatherWidget",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-hint",
+        "jk-muted",
+        "jk-weather",
+        "jk-weather__head",
+        "jk-weather__periods",
+        "jk-weather__temp"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs WeatherWidget"
+    },
+    {
+      "name": "MusicCard",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-hint",
+        "jk-icon-button",
+        "jk-music-card",
+        "jk-music-card__controls",
+        "jk-music-card__cover",
+        "jk-music-card__cover--empty",
+        "jk-music-card__main",
+        "jk-music-card__seek"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs MusicCard"
+    },
+    {
+      "name": "Banner",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-banner",
+        "jk-banner--",
+        "jk-banner__body",
+        "jk-banner__mark"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Banner"
+    },
+    {
+      "name": "CookieConsent",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-cookie-consent",
+        "jk-cookie-consent__actions",
+        "jk-cookie-consent__body",
+        "jk-muted"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs CookieConsent"
+    },
+    {
+      "name": "BackToTop",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-back-to-top"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs BackToTop"
+    },
+    {
+      "name": "ScrollProgress",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-scroll-progress"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ScrollProgress"
+    },
+    {
+      "name": "ImageGallery",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-gallery",
+        "jk-gallery__caption",
+        "jk-gallery__item"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ImageGallery"
+    },
+    {
+      "name": "Lightbox",
+      "category": "New in this expansion (48 components)",
+      "import": "jazz-ui-kit",
+      "cssClasses": [
+        "jk-button",
+        "jk-icon-button",
+        "jk-lightbox",
+        "jk-lightbox-backdrop",
+        "jk-lightbox__controls",
+        "jk-lightbox__figure",
+        "jk-lightbox__head",
+        "jk-media-caption"
+      ],
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Lightbox"
+    },
+    {
+      "name": "Reveal",
+      "category": "Animation variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Reveal"
+    },
+    {
+      "name": "Stagger",
+      "category": "Animation variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs Stagger"
+    },
+    {
+      "name": "HoverLift",
+      "category": "Animation variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs HoverLift"
+    },
+    {
+      "name": "PageTransition",
+      "category": "Animation variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs PageTransition"
+    },
+    {
+      "name": "AnimatedBackground",
+      "category": "Animation variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AnimatedBackground"
+    },
+    {
+      "name": "LoginSplit",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginSplit"
+    },
+    {
+      "name": "LoginGlassCard",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginGlassCard"
+    },
+    {
+      "name": "LoginOtp",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginOtp"
+    },
+    {
+      "name": "LoginSocial",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginSocial"
+    },
+    {
+      "name": "LoginMagicLink",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginMagicLink"
+    },
+    {
+      "name": "LoginBiometric",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginBiometric"
+    },
+    {
+      "name": "LoginMinimal",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginMinimal"
+    },
+    {
+      "name": "LoginAnimated",
+      "category": "Login variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs LoginAnimated"
+    },
+    {
+      "name": "ThemePickerList",
+      "category": "Themes variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ThemePickerList"
+    },
+    {
+      "name": "ThemePickerDock",
+      "category": "Themes variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ThemePickerDock"
+    },
+    {
+      "name": "ThemePickerFloating",
+      "category": "Themes variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ThemePickerFloating"
+    },
+    {
+      "name": "ThemePreviewCard",
+      "category": "Themes variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ThemePreviewCard"
+    },
+    {
+      "name": "ThemeSwitcherBar",
+      "category": "Themes variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ThemeSwitcherBar"
+    },
+    {
+      "name": "StatCard",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs StatCard"
+    },
+    {
+      "name": "KpiCard",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs KpiCard"
+    },
+    {
+      "name": "ChartWidget",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ChartWidget"
+    },
+    {
+      "name": "ActivityWidget",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ActivityWidget"
+    },
+    {
+      "name": "TableWidget",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs TableWidget"
+    },
+    {
+      "name": "MapWidget",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs MapWidget"
+    },
+    {
+      "name": "CalendarWidget",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs CalendarWidget"
+    },
+    {
+      "name": "ProgressWidget",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ProgressWidget"
+    },
+    {
+      "name": "QuickActions",
+      "category": "Dashboard variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs QuickActions"
+    },
+    {
+      "name": "HeaderSimple",
+      "category": "Header variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs HeaderSimple"
+    },
+    {
+      "name": "HeaderGlass",
+      "category": "Header variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs HeaderGlass"
+    },
+    {
+      "name": "HeaderCentered",
+      "category": "Header variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs HeaderCentered"
+    },
+    {
+      "name": "HeaderWithSearch",
+      "category": "Header variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs HeaderWithSearch"
+    },
+    {
+      "name": "HeaderAnnouncement",
+      "category": "Header variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs HeaderAnnouncement"
+    },
+    {
+      "name": "FooterSimple",
+      "category": "Footer variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs FooterSimple"
+    },
+    {
+      "name": "FooterColumns",
+      "category": "Footer variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs FooterColumns"
+    },
+    {
+      "name": "FooterGlass",
+      "category": "Footer variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs FooterGlass"
+    },
+    {
+      "name": "FooterNewsletter",
+      "category": "Footer variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs FooterNewsletter"
+    },
+    {
+      "name": "FooterMinimal",
+      "category": "Footer variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs FooterMinimal"
+    },
+    {
+      "name": "SidebarCollapsed",
+      "category": "Sidebar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SidebarCollapsed"
+    },
+    {
+      "name": "SidebarFloating",
+      "category": "Sidebar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SidebarFloating"
+    },
+    {
+      "name": "SidebarGlass",
+      "category": "Sidebar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SidebarGlass"
+    },
+    {
+      "name": "SidebarTree",
+      "category": "Sidebar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SidebarTree"
+    },
+    {
+      "name": "SidebarProfile",
+      "category": "Sidebar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs SidebarProfile"
+    },
+    {
+      "name": "NavbarPill",
+      "category": "Navbar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs NavbarPill"
+    },
+    {
+      "name": "NavbarGlass",
+      "category": "Navbar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs NavbarGlass"
+    },
+    {
+      "name": "NavbarMegaMenu",
+      "category": "Navbar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs NavbarMegaMenu"
+    },
+    {
+      "name": "NavbarMobileDrawer",
+      "category": "Navbar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs NavbarMobileDrawer"
+    },
+    {
+      "name": "BottomNav",
+      "category": "Navbar variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs BottomNav"
+    },
+    {
+      "name": "BreadcrumbPill",
+      "category": "Breadcrumbs variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs BreadcrumbPill"
+    },
+    {
+      "name": "BreadcrumbGlass",
+      "category": "Breadcrumbs variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs BreadcrumbGlass"
+    },
+    {
+      "name": "BreadcrumbDropdown",
+      "category": "Breadcrumbs variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs BreadcrumbDropdown"
+    },
+    {
+      "name": "BreadcrumbSteps",
+      "category": "Breadcrumbs variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs BreadcrumbSteps"
+    },
+    {
+      "name": "BreadcrumbBack",
+      "category": "Breadcrumbs variant",
+      "import": "jazz-ui-kit",
+      "source": "src/variants.tsx",
+      "css": "src/variants.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs BreadcrumbBack"
+    },
+    {
+      "name": "AuroraBackground",
+      "category": "Aurora login",
+      "import": "jazz-ui-kit",
+      "source": "src/aurora.tsx",
+      "css": "src/aurora.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AuroraBackground"
+    },
+    {
+      "name": "AuroraLogin",
+      "category": "Aurora login",
+      "import": "jazz-ui-kit",
+      "source": "src/aurora.tsx",
+      "css": "src/aurora.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AuroraLogin"
+    }
   ],
-  "themesCss": "jazz-ui-kit/themes.css",
-  "variants.css": "jazz-ui-kit/variants.css"
- },
- "htmlAttributes": {
-  "data-theme": [
-   "dark",
-   "day",
-   "system"
+  "aliases": [
+    "GlassShell",
+    "GlassCard",
+    "GlassNav",
+    "GlassDock",
+    "GlassButton",
+    "GlassPill",
+    "GlassInput",
+    "GlassModal",
+    "GlassToast"
   ],
-  "data-gem": [
-   "amber",
-   "ruby",
-   "emerald",
-   "sapphire",
-   "amethyst",
-   "topaz",
-   "aquamarine",
-   "rose",
-   "onyx",
-   "pearl",
-   "rubellite",
-   "peridot",
-   "tourmaline",
-   "diamond"
+  "icons": {
+    "count": 160,
+    "names": [
+      "activity",
+      "alert",
+      "archive",
+      "arrow-down",
+      "arrow-left",
+      "arrow-right",
+      "arrow-up",
+      "at-sign",
+      "award",
+      "barcode",
+      "battery",
+      "bell",
+      "bell-off",
+      "bluetooth",
+      "book",
+      "bookmark",
+      "box",
+      "briefcase",
+      "bug",
+      "calendar",
+      "calendar-days",
+      "camera",
+      "cart",
+      "chart-bar",
+      "chart-line",
+      "check",
+      "check-circle",
+      "chevron-down",
+      "chevron-left",
+      "chevron-right",
+      "chevron-up",
+      "clipboard",
+      "clock",
+      "close",
+      "cloud",
+      "cloud-download",
+      "cloud-upload",
+      "code",
+      "coffee",
+      "compass",
+      "copy",
+      "cpu",
+      "credit-card",
+      "database",
+      "download",
+      "droplet",
+      "external",
+      "eye",
+      "eye-off",
+      "file",
+      "file-archive",
+      "file-audio",
+      "file-code",
+      "file-image",
+      "file-plus",
+      "file-text",
+      "file-video",
+      "filter",
+      "flag",
+      "folder",
+      "folder-open",
+      "folder-plus",
+      "gem",
+      "gift",
+      "git-branch",
+      "git-merge",
+      "git-pull-request",
+      "globe",
+      "graduation",
+      "grid",
+      "hard-drive",
+      "hash",
+      "headphones",
+      "heart",
+      "help",
+      "home",
+      "image",
+      "info",
+      "key",
+      "keyboard",
+      "layers",
+      "layout",
+      "leaf",
+      "link",
+      "list",
+      "lock",
+      "mail",
+      "map",
+      "map-pin",
+      "menu",
+      "message",
+      "message-circle",
+      "mic",
+      "mic-off",
+      "minus",
+      "monitor",
+      "moon",
+      "more-horizontal",
+      "more-vertical",
+      "mouse",
+      "music",
+      "package",
+      "palette",
+      "paperclip",
+      "pause",
+      "pause-circle",
+      "pencil",
+      "phone",
+      "plane",
+      "play",
+      "play-circle",
+      "plus",
+      "printer",
+      "qr-code",
+      "receipt",
+      "refresh",
+      "repeat",
+      "save",
+      "scan",
+      "scissors",
+      "search",
+      "send",
+      "server",
+      "settings",
+      "share",
+      "shield",
+      "shopping-bag",
+      "shuffle",
+      "sidebar",
+      "skip-back",
+      "skip-forward",
+      "sliders",
+      "smartphone",
+      "sparkles",
+      "star",
+      "stop-circle",
+      "sun",
+      "tablet",
+      "tag",
+      "terminal",
+      "thumbs-up",
+      "timer",
+      "trash",
+      "trending-up",
+      "truck",
+      "unlock",
+      "upload",
+      "user",
+      "user-plus",
+      "users",
+      "video",
+      "video-off",
+      "volume",
+      "volume-low",
+      "volume-x",
+      "wallet",
+      "wifi",
+      "wifi-off",
+      "x-circle",
+      "zap"
+    ],
+    "source": "icons/icons.json",
+    "style": "original SVG, 24 viewBox, 1.75 stroke, currentColor"
+  },
+  "templates": [
+    "dashboard",
+    "landing",
+    "portfolio",
+    "login",
+    "pricing",
+    "settings"
   ],
-  "lang": [
-   "en",
-   "hi",
-   "ar"
+  "wallpapers": [
+    "classical-painting",
+    "warm-classical",
+    "dubai-night",
+    "marble-glass"
   ],
-  "dir": {
-   "ar": "rtl",
-   "en": "ltr",
-   "hi": "ltr"
-  },
-  "data-jk-theme": [
-   "amber",
-   "ruby",
-   "emerald",
-   "sapphire",
-   "amethyst",
-   "topaz",
-   "aquamarine",
-   "rose",
-   "onyx",
-   "pearl",
-   "rubellite",
-   "peridot",
-   "tourmaline",
-   "diamond",
-   "neumorphic",
-   "skeuomorphic",
-   "material-dark",
-   "soft",
-   "frosted",
-   "chrome",
-   "acrylic",
-   "clay",
-   "glossy",
-   "iridescent",
-   "liquid-glass",
-   "classical-painting",
-   "dubai-night",
-   "marble",
-   "sunset",
-   "ocean",
-   "forest",
-   "rose-gold",
-   "midnight",
-   "arctic",
-   "desert",
-   "neon-cyber",
-   "pastel",
-   "mono",
-   "royal",
-   "coffee",
-   "mint",
-   "lavender",
-   "coral",
-   "indigo"
-  ]
- },
- "tokens": {
-  "shell": "rgba(20,16,12,.28)",
-  "card": "rgba(15,12,10,.55)",
-  "reading": "rgba(10,8,7,.82)",
-  "blurShell": "14px",
-  "blurCard": "18px",
-  "blurReading": "20px",
-  "saturate": 1.25,
-  "border": "rgba(255,235,200,.42)",
-  "specular": "inset 0 1px 0 rgba(255,255,255,.38)",
-  "shadow": "0 24px 60px rgba(0,0,0,.42)",
-  "accentDefault": "#f59e0b",
-  "target": "48px",
-  "iconSize": "16-20px",
-  "iconStroke": 1.75,
-  "radius": {
-   "shell": "22px",
-   "card": "16px",
-   "control": "12px",
-   "pill": "999px"
-  },
-  "motion": "150-250ms ease-out, user action only"
- },
- "rules": {
-  "opacityLadder": "Shell=atmosphere, Card=information, Reading=focus; text never directly on Shell",
-  "oneAccentPerSite": "one accent at a time (active theme)",
-  "neonNever": true,
-  "noCardsInCards": true,
-  "englishDefaultNoLocaleAutoSwitch": true,
-  "contrastMin": "4.5:1",
-  "maxBackdropLayersPerScreen": 8,
-  "themePickerEveryWebsite": true,
-  "themeCount": 44
- },
- "components": [
-  {
-   "name": "Scene",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-scene"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Scene"
-  },
-  {
-   "name": "Container",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-container"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Container"
-  },
-  {
-   "name": "Shell",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-shell"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Shell"
-  },
-  {
-   "name": "Card",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-card",
-    "jk-card--hover",
-    "jk-card__title"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Card"
-  },
-  {
-   "name": "Reading",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-reading"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Reading"
-  },
-  {
-   "name": "Divider",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-divider",
-    "jk-divider--label"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Divider"
-  },
-  {
-   "name": "Kbd",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-kbd"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Kbd"
-  },
-  {
-   "name": "Nav",
-   "category": "Navigation",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-nav",
-    "jk-nav__brand",
-    "jk-row"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Nav"
-  },
-  {
-   "name": "Sidebar",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-sidebar",
-    "jk-sidebar__label"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Sidebar"
-  },
-  {
-   "name": "Dock",
-   "category": "Navigation",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-dock"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Dock"
-  },
-  {
-   "name": "Hero",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-hero",
-    "jk-hero__sub",
-    "jk-hero__title",
-    "jk-row"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Hero"
-  },
-  {
-   "name": "Footer",
-   "category": "Layout & surfaces",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-footer"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Footer"
-  },
-  {
-   "name": "Button",
-   "category": "Actions",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-button",
-    "jk-button--",
-    "jk-button--block",
-    "jk-button--sm",
-    "jk-disabled-reason"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Button"
-  },
-  {
-   "name": "IconButton",
-   "category": "Actions",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-icon-button"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs IconButton"
-  },
-  {
-   "name": "Pill",
-   "category": "Actions",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-pill"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Pill"
-  },
-  {
-   "name": "Badge",
-   "category": "Feedback & status",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-badge",
-    "jk-badge--"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Badge"
-  },
-  {
-   "name": "Chip",
-   "category": "Actions",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-chip",
-    "jk-chip__remove"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Chip"
-  },
-  {
-   "name": "Avatar",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-avatar",
-    "jk-avatar--"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Avatar"
-  },
-  {
-   "name": "AvatarGroup",
-   "category": "Other",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-avatar",
-    "jk-avatar-group"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs AvatarGroup"
-  },
-  {
-   "name": "Field",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-error",
-    "jk-field",
-    "jk-hint"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Field"
-  },
-  {
-   "name": "Input",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-input"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Input"
-  },
-  {
-   "name": "Textarea",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-textarea"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Textarea"
-  },
-  {
-   "name": "Select",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-select"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Select"
-  },
-  {
-   "name": "Checkbox",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-check",
-    "jk-checkbox"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Checkbox"
-  },
-  {
-   "name": "Radio",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-check",
-    "jk-radio"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Radio"
-  },
-  {
-   "name": "Switch",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-switch",
-    "jk-switch__track"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Switch"
-  },
-  {
-   "name": "Slider",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-field",
-    "jk-slider"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Slider"
-  },
-  {
-   "name": "SearchInput",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-input",
-    "jk-search",
-    "jk-search__icon",
-    "jk-search__kbd"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SearchInput"
-  },
-  {
-   "name": "SegmentedControl",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-segmented"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SegmentedControl"
-  },
-  {
-   "name": "ThemeSwitch",
-   "category": "Foundation pickers",
-   "import": "jazz-ui-kit",
-   "cssClasses": [],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ThemeSwitch"
-  },
-  {
-   "name": "GemPicker",
-   "category": "Foundation pickers",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-row"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs GemPicker"
-  },
-  {
-   "name": "ThemePicker",
-   "category": "Foundation pickers",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-theme-picker",
-    "jk-theme-gallery",
-    "jk-theme-card"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ThemePicker"
-  },
-  {
-   "name": "LanguagePicker",
-   "category": "Foundation pickers",
-   "import": "jazz-ui-kit",
-   "cssClasses": [],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LanguagePicker"
-  },
-  {
-   "name": "FileUpload",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-file-upload",
-    "jk-hint"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs FileUpload"
-  },
-  {
-   "name": "Rating",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-accent",
-    "jk-rating",
-    "jk-rating__value",
-    "jk-text-faint",
-    "jk-text-xl"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Rating"
-  },
-  {
-   "name": "Table",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-table",
-    "jk-table-wrap"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Table"
-  },
-  {
-   "name": "Stat",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-stat",
-    "jk-stat__delta",
-    "jk-stat__label",
-    "jk-stat__value"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Stat"
-  },
-  {
-   "name": "ChartBars",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-chart-bars",
-    "jk-chart-bars__bar",
-    "jk-chart-bars__col",
-    "jk-chart-bars__label",
-    "jk-chart-bars__value"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ChartBars"
-  },
-  {
-   "name": "DonutChart",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-donut",
-    "jk-donut-size",
-    "jk-donut-value",
-    "jk-donut__centre",
-    "jk-donut__label",
-    "jk-donut__value"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs DonutChart"
-  },
-  {
-   "name": "List",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-list",
-    "jk-list__item",
-    "jk-list__main",
-    "jk-list__sub",
-    "jk-list__title"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs List"
-  },
-  {
-   "name": "Timeline",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-muted",
-    "jk-timeline",
-    "jk-timeline__dot",
-    "jk-timeline__item",
-    "jk-timeline__time"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Timeline"
-  },
-  {
-   "name": "KanbanCard",
-   "category": "Other",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-kanban-card"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs KanbanCard"
-  },
-  {
-   "name": "KanbanColumn",
-   "category": "Other",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-kanban-col",
-    "jk-kanban-col__head"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs KanbanColumn"
-  },
-  {
-   "name": "KanbanBoard",
-   "category": "Other",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-kanban"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs KanbanBoard"
-  },
-  {
-   "name": "PricingCard",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-pricing",
-    "jk-pricing__features",
-    "jk-pricing__name",
-    "jk-pricing__period",
-    "jk-pricing__price",
-    "jk-row"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs PricingCard"
-  },
-  {
-   "name": "CalendarChip",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-calendar-chip",
-    "jk-calendar-chip__date",
-    "jk-calendar-chip__day"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs CalendarChip"
-  },
-  {
-   "name": "Breadcrumb",
-   "category": "Navigation",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-breadcrumb",
-    "jk-breadcrumb__sep",
-    "jk-row",
-    "jk-space-2"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Breadcrumb"
-  },
-  {
-   "name": "Pagination",
-   "category": "Navigation",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-pagination"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Pagination"
-  },
-  {
-   "name": "Stepper",
-   "category": "Navigation",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-sr-only",
-    "jk-stepper",
-    "jk-stepper__bar",
-    "jk-stepper__dot"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Stepper"
-  },
-  {
-   "name": "Tabs",
-   "category": "Navigation",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-tabpanel",
-    "jk-tabs"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Tabs"
-  },
-  {
-   "name": "Accordion",
-   "category": "Data display",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-accordion",
-    "jk-accordion__button",
-    "jk-accordion__chevron",
-    "jk-accordion__item",
-    "jk-accordion__panel"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Accordion"
-  },
-  {
-   "name": "Modal",
-   "category": "Overlays",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-modal",
-    "jk-modal-backdrop",
-    "jk-modal__actions",
-    "jk-modal__title",
-    "jk-rise"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Modal"
-  },
-  {
-   "name": "Drawer",
-   "category": "Overlays",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-drawer",
-    "jk-drawer--start",
-    "jk-drawer-backdrop",
-    "jk-modal__title",
-    "jk-row",
-    "jk-slide-in"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Drawer"
-  },
-  {
-   "name": "Toast",
-   "category": "Feedback & status",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-rise",
-    "jk-toast"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Toast"
-  },
-  {
-   "name": "Alert",
-   "category": "Feedback & status",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-alert",
-    "jk-alert--",
-    "jk-alert__title"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Alert"
-  },
-  {
-   "name": "Progress",
-   "category": "Feedback & status",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-field",
-    "jk-label",
-    "jk-muted",
-    "jk-progress",
-    "jk-progress--",
-    "jk-progress__fill",
-    "jk-row"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Progress"
-  },
-  {
-   "name": "Skeleton",
-   "category": "Feedback & status",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-skeleton"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Skeleton"
-  },
-  {
-   "name": "Spinner",
-   "category": "Feedback & status",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-row",
-    "jk-spinner",
-    "jk-sr-only"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Spinner"
-  },
-  {
-   "name": "EmptyState",
-   "category": "Feedback & status",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-empty",
-    "jk-empty__title"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs EmptyState"
-  },
-  {
-   "name": "Tooltip",
-   "category": "Overlays",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-tooltip",
-    "jk-tooltip-wrap"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Tooltip"
-  },
-  {
-   "name": "Popover",
-   "category": "Overlays",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-popover",
-    "jk-rise"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Popover"
-  },
-  {
-   "name": "Menu",
-   "category": "Overlays",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-menu",
-    "jk-menu__sep",
-    "jk-rise"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Menu"
-  },
-  {
-   "name": "CommandPalette",
-   "category": "Overlays",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-command",
-    "jk-command-backdrop",
-    "jk-command__hint",
-    "jk-command__input",
-    "jk-command__item",
-    "jk-command__list",
-    "jk-rise"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs CommandPalette"
-  },
-  {
-   "name": "SkipLink",
-   "category": "Navigation",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-skip-link"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SkipLink"
-  },
-  {
-   "name": "TextLink",
-   "category": "Actions",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-sr-only",
-    "jk-text-link"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs TextLink"
-  },
-  {
-   "name": "ButtonGroup",
-   "category": "Actions",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-button-group",
-    "jk-button-group--attached",
-    "jk-button-group--vertical"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ButtonGroup"
-  },
-  {
-   "name": "PasswordInput",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-input",
-    "jk-password",
-    "jk-password__meter",
-    "jk-password__strength",
-    "jk-password__toggle"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs PasswordInput"
-  },
-  {
-   "name": "OtpInput",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-error",
-    "jk-field",
-    "jk-hint",
-    "jk-input",
-    "jk-label",
-    "jk-otp",
-    "jk-otp__cell"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs OtpInput"
-  },
-  {
-   "name": "DateInput",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-date-input"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs DateInput"
-  },
-  {
-   "name": "TimeInput",
-   "category": "Other",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-time-input"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs TimeInput"
-  },
-  {
-   "name": "QuantityStepper",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-input",
-    "jk-quantity",
-    "jk-quantity__input"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs QuantityStepper"
-  },
-  {
-   "name": "ValidationSummary",
-   "category": "Forms",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-validation-summary",
-    "jk-validation-summary__title"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ValidationSummary"
-  },
-  {
-   "name": "Carousel",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-carousel",
-    "jk-carousel__controls",
-    "jk-carousel__dot",
-    "jk-carousel__dots",
-    "jk-carousel__slide",
-    "jk-carousel__viewport",
-    "jk-icon-button",
-    "jk-muted"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Carousel"
-  },
-  {
-   "name": "Calendar",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-calendar",
-    "jk-calendar__day",
-    "jk-calendar__grid",
-    "jk-calendar__head",
-    "jk-calendar__mark",
-    "jk-calendar__month",
-    "jk-calendar__today-dot",
-    "jk-calendar__weekday"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Calendar"
-  },
-  {
-   "name": "DataGrid",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-checkbox",
-    "jk-datagrid",
-    "jk-datagrid--sticky",
-    "jk-datagrid-shell",
-    "jk-datagrid-wrap",
-    "jk-datagrid__check",
-    "jk-datagrid__columns",
-    "jk-datagrid__filter",
-    "jk-datagrid__footer",
-    "jk-datagrid__search",
-    "jk-datagrid__sort",
-    "jk-datagrid__toolbar",
-    "jk-muted",
-    "jk-table"
-   ],
-   "features": [
-    "sort asc/desc aria-sort",
-    "global search",
-    "column text/select filters",
-    "pagination + page size",
-    "row selection",
-    "column visibility",
-    "CSV export",
-    "loading/empty states",
-    "sticky header",
-    "mobile scroll/card mode",
-    "i18n labels"
-   ],
-   "props": [
-    "searchable",
-    "columnFilters",
-    "pageSize",
-    "pageSizeOptions",
-    "columnVisibility",
-    "exportCsv",
-    "loading",
-    "stickyHeader",
-    "mobileMode",
-    "selectable",
-    "labels"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs DataGrid"
-  },
-  {
-   "name": "FileManager",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-button",
-    "jk-button--sm",
-    "jk-file-manager",
-    "jk-file-manager__icon",
-    "jk-file-manager__item",
-    "jk-file-manager__items",
-    "jk-file-manager__items--grid",
-    "jk-file-manager__name"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs FileManager"
-  },
-  {
-   "name": "ChatThread",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-chat",
-    "jk-chat__bubble",
-    "jk-chat__composer",
-    "jk-chat__composer-field",
-    "jk-chat__log",
-    "jk-chat__meta",
-    "jk-chat__msg",
-    "jk-chat__msg--own"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ChatThread"
-  },
-  {
-   "name": "VideoPlayer",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-media-caption",
-    "jk-video",
-    "jk-video__el"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs VideoPlayer"
-  },
-  {
-   "name": "AudioPlayer",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-audio",
-    "jk-audio__el",
-    "jk-audio__label",
-    "jk-media-caption"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs AudioPlayer"
-  },
-  {
-   "name": "MapPlaceholder",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-hint",
-    "jk-map",
-    "jk-map__body",
-    "jk-map__canvas",
-    "jk-map__pin",
-    "jk-map__pin-dot",
-    "jk-map__pin-list",
-    "jk-muted"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs MapPlaceholder"
-  },
-  {
-   "name": "CodeBlock",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-button",
-    "jk-button--sm",
-    "jk-code",
-    "jk-code__head",
-    "jk-code__line",
-    "jk-code__lineno",
-    "jk-code__pre",
-    "jk-hint"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs CodeBlock"
-  },
-  {
-   "name": "DiffViewer",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-diff",
-    "jk-diff__head",
-    "jk-diff__line",
-    "jk-diff__line--",
-    "jk-diff__pre",
-    "jk-muted",
-    "jk-sr-only"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs DiffViewer"
-  },
-  {
-   "name": "TreeView",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-tree",
-    "jk-tree__label",
-    "jk-tree__list",
-    "jk-tree__row",
-    "jk-tree__toggle"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs TreeView"
-  },
-  {
-   "name": "SplitPane",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-split",
-    "jk-split--vertical",
-    "jk-split__handle",
-    "jk-split__pane",
-    "jk-split__pane--rest"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SplitPane"
-  },
-  {
-   "name": "ResizablePanel",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-resizable",
-    "jk-resizable__body",
-    "jk-resizable__handle"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ResizablePanel"
-  },
-  {
-   "name": "ContextMenu",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-button",
-    "jk-button--sm",
-    "jk-context-menu",
-    "jk-context-menu__menu",
-    "jk-menu",
-    "jk-menu__sep",
-    "jk-rise"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ContextMenu"
-  },
-  {
-   "name": "Combobox",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-combobox",
-    "jk-combobox__toggle",
-    "jk-input",
-    "jk-listbox",
-    "jk-listbox__empty",
-    "jk-listbox__option"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Combobox"
-  },
-  {
-   "name": "MultiSelect",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-combobox",
-    "jk-error",
-    "jk-field",
-    "jk-hint",
-    "jk-input",
-    "jk-listbox",
-    "jk-listbox__empty",
-    "jk-listbox__option"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs MultiSelect"
-  },
-  {
-   "name": "TagInput",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-error",
-    "jk-field",
-    "jk-hint",
-    "jk-tag-input",
-    "jk-tag-input__field"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs TagInput"
-  },
-  {
-   "name": "ColorPicker",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-color-picker",
-    "jk-color-picker__hex",
-    "jk-color-picker__swatch",
-    "jk-color-picker__swatch-input",
-    "jk-color-picker__swatches",
-    "jk-error",
-    "jk-field",
-    "jk-hint"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ColorPicker"
-  },
-  {
-   "name": "DualRangeSlider",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-dual-range",
-    "jk-dual-range__track",
-    "jk-label",
-    "jk-row",
-    "jk-slider"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs DualRangeSlider"
-  },
-  {
-   "name": "Countdown",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-countdown",
-    "jk-countdown__done",
-    "jk-countdown__label",
-    "jk-countdown__part",
-    "jk-countdown__parts",
-    "jk-sr-only"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Countdown"
-  },
-  {
-   "name": "Marquee",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-marquee",
-    "jk-marquee__group",
-    "jk-marquee__item",
-    "jk-marquee__track"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Marquee"
-  },
-  {
-   "name": "Testimonial",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-muted",
-    "jk-testimonial",
-    "jk-testimonial__author",
-    "jk-testimonial__quote"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Testimonial"
-  },
-  {
-   "name": "Faq",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-faq",
-    "jk-faq__heading"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Faq"
-  },
-  {
-   "name": "NewsletterForm",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-form-card",
-    "jk-form-card__title",
-    "jk-muted"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs NewsletterForm"
-  },
-  {
-   "name": "AuthForm",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-form-card",
-    "jk-form-card__title",
-    "jk-row"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs AuthForm"
-  },
-  {
-   "name": "CheckoutForm",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-checkout",
-    "jk-checkout__row",
-    "jk-checkout__section",
-    "jk-checkout__summary",
-    "jk-form-card",
-    "jk-form-card__title",
-    "jk-hint"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs CheckoutForm"
-  },
-  {
-   "name": "Invoice",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-invoice",
-    "jk-invoice__head",
-    "jk-invoice__parties",
-    "jk-invoice__title",
-    "jk-invoice__total",
-    "jk-muted",
-    "jk-table",
-    "jk-table-wrap"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Invoice"
-  },
-  {
-   "name": "ProfileCard",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-muted",
-    "jk-profile-card",
-    "jk-profile-card__bio",
-    "jk-profile-card__body",
-    "jk-profile-card__cover",
-    "jk-profile-card__name",
-    "jk-profile-card__stats",
-    "jk-row"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ProfileCard"
-  },
-  {
-   "name": "NotificationCenter",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-hint",
-    "jk-muted",
-    "jk-notifications",
-    "jk-notifications__dot",
-    "jk-notifications__head",
-    "jk-notifications__item",
-    "jk-notifications__list",
-    "jk-notifications__main"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs NotificationCenter"
-  },
-  {
-   "name": "ActivityFeed",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-activity",
-    "jk-activity__item",
-    "jk-activity__list",
-    "jk-activity__main",
-    "jk-hint",
-    "jk-muted"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ActivityFeed"
-  },
-  {
-   "name": "Leaderboard",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-leaderboard",
-    "jk-leaderboard__item",
-    "jk-leaderboard__list",
-    "jk-leaderboard__name",
-    "jk-leaderboard__rank",
-    "jk-leaderboard__title",
-    "jk-muted",
-    "jk-sr-only"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Leaderboard"
-  },
-  {
-   "name": "WeatherWidget",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-hint",
-    "jk-muted",
-    "jk-weather",
-    "jk-weather__head",
-    "jk-weather__periods",
-    "jk-weather__temp"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs WeatherWidget"
-  },
-  {
-   "name": "MusicCard",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-hint",
-    "jk-icon-button",
-    "jk-music-card",
-    "jk-music-card__controls",
-    "jk-music-card__cover",
-    "jk-music-card__cover--empty",
-    "jk-music-card__main",
-    "jk-music-card__seek"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs MusicCard"
-  },
-  {
-   "name": "Banner",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-banner",
-    "jk-banner--",
-    "jk-banner__body",
-    "jk-banner__mark"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Banner"
-  },
-  {
-   "name": "CookieConsent",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-cookie-consent",
-    "jk-cookie-consent__actions",
-    "jk-cookie-consent__body",
-    "jk-muted"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs CookieConsent"
-  },
-  {
-   "name": "BackToTop",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-back-to-top"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs BackToTop"
-  },
-  {
-   "name": "ScrollProgress",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-scroll-progress"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ScrollProgress"
-  },
-  {
-   "name": "ImageGallery",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-gallery",
-    "jk-gallery__caption",
-    "jk-gallery__item"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ImageGallery"
-  },
-  {
-   "name": "Lightbox",
-   "category": "New in this expansion (48 components)",
-   "import": "jazz-ui-kit",
-   "cssClasses": [
-    "jk-button",
-    "jk-icon-button",
-    "jk-lightbox",
-    "jk-lightbox-backdrop",
-    "jk-lightbox__controls",
-    "jk-lightbox__figure",
-    "jk-lightbox__head",
-    "jk-media-caption"
-   ],
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Lightbox"
-  },
-  {
-   "name": "Reveal",
-   "category": "Animation variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Reveal"
-  },
-  {
-   "name": "Stagger",
-   "category": "Animation variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs Stagger"
-  },
-  {
-   "name": "HoverLift",
-   "category": "Animation variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs HoverLift"
-  },
-  {
-   "name": "PageTransition",
-   "category": "Animation variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs PageTransition"
-  },
-  {
-   "name": "AnimatedBackground",
-   "category": "Animation variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs AnimatedBackground"
-  },
-  {
-   "name": "LoginSplit",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginSplit"
-  },
-  {
-   "name": "LoginGlassCard",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginGlassCard"
-  },
-  {
-   "name": "LoginOtp",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginOtp"
-  },
-  {
-   "name": "LoginSocial",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginSocial"
-  },
-  {
-   "name": "LoginMagicLink",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginMagicLink"
-  },
-  {
-   "name": "LoginBiometric",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginBiometric"
-  },
-  {
-   "name": "LoginMinimal",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginMinimal"
-  },
-  {
-   "name": "LoginAnimated",
-   "category": "Login variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs LoginAnimated"
-  },
-  {
-   "name": "ThemePickerList",
-   "category": "Themes variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ThemePickerList"
-  },
-  {
-   "name": "ThemePickerDock",
-   "category": "Themes variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ThemePickerDock"
-  },
-  {
-   "name": "ThemePickerFloating",
-   "category": "Themes variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ThemePickerFloating"
-  },
-  {
-   "name": "ThemePreviewCard",
-   "category": "Themes variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ThemePreviewCard"
-  },
-  {
-   "name": "ThemeSwitcherBar",
-   "category": "Themes variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ThemeSwitcherBar"
-  },
-  {
-   "name": "StatCard",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs StatCard"
-  },
-  {
-   "name": "KpiCard",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs KpiCard"
-  },
-  {
-   "name": "ChartWidget",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ChartWidget"
-  },
-  {
-   "name": "ActivityWidget",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ActivityWidget"
-  },
-  {
-   "name": "TableWidget",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs TableWidget"
-  },
-  {
-   "name": "MapWidget",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs MapWidget"
-  },
-  {
-   "name": "CalendarWidget",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs CalendarWidget"
-  },
-  {
-   "name": "ProgressWidget",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs ProgressWidget"
-  },
-  {
-   "name": "QuickActions",
-   "category": "Dashboard variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs QuickActions"
-  },
-  {
-   "name": "HeaderSimple",
-   "category": "Header variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs HeaderSimple"
-  },
-  {
-   "name": "HeaderGlass",
-   "category": "Header variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs HeaderGlass"
-  },
-  {
-   "name": "HeaderCentered",
-   "category": "Header variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs HeaderCentered"
-  },
-  {
-   "name": "HeaderWithSearch",
-   "category": "Header variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs HeaderWithSearch"
-  },
-  {
-   "name": "HeaderAnnouncement",
-   "category": "Header variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs HeaderAnnouncement"
-  },
-  {
-   "name": "FooterSimple",
-   "category": "Footer variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs FooterSimple"
-  },
-  {
-   "name": "FooterColumns",
-   "category": "Footer variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs FooterColumns"
-  },
-  {
-   "name": "FooterGlass",
-   "category": "Footer variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs FooterGlass"
-  },
-  {
-   "name": "FooterNewsletter",
-   "category": "Footer variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs FooterNewsletter"
-  },
-  {
-   "name": "FooterMinimal",
-   "category": "Footer variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs FooterMinimal"
-  },
-  {
-   "name": "SidebarCollapsed",
-   "category": "Sidebar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SidebarCollapsed"
-  },
-  {
-   "name": "SidebarFloating",
-   "category": "Sidebar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SidebarFloating"
-  },
-  {
-   "name": "SidebarGlass",
-   "category": "Sidebar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SidebarGlass"
-  },
-  {
-   "name": "SidebarTree",
-   "category": "Sidebar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SidebarTree"
-  },
-  {
-   "name": "SidebarProfile",
-   "category": "Sidebar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs SidebarProfile"
-  },
-  {
-   "name": "NavbarPill",
-   "category": "Navbar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs NavbarPill"
-  },
-  {
-   "name": "NavbarGlass",
-   "category": "Navbar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs NavbarGlass"
-  },
-  {
-   "name": "NavbarMegaMenu",
-   "category": "Navbar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs NavbarMegaMenu"
-  },
-  {
-   "name": "NavbarMobileDrawer",
-   "category": "Navbar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs NavbarMobileDrawer"
-  },
-  {
-   "name": "BottomNav",
-   "category": "Navbar variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs BottomNav"
-  },
-  {
-   "name": "BreadcrumbPill",
-   "category": "Breadcrumbs variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs BreadcrumbPill"
-  },
-  {
-   "name": "BreadcrumbGlass",
-   "category": "Breadcrumbs variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs BreadcrumbGlass"
-  },
-  {
-   "name": "BreadcrumbDropdown",
-   "category": "Breadcrumbs variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs BreadcrumbDropdown"
-  },
-  {
-   "name": "BreadcrumbSteps",
-   "category": "Breadcrumbs variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs BreadcrumbSteps"
-  },
-  {
-   "name": "BreadcrumbBack",
-   "category": "Breadcrumbs variant",
-   "import": "jazz-ui-kit",
-   "source": "src/variants.tsx",
-   "css": "src/variants.css",
-   "importPath": "jazz-ui-kit",
-   "pickCommand": "node scripts/pick.mjs BreadcrumbBack"
+  "themes": [
+    {
+      "id": "amber",
+      "name": "Amber",
+      "category": "gem",
+      "accent": "#f59e0b",
+      "borderRgb": "255,235,200",
+      "recommendedMode": "both",
+      "description": "Warm gold, the kit default.",
+      "wallpaper": "warm-classical.webp"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "gem",
+      "accent": "#e11d48",
+      "borderRgb": "255,205,215",
+      "recommendedMode": "both",
+      "description": "Deep red jewel.",
+      "wallpaper": null
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald",
+      "category": "gem",
+      "accent": "#10b981",
+      "borderRgb": "200,255,230",
+      "recommendedMode": "both",
+      "description": "Green jewel, finance and growth.",
+      "wallpaper": null
+    },
+    {
+      "id": "sapphire",
+      "name": "Sapphire",
+      "category": "gem",
+      "accent": "#2563eb",
+      "borderRgb": "200,220,255",
+      "recommendedMode": "both",
+      "description": "Trust blue, enterprise.",
+      "wallpaper": "dubai-night.webp"
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "category": "gem",
+      "accent": "#9333ea",
+      "borderRgb": "230,210,255",
+      "recommendedMode": "both",
+      "description": "Violet jewel, creative AI.",
+      "wallpaper": null
+    },
+    {
+      "id": "topaz",
+      "name": "Topaz",
+      "category": "gem",
+      "accent": "#f97316",
+      "borderRgb": "255,225,195",
+      "recommendedMode": "both",
+      "description": "Orange jewel, energy.",
+      "wallpaper": null
+    },
+    {
+      "id": "aquamarine",
+      "name": "Aquamarine",
+      "category": "gem",
+      "accent": "#14b8a6",
+      "borderRgb": "195,250,240",
+      "recommendedMode": "both",
+      "description": "Teal water jewel.",
+      "wallpaper": null
+    },
+    {
+      "id": "rose",
+      "name": "Rose Quartz",
+      "category": "gem",
+      "accent": "#f472b6",
+      "borderRgb": "255,215,235",
+      "recommendedMode": "both",
+      "description": "Soft pink quartz.",
+      "wallpaper": null
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "category": "gem",
+      "accent": "#e5e7eb",
+      "borderRgb": "235,238,245",
+      "recommendedMode": "both",
+      "description": "Monochrome black jewel.",
+      "wallpaper": null
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl",
+      "category": "gem",
+      "accent": "#e7c98a",
+      "borderRgb": "255,246,225",
+      "recommendedMode": "both",
+      "description": "Ivory champagne.",
+      "wallpaper": null
+    },
+    {
+      "id": "rubellite",
+      "name": "Rubellite",
+      "category": "gem",
+      "accent": "#c2185b",
+      "borderRgb": "255,205,228",
+      "recommendedMode": "both",
+      "description": "Hot pink tourmaline.",
+      "wallpaper": null
+    },
+    {
+      "id": "peridot",
+      "name": "Peridot",
+      "category": "gem",
+      "accent": "#a3c614",
+      "borderRgb": "235,250,190",
+      "recommendedMode": "both",
+      "description": "Lime-green jewel, fresh.",
+      "wallpaper": null
+    },
+    {
+      "id": "tourmaline",
+      "name": "Tourmaline",
+      "category": "gem",
+      "accent": "#0f766e",
+      "borderRgb": "190,250,245",
+      "recommendedMode": "both",
+      "description": "Teal-pink watermelon jewel.",
+      "wallpaper": null
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "category": "gem",
+      "accent": "#dbeafe",
+      "borderRgb": "240,248,255",
+      "recommendedMode": "both",
+      "description": "Ice-white sparkle.",
+      "wallpaper": null
+    },
+    {
+      "id": "neumorphic",
+      "name": "Neumorphic",
+      "category": "material",
+      "accent": "#4f5bd5",
+      "borderRgb": "255,255,255",
+      "recommendedMode": "day",
+      "description": "Soft extruded, dual shadow.",
+      "wallpaper": null
+    },
+    {
+      "id": "skeuomorphic",
+      "name": "Skeuomorphic",
+      "category": "material",
+      "accent": "#8a5f1a",
+      "borderRgb": "255,230,190",
+      "recommendedMode": "both",
+      "description": "Leather, brass and bevel.",
+      "wallpaper": null
+    },
+    {
+      "id": "material-dark",
+      "name": "Dark Material",
+      "category": "material",
+      "accent": "#f5f5f4",
+      "borderRgb": "240,240,245",
+      "recommendedMode": "dark",
+      "description": "Near-black opaque material.",
+      "wallpaper": null
+    },
+    {
+      "id": "soft",
+      "name": "Soft",
+      "category": "material",
+      "accent": "#f9a8d4",
+      "borderRgb": "255,230,242",
+      "recommendedMode": "both",
+      "description": "Pillow-soft pastel glass.",
+      "wallpaper": null
+    },
+    {
+      "id": "frosted",
+      "name": "Frosted",
+      "category": "material",
+      "accent": "#0369a1",
+      "borderRgb": "235,248,255",
+      "recommendedMode": "both",
+      "description": "Milky frosted glass, high blur.",
+      "wallpaper": null
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome",
+      "category": "material",
+      "accent": "#cbd5e1",
+      "borderRgb": "248,250,252",
+      "recommendedMode": "both",
+      "description": "Polished metal edge.",
+      "wallpaper": null
+    },
+    {
+      "id": "acrylic",
+      "name": "Acrylic",
+      "category": "material",
+      "accent": "#2563eb",
+      "borderRgb": "220,238,255",
+      "recommendedMode": "both",
+      "description": "Blur plus grain feel.",
+      "wallpaper": null
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "category": "material",
+      "accent": "#c2410c",
+      "borderRgb": "255,255,255",
+      "recommendedMode": "day",
+      "description": "Matte claymorphism.",
+      "wallpaper": null
+    },
+    {
+      "id": "glossy",
+      "name": "Glossy",
+      "category": "material",
+      "accent": "#0e7490",
+      "borderRgb": "220,252,255",
+      "recommendedMode": "both",
+      "description": "Wet-look gloss.",
+      "wallpaper": null
+    },
+    {
+      "id": "iridescent",
+      "name": "Iridescent",
+      "category": "material",
+      "accent": "#9333ea",
+      "borderRgb": "250,230,255",
+      "recommendedMode": "both",
+      "description": "Oil-slick rainbow sheen.",
+      "wallpaper": null
+    },
+    {
+      "id": "liquid-glass",
+      "name": "Liquid Glass",
+      "category": "scene",
+      "accent": "#f59e0b",
+      "borderRgb": "255,235,200",
+      "recommendedMode": "both",
+      "description": "Transparent shell over rich art.",
+      "wallpaper": "classical-painting.webp"
+    },
+    {
+      "id": "classical-painting",
+      "name": "Classical Painting",
+      "category": "scene",
+      "accent": "#b45309",
+      "borderRgb": "255,238,205",
+      "recommendedMode": "dark",
+      "description": "Golden oil-painting valley.",
+      "wallpaper": "classical-painting.webp"
+    },
+    {
+      "id": "dubai-night",
+      "name": "Dubai Night",
+      "category": "scene",
+      "accent": "#0369a1",
+      "borderRgb": "210,240,255",
+      "recommendedMode": "dark",
+      "description": "Skyline glow, cyan waves.",
+      "wallpaper": "dubai-night.webp"
+    },
+    {
+      "id": "marble",
+      "name": "Marble",
+      "category": "scene",
+      "accent": "#7c3aed",
+      "borderRgb": "238,232,255",
+      "recommendedMode": "both",
+      "description": "Molten marble swirls.",
+      "wallpaper": "marble-glass.webp"
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "category": "scene",
+      "accent": "#e11d48",
+      "borderRgb": "255,228,220",
+      "recommendedMode": "both",
+      "description": "Coral dusk over violet.",
+      "wallpaper": null
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "category": "scene",
+      "accent": "#0f766e",
+      "borderRgb": "205,250,245",
+      "recommendedMode": "both",
+      "description": "Deep sea teal to blue.",
+      "wallpaper": null
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "category": "scene",
+      "accent": "#15803d",
+      "borderRgb": "220,252,225",
+      "recommendedMode": "both",
+      "description": "Canopy greens, calm.",
+      "wallpaper": null
+    },
+    {
+      "id": "rose-gold",
+      "name": "Rose Gold",
+      "category": "scene",
+      "accent": "#e8a2a2",
+      "borderRgb": "255,232,228",
+      "recommendedMode": "both",
+      "description": "Blush metal, premium.",
+      "wallpaper": null
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "category": "scene",
+      "accent": "#4f46e5",
+      "borderRgb": "225,230,255",
+      "recommendedMode": "dark",
+      "description": "Indigo night.",
+      "wallpaper": null
+    },
+    {
+      "id": "arctic",
+      "name": "Arctic",
+      "category": "scene",
+      "accent": "#0369a1",
+      "borderRgb": "255,255,255",
+      "recommendedMode": "day",
+      "description": "Ice light, pale blue.",
+      "wallpaper": null
+    },
+    {
+      "id": "desert",
+      "name": "Desert",
+      "category": "scene",
+      "accent": "#b45309",
+      "borderRgb": "255,238,205",
+      "recommendedMode": "both",
+      "description": "Dune gold, terracotta.",
+      "wallpaper": null
+    },
+    {
+      "id": "neon-cyber",
+      "name": "Neon Cyber",
+      "category": "scene",
+      "accent": "#22ffcc",
+      "borderRgb": "190,255,240",
+      "recommendedMode": "dark",
+      "description": "Optional neon, sparingly.",
+      "wallpaper": null
+    },
+    {
+      "id": "pastel",
+      "name": "Pastel",
+      "category": "scene",
+      "accent": "#db2777",
+      "borderRgb": "255,255,255",
+      "recommendedMode": "day",
+      "description": "Candy pastel, friendly.",
+      "wallpaper": null
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "category": "scene",
+      "accent": "#111827",
+      "borderRgb": "31,41,55",
+      "recommendedMode": "day",
+      "description": "Neutral, zero colour.",
+      "wallpaper": null
+    },
+    {
+      "id": "royal",
+      "name": "Royal",
+      "category": "scene",
+      "accent": "#facc15",
+      "borderRgb": "255,244,205",
+      "recommendedMode": "dark",
+      "description": "Purple and gold.",
+      "wallpaper": null
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "category": "scene",
+      "accent": "#7c4a1e",
+      "borderRgb": "255,236,214",
+      "recommendedMode": "both",
+      "description": "Espresso browns.",
+      "wallpaper": null
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "category": "scene",
+      "accent": "#047857",
+      "borderRgb": "255,255,255",
+      "recommendedMode": "day",
+      "description": "Fresh mint light.",
+      "wallpaper": null
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "category": "scene",
+      "accent": "#7c3aed",
+      "borderRgb": "255,255,255",
+      "recommendedMode": "day",
+      "description": "Soft violet fields.",
+      "wallpaper": null
+    },
+    {
+      "id": "coral",
+      "name": "Coral",
+      "category": "scene",
+      "accent": "#e11d48",
+      "borderRgb": "255,255,255",
+      "recommendedMode": "both",
+      "description": "Warm coral reef light.",
+      "wallpaper": null
+    },
+    {
+      "id": "indigo",
+      "name": "Indigo",
+      "category": "scene",
+      "accent": "#4f46e5",
+      "borderRgb": "228,230,255",
+      "recommendedMode": "both",
+      "description": "Deep indigo, SaaS.",
+      "wallpaper": null
+    }
+  ],
+  "themePicker": {
+    "component": "ThemePicker",
+    "rule": "Ship on every website so users can select their theme",
+    "defaultTheme": "liquid-glass",
+    "defaultMode": "system",
+    "count": 44,
+    "categories": {
+      "gem": 14,
+      "material": 10,
+      "scene": 20
+    },
+    "storageKeys": [
+      "jazz-ui-theme-preset",
+      "jazz-ui-mode"
+    ],
+    "vanillaClasses": [
+      "jk-theme-gallery",
+      "jk-theme-card"
+    ],
+    "docs": "docs/themes.md"
+  },
+  "i18n": {
+    "library": "createI18n",
+    "react": "I18nProvider + useI18n",
+    "vanilla": "src/i18n.vanilla.js",
+    "defaultLocale": "en",
+    "neverAutoSwitchFromDeviceLocale": true,
+    "storageKey": "jazz-ui-lang",
+    "coreKeys": 48,
+    "localeFiles": "locales/<code>.json",
+    "languages": [
+      {
+        "code": "en",
+        "label": "English",
+        "nativeLabel": "English",
+        "dir": "ltr"
+      },
+      {
+        "code": "hi",
+        "label": "Hindi",
+        "nativeLabel": "\u0939\u093f\u0928\u094d\u0926\u0940",
+        "dir": "ltr"
+      },
+      {
+        "code": "ar",
+        "label": "Arabic",
+        "nativeLabel": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+        "dir": "rtl"
+      },
+      {
+        "code": "ur",
+        "label": "Urdu",
+        "nativeLabel": "\u0627\u0631\u062f\u0648",
+        "dir": "rtl"
+      },
+      {
+        "code": "mr",
+        "label": "Marathi",
+        "nativeLabel": "\u092e\u0930\u093e\u0920\u0940",
+        "dir": "ltr"
+      },
+      {
+        "code": "ta",
+        "label": "Tamil",
+        "nativeLabel": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd",
+        "dir": "ltr"
+      },
+      {
+        "code": "te",
+        "label": "Telugu",
+        "nativeLabel": "\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41",
+        "dir": "ltr"
+      },
+      {
+        "code": "bn",
+        "label": "Bengali",
+        "nativeLabel": "\u09ac\u09be\u0982\u09b2\u09be",
+        "dir": "ltr"
+      },
+      {
+        "code": "ml",
+        "label": "Malayalam",
+        "nativeLabel": "\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02",
+        "dir": "ltr"
+      },
+      {
+        "code": "kn",
+        "label": "Kannada",
+        "nativeLabel": "\u0c95\u0ca8\u0ccd\u0ca8\u0ca1",
+        "dir": "ltr"
+      },
+      {
+        "code": "gu",
+        "label": "Gujarati",
+        "nativeLabel": "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0",
+        "dir": "ltr"
+      },
+      {
+        "code": "pa",
+        "label": "Punjabi",
+        "nativeLabel": "\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40",
+        "dir": "ltr"
+      },
+      {
+        "code": "es",
+        "label": "Spanish",
+        "nativeLabel": "Espa\u00f1ol",
+        "dir": "ltr"
+      },
+      {
+        "code": "fr",
+        "label": "French",
+        "nativeLabel": "Fran\u00e7ais",
+        "dir": "ltr"
+      },
+      {
+        "code": "de",
+        "label": "German",
+        "nativeLabel": "Deutsch",
+        "dir": "ltr"
+      },
+      {
+        "code": "pt",
+        "label": "Portuguese",
+        "nativeLabel": "Portugu\u00eas",
+        "dir": "ltr"
+      },
+      {
+        "code": "ja",
+        "label": "Japanese",
+        "nativeLabel": "\u65e5\u672c\u8a9e",
+        "dir": "ltr"
+      },
+      {
+        "code": "ko",
+        "label": "Korean",
+        "nativeLabel": "\ud55c\uad6d\uc5b4",
+        "dir": "ltr"
+      },
+      {
+        "code": "zh",
+        "label": "Chinese (Simplified)",
+        "nativeLabel": "\u7b80\u4f53\u4e2d\u6587",
+        "dir": "ltr"
+      },
+      {
+        "code": "ru",
+        "label": "Russian",
+        "nativeLabel": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+        "dir": "ltr"
+      },
+      {
+        "code": "it",
+        "label": "Italian",
+        "nativeLabel": "Italiano",
+        "dir": "ltr"
+      },
+      {
+        "code": "tr",
+        "label": "Turkish",
+        "nativeLabel": "T\u00fcrk\u00e7e",
+        "dir": "ltr"
+      }
+    ],
+    "features": [
+      "t() interpolation",
+      "Intl.PluralRules pluralization",
+      "Intl number/date/currency/relative/list formatting",
+      "missing-key fallback locale->en->key",
+      "lazy locale JSON",
+      "persisted choice",
+      "RTL dir handling",
+      "mother-tongue language picker data"
+    ]
+  },
+  "variantPack": {
+    "count": 52,
+    "totalComponents": 165,
+    "categories": [
+      "animation",
+      "login",
+      "themes",
+      "dashboard",
+      "header",
+      "footer",
+      "sidebar",
+      "navbar",
+      "breadcrumbs"
+    ],
+    "docs": "docs/variants.md",
+    "demo": "demo/index.html#variants"
+  },
+  "pick": {
+    "catalogue": "demo/catalogue.html",
+    "script": "node scripts/pick.mjs <Component...> [--out dir] [--force]",
+    "list": "node scripts/pick.mjs --list [--category Forms] [--search table]",
+    "docs": "docs/pick-what-you-need.md",
+    "treeShaking": "Named imports from jazz-ui-kit; package.json sideEffects only CSS, unused components are tree-shaken. Pick script emits picked.css subset.",
+    "rule": "When a user needs only some components, offer the catalogue/pick script instead of copying the whole kit."
+  },
+  "aurora": {
+    "components": [
+      "AuroraBackground",
+      "AuroraLogin"
+    ],
+    "vanilla": "src/aurora.vanilla.js",
+    "states": [
+      "idle",
+      "typing",
+      "error",
+      "success"
+    ],
+    "demoPassword": "aurora (demo only, labelled)",
+    "rule": "Typing pulses light; wrong password = red storm + shake + explained error; correct = colour flood + split-text welcome. Reduced-motion = still scene."
   }
- ],
- "aliases": [
-  "GlassShell",
-  "GlassCard",
-  "GlassNav",
-  "GlassDock",
-  "GlassButton",
-  "GlassPill",
-  "GlassInput",
-  "GlassModal",
-  "GlassToast"
- ],
- "icons": {
-  "count": 160,
-  "names": [
-   "activity",
-   "alert",
-   "archive",
-   "arrow-down",
-   "arrow-left",
-   "arrow-right",
-   "arrow-up",
-   "at-sign",
-   "award",
-   "barcode",
-   "battery",
-   "bell",
-   "bell-off",
-   "bluetooth",
-   "book",
-   "bookmark",
-   "box",
-   "briefcase",
-   "bug",
-   "calendar",
-   "calendar-days",
-   "camera",
-   "cart",
-   "chart-bar",
-   "chart-line",
-   "check",
-   "check-circle",
-   "chevron-down",
-   "chevron-left",
-   "chevron-right",
-   "chevron-up",
-   "clipboard",
-   "clock",
-   "close",
-   "cloud",
-   "cloud-download",
-   "cloud-upload",
-   "code",
-   "coffee",
-   "compass",
-   "copy",
-   "cpu",
-   "credit-card",
-   "database",
-   "download",
-   "droplet",
-   "external",
-   "eye",
-   "eye-off",
-   "file",
-   "file-archive",
-   "file-audio",
-   "file-code",
-   "file-image",
-   "file-plus",
-   "file-text",
-   "file-video",
-   "filter",
-   "flag",
-   "folder",
-   "folder-open",
-   "folder-plus",
-   "gem",
-   "gift",
-   "git-branch",
-   "git-merge",
-   "git-pull-request",
-   "globe",
-   "graduation",
-   "grid",
-   "hard-drive",
-   "hash",
-   "headphones",
-   "heart",
-   "help",
-   "home",
-   "image",
-   "info",
-   "key",
-   "keyboard",
-   "layers",
-   "layout",
-   "leaf",
-   "link",
-   "list",
-   "lock",
-   "mail",
-   "map",
-   "map-pin",
-   "menu",
-   "message",
-   "message-circle",
-   "mic",
-   "mic-off",
-   "minus",
-   "monitor",
-   "moon",
-   "more-horizontal",
-   "more-vertical",
-   "mouse",
-   "music",
-   "package",
-   "palette",
-   "paperclip",
-   "pause",
-   "pause-circle",
-   "pencil",
-   "phone",
-   "plane",
-   "play",
-   "play-circle",
-   "plus",
-   "printer",
-   "qr-code",
-   "receipt",
-   "refresh",
-   "repeat",
-   "save",
-   "scan",
-   "scissors",
-   "search",
-   "send",
-   "server",
-   "settings",
-   "share",
-   "shield",
-   "shopping-bag",
-   "shuffle",
-   "sidebar",
-   "skip-back",
-   "skip-forward",
-   "sliders",
-   "smartphone",
-   "sparkles",
-   "star",
-   "stop-circle",
-   "sun",
-   "tablet",
-   "tag",
-   "terminal",
-   "thumbs-up",
-   "timer",
-   "trash",
-   "trending-up",
-   "truck",
-   "unlock",
-   "upload",
-   "user",
-   "user-plus",
-   "users",
-   "video",
-   "video-off",
-   "volume",
-   "volume-low",
-   "volume-x",
-   "wallet",
-   "wifi",
-   "wifi-off",
-   "x-circle",
-   "zap"
-  ],
-  "source": "icons/icons.json",
-  "style": "original SVG, 24 viewBox, 1.75 stroke, currentColor"
- },
- "templates": [
-  "dashboard",
-  "landing",
-  "portfolio",
-  "login",
-  "pricing",
-  "settings"
- ],
- "wallpapers": [
-  "classical-painting",
-  "warm-classical",
-  "dubai-night",
-  "marble-glass"
- ],
- "themes": [
-  {
-   "id": "amber",
-   "name": "Amber",
-   "category": "gem",
-   "accent": "#f59e0b",
-   "borderRgb": "255,235,200",
-   "recommendedMode": "both",
-   "description": "Warm gold, the kit default.",
-   "wallpaper": "warm-classical.webp"
-  },
-  {
-   "id": "ruby",
-   "name": "Ruby",
-   "category": "gem",
-   "accent": "#e11d48",
-   "borderRgb": "255,205,215",
-   "recommendedMode": "both",
-   "description": "Deep red jewel.",
-   "wallpaper": null
-  },
-  {
-   "id": "emerald",
-   "name": "Emerald",
-   "category": "gem",
-   "accent": "#10b981",
-   "borderRgb": "200,255,230",
-   "recommendedMode": "both",
-   "description": "Green jewel, finance and growth.",
-   "wallpaper": null
-  },
-  {
-   "id": "sapphire",
-   "name": "Sapphire",
-   "category": "gem",
-   "accent": "#2563eb",
-   "borderRgb": "200,220,255",
-   "recommendedMode": "both",
-   "description": "Trust blue, enterprise.",
-   "wallpaper": "dubai-night.webp"
-  },
-  {
-   "id": "amethyst",
-   "name": "Amethyst",
-   "category": "gem",
-   "accent": "#9333ea",
-   "borderRgb": "230,210,255",
-   "recommendedMode": "both",
-   "description": "Violet jewel, creative AI.",
-   "wallpaper": null
-  },
-  {
-   "id": "topaz",
-   "name": "Topaz",
-   "category": "gem",
-   "accent": "#f97316",
-   "borderRgb": "255,225,195",
-   "recommendedMode": "both",
-   "description": "Orange jewel, energy.",
-   "wallpaper": null
-  },
-  {
-   "id": "aquamarine",
-   "name": "Aquamarine",
-   "category": "gem",
-   "accent": "#14b8a6",
-   "borderRgb": "195,250,240",
-   "recommendedMode": "both",
-   "description": "Teal water jewel.",
-   "wallpaper": null
-  },
-  {
-   "id": "rose",
-   "name": "Rose Quartz",
-   "category": "gem",
-   "accent": "#f472b6",
-   "borderRgb": "255,215,235",
-   "recommendedMode": "both",
-   "description": "Soft pink quartz.",
-   "wallpaper": null
-  },
-  {
-   "id": "onyx",
-   "name": "Onyx",
-   "category": "gem",
-   "accent": "#e5e7eb",
-   "borderRgb": "235,238,245",
-   "recommendedMode": "both",
-   "description": "Monochrome black jewel.",
-   "wallpaper": null
-  },
-  {
-   "id": "pearl",
-   "name": "Pearl",
-   "category": "gem",
-   "accent": "#e7c98a",
-   "borderRgb": "255,246,225",
-   "recommendedMode": "both",
-   "description": "Ivory champagne.",
-   "wallpaper": null
-  },
-  {
-   "id": "rubellite",
-   "name": "Rubellite",
-   "category": "gem",
-   "accent": "#c2185b",
-   "borderRgb": "255,205,228",
-   "recommendedMode": "both",
-   "description": "Hot pink tourmaline.",
-   "wallpaper": null
-  },
-  {
-   "id": "peridot",
-   "name": "Peridot",
-   "category": "gem",
-   "accent": "#a3c614",
-   "borderRgb": "235,250,190",
-   "recommendedMode": "both",
-   "description": "Lime-green jewel, fresh.",
-   "wallpaper": null
-  },
-  {
-   "id": "tourmaline",
-   "name": "Tourmaline",
-   "category": "gem",
-   "accent": "#0f766e",
-   "borderRgb": "190,250,245",
-   "recommendedMode": "both",
-   "description": "Teal-pink watermelon jewel.",
-   "wallpaper": null
-  },
-  {
-   "id": "diamond",
-   "name": "Diamond",
-   "category": "gem",
-   "accent": "#dbeafe",
-   "borderRgb": "240,248,255",
-   "recommendedMode": "both",
-   "description": "Ice-white sparkle.",
-   "wallpaper": null
-  },
-  {
-   "id": "neumorphic",
-   "name": "Neumorphic",
-   "category": "material",
-   "accent": "#4f5bd5",
-   "borderRgb": "255,255,255",
-   "recommendedMode": "day",
-   "description": "Soft extruded, dual shadow.",
-   "wallpaper": null
-  },
-  {
-   "id": "skeuomorphic",
-   "name": "Skeuomorphic",
-   "category": "material",
-   "accent": "#8a5f1a",
-   "borderRgb": "255,230,190",
-   "recommendedMode": "both",
-   "description": "Leather, brass and bevel.",
-   "wallpaper": null
-  },
-  {
-   "id": "material-dark",
-   "name": "Dark Material",
-   "category": "material",
-   "accent": "#f5f5f4",
-   "borderRgb": "240,240,245",
-   "recommendedMode": "dark",
-   "description": "Near-black opaque material.",
-   "wallpaper": null
-  },
-  {
-   "id": "soft",
-   "name": "Soft",
-   "category": "material",
-   "accent": "#f9a8d4",
-   "borderRgb": "255,230,242",
-   "recommendedMode": "both",
-   "description": "Pillow-soft pastel glass.",
-   "wallpaper": null
-  },
-  {
-   "id": "frosted",
-   "name": "Frosted",
-   "category": "material",
-   "accent": "#0369a1",
-   "borderRgb": "235,248,255",
-   "recommendedMode": "both",
-   "description": "Milky frosted glass, high blur.",
-   "wallpaper": null
-  },
-  {
-   "id": "chrome",
-   "name": "Chrome",
-   "category": "material",
-   "accent": "#cbd5e1",
-   "borderRgb": "248,250,252",
-   "recommendedMode": "both",
-   "description": "Polished metal edge.",
-   "wallpaper": null
-  },
-  {
-   "id": "acrylic",
-   "name": "Acrylic",
-   "category": "material",
-   "accent": "#2563eb",
-   "borderRgb": "220,238,255",
-   "recommendedMode": "both",
-   "description": "Blur plus grain feel.",
-   "wallpaper": null
-  },
-  {
-   "id": "clay",
-   "name": "Clay",
-   "category": "material",
-   "accent": "#c2410c",
-   "borderRgb": "255,255,255",
-   "recommendedMode": "day",
-   "description": "Matte claymorphism.",
-   "wallpaper": null
-  },
-  {
-   "id": "glossy",
-   "name": "Glossy",
-   "category": "material",
-   "accent": "#0e7490",
-   "borderRgb": "220,252,255",
-   "recommendedMode": "both",
-   "description": "Wet-look gloss.",
-   "wallpaper": null
-  },
-  {
-   "id": "iridescent",
-   "name": "Iridescent",
-   "category": "material",
-   "accent": "#9333ea",
-   "borderRgb": "250,230,255",
-   "recommendedMode": "both",
-   "description": "Oil-slick rainbow sheen.",
-   "wallpaper": null
-  },
-  {
-   "id": "liquid-glass",
-   "name": "Liquid Glass",
-   "category": "scene",
-   "accent": "#f59e0b",
-   "borderRgb": "255,235,200",
-   "recommendedMode": "both",
-   "description": "Transparent shell over rich art.",
-   "wallpaper": "classical-painting.webp"
-  },
-  {
-   "id": "classical-painting",
-   "name": "Classical Painting",
-   "category": "scene",
-   "accent": "#b45309",
-   "borderRgb": "255,238,205",
-   "recommendedMode": "dark",
-   "description": "Golden oil-painting valley.",
-   "wallpaper": "classical-painting.webp"
-  },
-  {
-   "id": "dubai-night",
-   "name": "Dubai Night",
-   "category": "scene",
-   "accent": "#0369a1",
-   "borderRgb": "210,240,255",
-   "recommendedMode": "dark",
-   "description": "Skyline glow, cyan waves.",
-   "wallpaper": "dubai-night.webp"
-  },
-  {
-   "id": "marble",
-   "name": "Marble",
-   "category": "scene",
-   "accent": "#7c3aed",
-   "borderRgb": "238,232,255",
-   "recommendedMode": "both",
-   "description": "Molten marble swirls.",
-   "wallpaper": "marble-glass.webp"
-  },
-  {
-   "id": "sunset",
-   "name": "Sunset",
-   "category": "scene",
-   "accent": "#e11d48",
-   "borderRgb": "255,228,220",
-   "recommendedMode": "both",
-   "description": "Coral dusk over violet.",
-   "wallpaper": null
-  },
-  {
-   "id": "ocean",
-   "name": "Ocean",
-   "category": "scene",
-   "accent": "#0f766e",
-   "borderRgb": "205,250,245",
-   "recommendedMode": "both",
-   "description": "Deep sea teal to blue.",
-   "wallpaper": null
-  },
-  {
-   "id": "forest",
-   "name": "Forest",
-   "category": "scene",
-   "accent": "#15803d",
-   "borderRgb": "220,252,225",
-   "recommendedMode": "both",
-   "description": "Canopy greens, calm.",
-   "wallpaper": null
-  },
-  {
-   "id": "rose-gold",
-   "name": "Rose Gold",
-   "category": "scene",
-   "accent": "#e8a2a2",
-   "borderRgb": "255,232,228",
-   "recommendedMode": "both",
-   "description": "Blush metal, premium.",
-   "wallpaper": null
-  },
-  {
-   "id": "midnight",
-   "name": "Midnight",
-   "category": "scene",
-   "accent": "#4f46e5",
-   "borderRgb": "225,230,255",
-   "recommendedMode": "dark",
-   "description": "Indigo night.",
-   "wallpaper": null
-  },
-  {
-   "id": "arctic",
-   "name": "Arctic",
-   "category": "scene",
-   "accent": "#0369a1",
-   "borderRgb": "255,255,255",
-   "recommendedMode": "day",
-   "description": "Ice light, pale blue.",
-   "wallpaper": null
-  },
-  {
-   "id": "desert",
-   "name": "Desert",
-   "category": "scene",
-   "accent": "#b45309",
-   "borderRgb": "255,238,205",
-   "recommendedMode": "both",
-   "description": "Dune gold, terracotta.",
-   "wallpaper": null
-  },
-  {
-   "id": "neon-cyber",
-   "name": "Neon Cyber",
-   "category": "scene",
-   "accent": "#22ffcc",
-   "borderRgb": "190,255,240",
-   "recommendedMode": "dark",
-   "description": "Optional neon, sparingly.",
-   "wallpaper": null
-  },
-  {
-   "id": "pastel",
-   "name": "Pastel",
-   "category": "scene",
-   "accent": "#db2777",
-   "borderRgb": "255,255,255",
-   "recommendedMode": "day",
-   "description": "Candy pastel, friendly.",
-   "wallpaper": null
-  },
-  {
-   "id": "mono",
-   "name": "Mono",
-   "category": "scene",
-   "accent": "#111827",
-   "borderRgb": "31,41,55",
-   "recommendedMode": "day",
-   "description": "Neutral, zero colour.",
-   "wallpaper": null
-  },
-  {
-   "id": "royal",
-   "name": "Royal",
-   "category": "scene",
-   "accent": "#facc15",
-   "borderRgb": "255,244,205",
-   "recommendedMode": "dark",
-   "description": "Purple and gold.",
-   "wallpaper": null
-  },
-  {
-   "id": "coffee",
-   "name": "Coffee",
-   "category": "scene",
-   "accent": "#7c4a1e",
-   "borderRgb": "255,236,214",
-   "recommendedMode": "both",
-   "description": "Espresso browns.",
-   "wallpaper": null
-  },
-  {
-   "id": "mint",
-   "name": "Mint",
-   "category": "scene",
-   "accent": "#047857",
-   "borderRgb": "255,255,255",
-   "recommendedMode": "day",
-   "description": "Fresh mint light.",
-   "wallpaper": null
-  },
-  {
-   "id": "lavender",
-   "name": "Lavender",
-   "category": "scene",
-   "accent": "#7c3aed",
-   "borderRgb": "255,255,255",
-   "recommendedMode": "day",
-   "description": "Soft violet fields.",
-   "wallpaper": null
-  },
-  {
-   "id": "coral",
-   "name": "Coral",
-   "category": "scene",
-   "accent": "#e11d48",
-   "borderRgb": "255,255,255",
-   "recommendedMode": "both",
-   "description": "Warm coral reef light.",
-   "wallpaper": null
-  },
-  {
-   "id": "indigo",
-   "name": "Indigo",
-   "category": "scene",
-   "accent": "#4f46e5",
-   "borderRgb": "228,230,255",
-   "recommendedMode": "both",
-   "description": "Deep indigo, SaaS.",
-   "wallpaper": null
-  }
- ],
- "themePicker": {
-  "component": "ThemePicker",
-  "rule": "Ship on every website so users can select their theme",
-  "defaultTheme": "liquid-glass",
-  "defaultMode": "system",
-  "count": 44,
-  "categories": {
-   "gem": 14,
-   "material": 10,
-   "scene": 20
-  },
-  "storageKeys": [
-   "jazz-ui-theme-preset",
-   "jazz-ui-mode"
-  ],
-  "vanillaClasses": [
-   "jk-theme-gallery",
-   "jk-theme-card"
-  ],
-  "docs": "docs/themes.md"
- },
- "i18n": {
-  "library": "createI18n",
-  "react": "I18nProvider + useI18n",
-  "vanilla": "src/i18n.vanilla.js",
-  "defaultLocale": "en",
-  "neverAutoSwitchFromDeviceLocale": true,
-  "storageKey": "jazz-ui-lang",
-  "coreKeys": 48,
-  "localeFiles": "locales/<code>.json",
-  "languages": [
-   {
-    "code": "en",
-    "label": "English",
-    "nativeLabel": "English",
-    "dir": "ltr"
-   },
-   {
-    "code": "hi",
-    "label": "Hindi",
-    "nativeLabel": "हिन्दी",
-    "dir": "ltr"
-   },
-   {
-    "code": "ar",
-    "label": "Arabic",
-    "nativeLabel": "العربية",
-    "dir": "rtl"
-   },
-   {
-    "code": "ur",
-    "label": "Urdu",
-    "nativeLabel": "اردو",
-    "dir": "rtl"
-   },
-   {
-    "code": "mr",
-    "label": "Marathi",
-    "nativeLabel": "मराठी",
-    "dir": "ltr"
-   },
-   {
-    "code": "ta",
-    "label": "Tamil",
-    "nativeLabel": "தமிழ்",
-    "dir": "ltr"
-   },
-   {
-    "code": "te",
-    "label": "Telugu",
-    "nativeLabel": "తెలుగు",
-    "dir": "ltr"
-   },
-   {
-    "code": "bn",
-    "label": "Bengali",
-    "nativeLabel": "বাংলা",
-    "dir": "ltr"
-   },
-   {
-    "code": "ml",
-    "label": "Malayalam",
-    "nativeLabel": "മലയാളം",
-    "dir": "ltr"
-   },
-   {
-    "code": "kn",
-    "label": "Kannada",
-    "nativeLabel": "ಕನ್ನಡ",
-    "dir": "ltr"
-   },
-   {
-    "code": "gu",
-    "label": "Gujarati",
-    "nativeLabel": "ગુજરાતી",
-    "dir": "ltr"
-   },
-   {
-    "code": "pa",
-    "label": "Punjabi",
-    "nativeLabel": "ਪੰਜਾਬੀ",
-    "dir": "ltr"
-   },
-   {
-    "code": "es",
-    "label": "Spanish",
-    "nativeLabel": "Español",
-    "dir": "ltr"
-   },
-   {
-    "code": "fr",
-    "label": "French",
-    "nativeLabel": "Français",
-    "dir": "ltr"
-   },
-   {
-    "code": "de",
-    "label": "German",
-    "nativeLabel": "Deutsch",
-    "dir": "ltr"
-   },
-   {
-    "code": "pt",
-    "label": "Portuguese",
-    "nativeLabel": "Português",
-    "dir": "ltr"
-   },
-   {
-    "code": "ja",
-    "label": "Japanese",
-    "nativeLabel": "日本語",
-    "dir": "ltr"
-   },
-   {
-    "code": "ko",
-    "label": "Korean",
-    "nativeLabel": "한국어",
-    "dir": "ltr"
-   },
-   {
-    "code": "zh",
-    "label": "Chinese (Simplified)",
-    "nativeLabel": "简体中文",
-    "dir": "ltr"
-   },
-   {
-    "code": "ru",
-    "label": "Russian",
-    "nativeLabel": "Русский",
-    "dir": "ltr"
-   },
-   {
-    "code": "it",
-    "label": "Italian",
-    "nativeLabel": "Italiano",
-    "dir": "ltr"
-   },
-   {
-    "code": "tr",
-    "label": "Turkish",
-    "nativeLabel": "Türkçe",
-    "dir": "ltr"
-   }
-  ],
-  "features": [
-   "t() interpolation",
-   "Intl.PluralRules pluralization",
-   "Intl number/date/currency/relative/list formatting",
-   "missing-key fallback locale->en->key",
-   "lazy locale JSON",
-   "persisted choice",
-   "RTL dir handling",
-   "mother-tongue language picker data"
-  ]
- },
- "variantPack": {
-  "count": 52,
-  "totalComponents": 163,
-  "categories": [
-   "animation",
-   "login",
-   "themes",
-   "dashboard",
-   "header",
-   "footer",
-   "sidebar",
-   "navbar",
-   "breadcrumbs"
-  ],
-  "docs": "docs/variants.md",
-  "demo": "demo/index.html#variants"
- },
- "pick": {
-  "catalogue": "demo/catalogue.html",
-  "script": "node scripts/pick.mjs <Component...> [--out dir] [--force]",
-  "list": "node scripts/pick.mjs --list [--category Forms] [--search table]",
-  "docs": "docs/pick-what-you-need.md",
-  "treeShaking": "Named imports from jazz-ui-kit; package.json sideEffects only CSS, unused components are tree-shaken. Pick script emits picked.css subset.",
-  "rule": "When a user needs only some components, offer the catalogue/pick script instead of copying the whole kit."
- }
 }

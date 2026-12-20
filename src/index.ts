@@ -4,6 +4,7 @@
      import "jazz-ui-kit/themes.css";
      import "jazz-ui-kit/components.css";
      import "jazz-ui-kit/variants.css"; // variant pack (login/themes/dashboard/…)
+     import "jazz-ui-kit/aurora.css"; // Aurora Login animation
    Mode + theme: <html data-theme="dark|day|system" data-jk-theme="sapphire">
    (44 themes: 14 gem, 10 material, 20 scene — see src/themes.ts) */
 
@@ -86,3 +87,7 @@ export type {
   FooterVariantProps, SidebarVariantProps, NavbarVariantProps,
   MegaMenuGroup, Crumb, BreadcrumbVariantProps,
 } from "./variants";
+
+/* aurora pack (+2): living aurora background + reactive login */
+export { AuroraBackground, AuroraLogin } from "./aurora";
+export type { AuroraState, AuroraBackgroundProps, AuroraLoginProps, AuroraLoginLabels } from "./aurora";

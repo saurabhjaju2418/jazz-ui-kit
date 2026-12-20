@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="../src/tokens.css">
 <link rel="stylesheet" href="../src/themes.css">
 <link rel="stylesheet" href="../src/components.css">
+<link rel="stylesheet" href="../src/variants.css">
+<link rel="stylesheet" href="../src/aurora.css">
 <style>
   /* Template layout only — components come from ../src/components.css */
   body{margin:0}
@@ -61,7 +63,43 @@ function apply(){r.dataset.jkTheme=t.value;r.dataset.theme=m.value;r.lang=l.valu
   </nav></header>
 </div>
 <main id="main" class="jk-container tpl-wrap">
-  <div class="tpl-centre">
+  <div class="tpl-actions" role="group" aria-label="Login style">
+    <button class="jk-button" type="button" id="tpl-style-classic" aria-pressed="true">Classic login</button>
+    <button class="jk-button" type="button" id="tpl-style-aurora" aria-pressed="false">Aurora login</button>
+  </div>
+  <div id="tpl-aurora" hidden>
+    <div class="jk-aurora jk-aurora--idle" data-jk-aurora data-demo-password="aurora" data-aurora-state="idle">
+      <canvas class="jk-aurora__canvas" aria-hidden="true"></canvas>
+      <span class="jk-aurora__veil" aria-hidden="true"></span>
+      <div class="jk-aurora__content">
+        <section class="jk-aurora-login" aria-label="Aurora sign in">
+          <div class="jk-aurora-card">
+            <div class="jk-login-brand">Jazz</div>
+            <div data-jk-aurora-welcome data-word="Welcome" hidden>
+              <div class="jk-aurora-welcome" role="status"><h2 aria-label="Welcome"></h2>
+              <p class="jk-muted">Sign in under the aurora.</p></div>
+            </div>
+            <form data-jk-aurora-form novalidate>
+              <h2>Welcome back</h2>
+              <p class="jk-muted">Sign in under the aurora.</p>
+              <div class="jk-field"><label for="aurora-email">Email</label>
+                <input class="jk-input" id="aurora-email" name="email" type="email"
+                  autocomplete="email" placeholder="name@example.com"></div>
+              <div class="jk-field"><label for="aurora-password">Password</label>
+                <input class="jk-input" id="aurora-password" name="password" type="password"
+                  autocomplete="current-password" aria-describedby="aurora-hint aurora-error">
+                <span class="jk-hint" id="aurora-hint">Demo only — password is “aurora”.</span>
+                <span class="jk-error" id="aurora-error" data-jk-aurora-error role="alert" hidden>
+                  That password did not match. Check it and try again.</span></div>
+              <button class="jk-button jk-button--primary jk-button--block" type="submit">Sign in</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="tpl-centre" id="tpl-classic">
     <section class="jk-reading tpl-narrow" aria-labelledby="login-title">
       <span class="jk-badge jk-badge--accent"><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg> Secure sign-in</span>
       <h1 id="login-title" style="margin:12px 0 4px">Welcome back</h1>
@@ -149,5 +187,15 @@ function apply(){r.dataset.jkTheme=t.value;r.dataset.theme=m.value;r.lang=l.valu
   })();
 </script>
 
+
+<script src="../src/aurora.vanilla.js"></script>
+<script>
+(function(){var c=document.getElementById('tpl-classic'),a=document.getElementById('tpl-aurora'),
+bc=document.getElementById('tpl-style-classic'),ba=document.getElementById('tpl-style-aurora');
+function show(aurora){a.hidden=!aurora;c.hidden=aurora;
+ba.setAttribute('aria-pressed',String(aurora));bc.setAttribute('aria-pressed',String(!aurora));}
+bc.addEventListener('click',function(){show(false)});
+ba.addEventListener('click',function(){show(true)});})();
+</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Component Catalogue
 
-163 components are **✅ implemented** in `src/` — React exports from
+165 components are **✅ implemented** in `src/` — React exports from
 `src/index.ts` (source: `src/components.tsx`, counted as exported
 component functions; 9 Glass* aliases not counted) with matching `jk-*`
 CSS classes in `src/components.css` for vanilla HTML. The patterns that
@@ -596,3 +596,15 @@ Simple animated variants with dummy-data defaults. Full guide:
 - **Sidebar:** SidebarCollapsed, SidebarFloating, SidebarGlass, SidebarTree, SidebarProfile
 - **Navbar:** NavbarPill, NavbarGlass, NavbarMegaMenu, NavbarMobileDrawer, BottomNav
 - **Breadcrumbs:** BreadcrumbPill, BreadcrumbGlass, BreadcrumbDropdown, BreadcrumbSteps, BreadcrumbBack
+
+## Aurora pack (2) — `src/aurora.tsx` + `src/aurora.css`
+
+Living aurora login. Full guide: [docs/aurora.md](./aurora.md).
+
+- **AuroraBackground:** canvas ribbons (idle/typing/error/success),
+  typing pulse, CSS-gradient fallback, DPR cap, pause when hidden,
+  still scene under reduced-motion.
+- **AuroraLogin:** glass card; wrong password = red storm + shake +
+  explained `role="alert"` error; correct = colour flood + split-text
+  welcome. Demo password `aurora` (labelled, dummy only) or wire
+  `onAuthenticate` to a server. Vanilla: `src/aurora.vanilla.js`.

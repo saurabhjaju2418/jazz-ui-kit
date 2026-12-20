@@ -2,7 +2,7 @@
 
 Simple, ready-made variants for the parts every website needs — with dummy
 data by default, so they render instantly; pass props to make them real.
-Import `src/variants.css` after `components.css`. Total kit: **163
+Import `src/variants.css` after `components.css`. Total kit: **165
 components** (111 core + 52 variants), 160 icons, 44 themes, 22 languages.
 
 ```tsx
