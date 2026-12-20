@@ -440,12 +440,16 @@ Implemented React export with matching `jk-*` CSS. See demo sections
 (forms-extra / data-extra / media-social) for a live vanilla example.
 
 ### VideoPlayer ✅
-Implemented React export with matching `jk-*` CSS. See demo sections
-(forms-extra / data-extra / media-social) for a live vanilla example.
+Implemented React export with matching `jk-*` CSS. Live demo
+(`demo/#media-social`) plays an original generated 12-second sample video
+(`demo/media/sample-video.mp4`, poster + English captions VTT) with
+play/pause, seek, volume, captions toggle and fullscreen. No autoplay;
+poster stays under reduced-motion until the user presses play.
 
 ### AudioPlayer ✅
-Implemented React export with matching `jk-*` CSS. See demo sections
-(forms-extra / data-extra / media-social) for a live vanilla example.
+Implemented React export with matching `jk-*` CSS. Live demo plays an
+original generated 12-second sample audio (`demo/media/sample-audio.mp3`)
+with play/pause, seek, volume and waveform progress. Dummy data, labelled.
 
 ### MapPlaceholder ✅
 Implemented React export with matching `jk-*` CSS. See demo sections

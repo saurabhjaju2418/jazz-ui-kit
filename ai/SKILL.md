@@ -267,3 +267,7 @@ Guide: `docs/login-animations.md`.
 after `login-animations.css`; vanilla driver `src/agent-flow.vanilla.js`).
 Human approval gate is first-class: Approve/Edit are callbacks, never
 auto-publish; status always has a text label. Guide: `docs/agent-flow.md`.
+
+
+## Sample media
+Demo includes original generated sample video/audio (`demo/media/sample-video.mp4`, `sample-audio.mp3`, poster + captions VTT) for VideoPlayer/AudioPlayer. Dummy data, no autoplay, reduced-motion poster-first. Reuse the pattern, replace media with the user's own.

@@ -57,7 +57,7 @@
   "scripts": {
     "demo": "node -e \"console.log('Open demo/index.html (built separately) or import src/tokens.css + src/components.css in any page. React: import { Button } from \\\"jazz-ui-kit\\\".')\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --test tests/security.test.mjs tests/datagrid.test.mjs tests/pick.test.mjs tests/variants.test.mjs tests/aurora.test.mjs tests/login-animations.test.mjs tests/agent-flow.test.mjs tests/combobox.test.mjs",
+    "test": "node --test tests/security.test.mjs tests/datagrid.test.mjs tests/pick.test.mjs tests/variants.test.mjs tests/aurora.test.mjs tests/login-animations.test.mjs tests/agent-flow.test.mjs tests/combobox.test.mjs tests/media.test.mjs",
     "pick": "node scripts/pick.mjs"
   },
   "sideEffects": [

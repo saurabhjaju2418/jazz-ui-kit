@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-jk-theme="liquid-glass">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,40 50,95 5,40' fill='%23f59e0b'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -338,6 +338,13 @@ svg{flex:none}
 .jk-marquee__track{display:flex;gap:40px;width:max-content;padding-inline:20px;animation:jk-marquee 28s linear infinite}
 .jk-marquee:hover .jk-marquee__track,.jk-marquee:focus-within .jk-marquee__track{animation-play-state:paused}
 @keyframes jk-marquee{to{transform:translateX(-50%)}}
+.jk-media-el{width:100%;border-radius:14px;background:#000;display:block;aspect-ratio:16/9}
+.jk-media-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.jk-media-controls input[type=range]{min-height:48px;accent-color:var(--jk-accent)}
+.jk-media-controls .jk-media-seek{flex:1;min-width:110px}
+.jk-media-controls .jk-media-vol{width:84px}
+.jk-media-controls button{min-height:48px;min-width:48px}
+@media(prefers-reduced-motion:reduce){.jk-media-el{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){.jk-marquee__track{animation:none;flex-wrap:wrap;width:auto}}
 .jk-countdown{display:flex;gap:10px;flex-wrap:wrap}
 .jk-countdown__unit{flex:1 1 64px;text-align:center;padding:14px 6px;border:1px solid var(--jk-border-soft);border-radius:14px;background:var(--jk-reading)}
@@ -857,29 +864,45 @@ console.log(JazzIcons.names().length); // 160</code></pre>
       </article>
 
       <article class="jk-card jk-video-player">
-        <h3 class="jk-card__title">Video player</h3>
-        <div class="jk-video-player__screen">
-          <button type="button" class="jk-video-player__play" id="video-play" aria-label="Play video" aria-pressed="false">
-            <span data-jazz-icon="play" data-size="26"></span></button>
+        <h3 class="jk-card__title">Video player — sample video</h3>
+        <video class="jk-media-el" id="sample-video" controls preload="metadata" playsinline
+          poster="media/sample-poster.jpg" aria-label="Jazz UI Kit sample video, 12 seconds">
+          <source src="media/sample-video.mp4" type="video/mp4">
+          <track kind="captions" src="media/sample-captions.vtt" srclang="en" label="English captions">
+          Your browser cannot play this video. <a href="media/sample-video.mp4">Download the sample video instead</a>.
+        </video>
+        <div class="jk-media-controls">
+          <button type="button" class="jk-button jk-button--primary" id="video-play" aria-label="Play video" aria-pressed="false">Play</button>
+          <label class="jk-sr-only" for="video-seek">Seek video</label>
+          <input class="jk-media-seek" type="range" id="video-seek" min="0" max="12" step="0.1" value="0">
+          <span class="jk-muted" id="video-time">0:00 / 0:12</span>
+          <label class="jk-sr-only" for="video-volume">Video volume</label>
+          <input class="jk-media-vol" type="range" id="video-volume" min="0" max="1" step="0.05" value="1">
+          <button type="button" class="jk-button jk-button--ghost" id="video-captions" aria-pressed="false">Captions</button>
+          <button type="button" class="jk-button jk-button--ghost" id="video-fullscreen">Fullscreen</button>
         </div>
-        <div class="jk-player__bar">
-          <span class="jk-muted" id="video-time">0:00 / 1:30</span>
-          <div class="jk-progress" role="progressbar" aria-label="Video progress" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="video-progress">
-            <div class="jk-progress__fill" id="video-fill" style="width:0%"></div></div>
-          <span data-jazz-icon="volume" data-size="18"></span>
-          <span data-jazz-icon="scan" data-size="18"></span>
-        </div>
+        <p class="jk-muted" style="margin-bottom:0">Original generated sample · dummy data · no autoplay. Reduced-motion: poster stays until you press play.</p>
       </article>
 
       <article class="jk-card jk-audio-player">
-        <h3 class="jk-card__title">Audio player</h3>
-        <div class="jk-player__bar" style="margin-top:0">
+        <h3 class="jk-card__title">Audio player — sample audio</h3>
+        <audio id="sample-audio" controls preload="metadata" aria-label="Jazz UI Kit sample audio, 12 seconds" style="width:100%">
+          <source src="media/sample-audio.mp3" type="audio/mpeg">
+          Your browser cannot play this audio. <a href="media/sample-audio.mp3">Download the sample audio instead</a>.
+        </audio>
+        <div class="jk-player__bar">
           <button type="button" class="jk-audio-player__play" id="audio-play" aria-label="Play audio" aria-pressed="false" style="width:52px;height:52px">
             <span data-jazz-icon="play" data-size="22"></span></button>
           <div class="jk-audio-player__wave" id="audio-wave" aria-hidden="true"></div>
-          <span class="jk-muted" id="audio-time">0:00</span>
+          <span class="jk-muted" id="audio-time">0:00 / 0:12</span>
         </div>
-        <p class="jk-muted" style="margin-bottom:0">Voice note · demo shell, no audio file.</p>
+        <div class="jk-media-controls">
+          <label class="jk-sr-only" for="audio-seek">Seek audio</label>
+          <input class="jk-media-seek" type="range" id="audio-seek" min="0" max="12" step="0.1" value="0">
+          <label class="jk-sr-only" for="audio-volume">Audio volume</label>
+          <input class="jk-media-vol" type="range" id="audio-volume" min="0" max="1" step="0.05" value="1">
+        </div>
+        <p class="jk-muted" style="margin-bottom:0">Original generated sample tone · dummy data · no autoplay.</p>
       </article>
 
       <article class="jk-card jk-music-card">
@@ -2399,19 +2422,48 @@ console.log(JazzIcons.names().length); // 160</code></pre>
       }, 1000);
     });
   };
-  var fmt = function (s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-  fakePlayer("video-play", 90, function (s) {
-    document.getElementById("video-time").textContent = fmt(s) + " / 1:30";
-    document.getElementById("video-fill").style.width = (s / 90 * 100) + "%";
-    document.getElementById("video-progress").setAttribute("aria-valuenow", s);
-  });
+  var fmt = function (s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  var wireMedia = function (mediaId, playId, seekId, volId, timeId, waveEl) {
+    var media = document.getElementById(mediaId), btn = document.getElementById(playId);
+    var seek = document.getElementById(seekId), vol = document.getElementById(volId);
+    var time = document.getElementById(timeId); if (!media || !btn) return;
+    var sync = function () {
+      var dur = media.duration || 12;
+      if (seek) { seek.max = dur; if (document.activeElement !== seek) seek.value = media.currentTime; }
+      if (time) time.textContent = fmt(media.currentTime) + " / " + fmt(dur);
+      btn.setAttribute("aria-pressed", String(!media.paused));
+      var base = mediaId.indexOf("video") > -1 ? "video" : "audio";
+      btn.setAttribute("aria-label", (media.paused ? "Play " : "Pause ") + base);
+      if (btnIdText(btn)) btn.textContent = media.paused ? "Play" : "Pause";
+      else if (window.JazzIcons) btn.innerHTML = JazzIcons.render(media.paused ? "play" : "pause", { size: 22 });
+      if (waveEl) Array.prototype.forEach.call(waveEl.children, function (bar, i) {
+        bar.dataset.played = String(i / waveEl.children.length <= media.currentTime / dur); });
+    };
+    var btnIdText = function (b) { return b.classList.contains("jk-button"); };
+    btn.addEventListener("click", function () { if (media.paused) media.play(); else media.pause(); });
+    if (seek) seek.addEventListener("input", function () { media.currentTime = Number(seek.value); sync(); });
+    if (vol) vol.addEventListener("input", function () { media.volume = Number(vol.value); media.muted = media.volume === 0; });
+    ["play","pause","timeupdate","loadedmetadata","ended","volumechange"].forEach(function (ev) {
+      media.addEventListener(ev, sync); });
+    sync();
+  };
+  wireMedia("sample-video", "video-play", "video-seek", "video-volume", "video-time", null);
   var wave = document.getElementById("audio-wave");
   if (wave) [14,26,38,22,34,44,28,18,36,42,24,32,16,28,40,20,30,12]
     .forEach(function (h) { var i = document.createElement("i"); i.style.height = h + "px"; wave.appendChild(i); });
-  fakePlayer("audio-play", 45, function (s) {
-    document.getElementById("audio-time").textContent = fmt(s);
-    if (wave) Array.prototype.forEach.call(wave.children, function (bar, i) {
-      bar.dataset.played = String(i / wave.children.length <= s / 45); });
+  wireMedia("sample-audio", "audio-play", "audio-seek", "audio-volume", "audio-time", wave);
+  var capBtn = document.getElementById("video-captions");
+  if (capBtn) capBtn.addEventListener("click", function () {
+    var v = document.getElementById("sample-video");
+    var track = v && v.textTracks && v.textTracks[0]; if (!track) return;
+    var on = track.mode !== "showing"; track.mode = on ? "showing" : "hidden";
+    capBtn.setAttribute("aria-pressed", String(on));
+    showToast(on ? "Captions on." : "Captions off.");
+  });
+  var fsBtn = document.getElementById("video-fullscreen");
+  if (fsBtn) fsBtn.addEventListener("click", function () {
+    var v = document.getElementById("sample-video");
+    if (v && v.requestFullscreen) v.requestFullscreen();
   });
   fakePlayer("music-play", 222, function () {});
   var follow = document.getElementById("follow-btn");

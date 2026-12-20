@@ -48,6 +48,7 @@ server-rendered page, and a single self-contained HTML file.
 | Modes | Dark / Day / System, preserved user choice |
 | Languages | **22 languages**, Arabic/Urdu RTL, English default, mother-tongue picker |
 | Tables | DataGrid: sort, search, filters, pagination, column visibility, CSV export |
+| Sample media | Original generated 12s sample video (poster + captions) and sample audio in the live demo — play/pause/seek/volume, no autoplay |
 | Templates | Dashboard, landing, portfolio, login, pricing, settings — dummy data |
 | Pick what you need | Catalogue copy buttons, selected bundle, `jazz-pick` script, tree-shaking |
 | AI skill | `/jazz-glass` for Claude Code, Codex and Cursor |
