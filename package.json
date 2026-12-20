@@ -3,7 +3,7 @@
   "description": "Jazz UI Kit \u2014 liquid-glass design system: 182 accessible React + CSS components (incl. 52 login/theme/dashboard/header/footer/sidebar/navbar/breadcrumb variants), 160 original icons, 44 themes, Dark/Day/System, i18n 22 languages RTL.",
   "devDependencies": {
     "@types/react": "19.0.0",
-    "@types/react-dom": "19.0.0",
+    "@types/react-dom": "19.3.0",
     "typescript": "5.7.2"
   },
   "exports": {
