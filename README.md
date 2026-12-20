@@ -17,7 +17,8 @@
 [![Zero dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](#quick-start)
 [![Accessibility](https://img.shields.io/badge/a11y-WCAG%202.2%20AA%20target-005a9c.svg)](./docs/accessibility.md)
 
-[**Live demo**](https://saurabhjaju2418.github.io/jazz-ui-kit/) ·
+[**Live demo**](https://jazz-ui-kit.pages.dev/) ·
+[**GitHub Pages mirror**](https://saurabhjaju2418.github.io/jazz-ui-kit/) ·
 [**Repository**](https://github.com/saurabhjaju2418/jazz-ui-kit) ·
 [**Component catalogue**](./demo/catalogue.html) ·
 [**AI skill `/jazz-glass`**](#use-with-ai-coding-agents-claude-code--codex--cursor--vs-code)
@@ -102,7 +103,7 @@ Cursor `/use-jazz-glass` · Codex reads `AGENTS.md` automatically.
 Skill: [`ai/SKILL.md`](./ai/SKILL.md) (`jazz-liquid-glass`) · full guide:
 [Use with AI coding agents](#use-with-ai-coding-agents-claude-code--codex--cursor--vs-code).
 
-Live demo (dummy/sample data): https://saurabhjaju2418.github.io/jazz-ui-kit/
+Live demo (dummy/sample data): https://jazz-ui-kit.pages.dev/ · GitHub Pages mirror: https://saurabhjaju2418.github.io/jazz-ui-kit/
 
 ## Quick start
 
@@ -470,7 +471,7 @@ theme flip, glass parallax success, wave floating labels and an electric
 embossed border (plus Aurora Login). Dummy demo passwords are labelled;
 real apps authenticate server-side. See
 [docs/login-animations.md](./docs/login-animations.md) and the
-[live demo section](https://saurabhjaju2418.github.io/jazz-ui-kit/demo/#login-animations).
+[live demo section](https://jazz-ui-kit.pages.dev/demo/#login-animations).
 
 ## Icons
 
