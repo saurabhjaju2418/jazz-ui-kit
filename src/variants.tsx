@@ -1,4 +1,5 @@
-import React, { useId, useState } from "react";
+import React, { useId, useRef, useState } from "react";
+import { useDropdownDismiss } from "./dismiss";
 import {
   ActivityFeed, AuthForm, Avatar, Badge, Breadcrumb, Button, Calendar, Card,
   ChartBars, DonutChart, Input, List, MapPlaceholder, OtpInput, Pill,
@@ -285,8 +286,10 @@ export function ThemePickerFloating({ label = "Themes", className }: {
   label?: string; className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useDropdownDismiss(open, () => setOpen(false), ref);
   return (
-    <div className={cx("jk-theme-floating", className)}>
+    <div ref={ref} className={cx("jk-theme-floating", className)}>
       {open ? <div className="jk-theme-floating__panel" role="dialog" aria-label={label}>
         <ThemePicker defaultMode="system" />
       </div> : null}
@@ -686,12 +689,14 @@ export interface MegaMenuGroup { title: string; links: NavItem[] }
 export function NavbarMegaMenu({ brand = "Jazz", items = defaultNav, groups, cta,
   label = "Primary", className }: NavbarVariantProps & { groups?: MegaMenuGroup[] }) {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  useDropdownDismiss(open, () => setOpen(false), ref);
   const cols = groups ?? [
     { title: "Components", links: [{ label: "Login variants", href: "#" }, { label: "Dashboard widgets", href: "#" }, { label: "Navbar variants", href: "#" }] },
     { title: "Design", links: [{ label: "44 themes", href: "#" }, { label: "160 icons", href: "#" }, { label: "Wallpapers", href: "#" }] },
     { title: "AI", links: [{ label: "/jazz-glass skill", href: "#" }, { label: "Cursor rule", href: "#" }, { label: "Codex AGENTS.md", href: "#" }] },
   ];
-  return <nav className={cx("jk-navbar jk-navbar--glass jk-navbar--mega", className)}
+  return <nav ref={ref} className={cx("jk-navbar jk-navbar--glass jk-navbar--mega", className)}
     aria-label={label} onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
     <span className="jk-header__brand">{brand}</span><HeaderLinks items={items} />
     <Button size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -699,7 +704,7 @@ export function NavbarMegaMenu({ brand = "Jazz", items = defaultNav, groups, cta
     {cta ?? <Button size="sm" variant="primary">Get started</Button>}
     {open ? <div className="jk-mega-menu" role="region" aria-label="Explore menu">
       {cols.map((g) => <div key={g.title}><h3>{g.title}</h3>
-        {g.links.map((l) => <a key={l.label} href={safeUrl(l.href)}>{l.label}</a>)}</div>)}
+        {g.links.map((l) => <a key={l.label} href={safeUrl(l.href)} onClick={() => setOpen(false)}>{l.label}</a>)}</div>)}
     </div> : null}
   </nav>;
 }
@@ -707,7 +712,9 @@ export function NavbarMegaMenu({ brand = "Jazz", items = defaultNav, groups, cta
 export function NavbarMobileDrawer({ brand = "Jazz", items = defaultNav, cta,
   label = "Primary", className }: NavbarVariantProps) {
   const [open, setOpen] = useState(false);
-  return <nav className={cx("jk-navbar jk-navbar--glass jk-navbar--drawer", className)}
+  const ref = useRef<HTMLElement>(null);
+  useDropdownDismiss(open, () => setOpen(false), ref);
+  return <nav ref={ref} className={cx("jk-navbar jk-navbar--glass jk-navbar--drawer", className)}
     aria-label={label} onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
     <span className="jk-header__brand">{brand}</span>
     <span className="jk-navbar__desktop"><HeaderLinks items={items} /></span>
@@ -772,13 +779,15 @@ export function BreadcrumbGlass({ items = defaultCrumbs, label = "Breadcrumb",
 export function BreadcrumbDropdown({ items = defaultCrumbs, label = "Breadcrumb",
   className, maxVisible = 3 }: BreadcrumbVariantProps & { maxVisible?: number }) {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  useDropdownDismiss(open, () => setOpen(false), ref);
   if (items.length <= maxVisible) {
     return <nav className={cx("jk-breadcrumb-v", className)} aria-label={label}>
       <CrumbTrail items={items} sep="›" /></nav>;
   }
   const head = items[0]!; const tail = items.slice(-(maxVisible - 1));
   const middle = items.slice(1, items.length - (maxVisible - 1));
-  return <nav className={cx("jk-breadcrumb-v jk-breadcrumb-v--dropdown", className)}
+  return <nav ref={ref} className={cx("jk-breadcrumb-v jk-breadcrumb-v--dropdown", className)}
     aria-label={label} onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
     <ol className="jk-crumb-trail">
       <li>{head.href ? <a href={safeUrl(head.href)}>{head.label}</a> : head.label}</li>
@@ -788,7 +797,7 @@ export function BreadcrumbDropdown({ items = defaultCrumbs, label = "Breadcrumb"
           onClick={() => setOpen(!open)}>…</button>
         {open ? <span className="jk-crumb-menu" role="menu">
           {middle.map((m) => m.href
-            ? <a key={m.label} role="menuitem" href={safeUrl(m.href)}>{m.label}</a>
+            ? <a key={m.label} role="menuitem" href={safeUrl(m.href)} onClick={() => setOpen(false)}>{m.label}</a>
             : <span key={m.label} role="menuitem">{m.label}</span>)}
         </span> : null}</li>
       {tail.map((i, idx) => {

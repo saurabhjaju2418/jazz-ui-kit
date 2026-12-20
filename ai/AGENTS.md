@@ -264,3 +264,6 @@ Guide: `docs/login-animations.md`.
 after `login-animations.css`; vanilla driver `src/agent-flow.vanilla.js`).
 Human approval gate is first-class: Approve/Edit are callbacks, never
 auto-publish; status always has a text label. Guide: `docs/agent-flow.md`.
+
+
+Dropdown rule: every dropdown/popover/menu/combobox/multi-select closes on outside click/tap and Escape; only one open at a time. Multi-select stays open while selecting inside, closes when tapping elsewhere. Vanilla: include `src/dropdown.vanilla.js`.

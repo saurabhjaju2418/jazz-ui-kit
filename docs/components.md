@@ -636,3 +636,6 @@ Human-approved AI agent pipeline visuals: dotted canvas, dashed
 connectors, stage pills, five-sub-agent groups, knowledge/style/editor
 panels, Approve/Edit gate, upload rail, terminal, pause guardrails.
 Vanilla driver `src/agent-flow.vanilla.js`. Full guide: [agent-flow.md](./agent-flow.md).
+
+
+Dropdown rule: every dropdown/popover/menu/combobox/multi-select closes on outside click/tap and Escape; only one open at a time. Multi-select stays open while selecting inside, closes when tapping elsewhere. Vanilla: include `src/dropdown.vanilla.js`.

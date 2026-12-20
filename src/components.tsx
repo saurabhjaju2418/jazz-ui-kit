@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { LOCALES, t as translate, type Locale } from "./i18n";
 import { JAZZ_THEMES, type JazzThemeCategory } from "./themes";
 import { safeUrl } from "./security";
+import { useDropdownDismiss } from "./dismiss";
 
 /* Jazz UI Kit — React + TypeScript components (60).
    Import src/tokens.css + src/components.css once in your app entry.
@@ -962,15 +963,7 @@ export function Popover({ trigger, children, label }: {
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
-  useEscape(open, () => setOpen(false));
-  useEffect(() => {
-    if (!open) return;
-    const onDoc = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, [open]);
+  useDropdownDismiss(open, () => setOpen(false), ref);
   return (
     <span ref={ref} style={{ position: "relative", display: "inline-flex" }}>
       <span onClick={() => setOpen((v) => !v)} aria-haspopup="dialog"
@@ -989,15 +982,7 @@ export function Menu({ trigger, items, label = "Menu" }: {
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
-  useEscape(open, () => setOpen(false));
-  useEffect(() => {
-    if (!open) return;
-    const onDoc = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, [open]);
+  useDropdownDismiss(open, () => setOpen(false), ref);
   return (
     <span ref={ref} style={{ position: "relative", display: "inline-flex" }}>
       <span onClick={() => setOpen((v) => !v)} aria-haspopup="menu"
@@ -1536,6 +1521,9 @@ export function DataGrid<T extends { id: string }>({
   const [query, setQuery] = useState(defaultSearch);
   const [filters, setFilters] = useState<Record<string, string>>({});
   const [hidden, setHidden] = useState<string[]>([]);
+  const [colsOpen, setColsOpen] = useState(false);
+  const colsRef = useRef<HTMLDetailsElement>(null);
+  useDropdownDismiss(colsOpen, () => setColsOpen(false), colsRef);
   const [page, setPage] = useState(1);
   const [size, setSize] = useState(pageSizeProp ?? 0);
   const selected = selectedIds ?? internalSel;
@@ -1612,7 +1600,8 @@ export function DataGrid<T extends { id: string }>({
             </label>
           )}
           {columnVisibility && (
-            <details className="jk-datagrid__columns">
+            <details className="jk-datagrid__columns" ref={colsRef} open={colsOpen}
+              onToggle={(e) => setColsOpen((e.target as HTMLDetailsElement).open)}>
               <summary>{L.columns}</summary>
               <div className="jk-datagrid__columns-menu">
                 {columns.map((c) => (
@@ -2275,17 +2264,12 @@ export function ContextMenu({ children, items, label = "Context menu",
   const wrapRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const open = pos !== null;
-  useEscape(open, () => setPos(null));
+  useDropdownDismiss(open, () => setPos(null), wrapRef);
   useEffect(() => {
     if (!open) return;
     menuRef.current
       ?.querySelector<HTMLElement>("[role='menuitem']:not([disabled])")?.focus();
-    const onDoc = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setPos(null);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, [open ]);
+  }, [open]);
   const openAt = (x: number, y: number) => setPos({
     x: clampNum(x, 8, Math.max(8, window.innerWidth - 248)),
     y: clampNum(y, 8, Math.max(8, window.innerHeight - 320)),
@@ -2344,6 +2328,8 @@ export function Combobox({ label, options, value, defaultValue = "",
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [internal, setInternal] = useState(defaultValue);
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  useDropdownDismiss(open, () => setOpen(false), wrapRef);
   const current = value ?? internal;
   const query = text.trim().toLowerCase();
   const selectedText = (options.find((o) => o.value === current)?.label ?? "")
@@ -2361,7 +2347,7 @@ export function Combobox({ label, options, value, defaultValue = "",
   };
   return (
     <Field label={label} hint={hint} error={error} htmlFor={inputId}>
-      <span className="jk-combobox">
+      <span className="jk-combobox" ref={wrapRef}>
         <input id={inputId} name={name} className="jk-input" role="combobox"
           aria-expanded={open} aria-controls={listId}
           aria-autocomplete="list" autoComplete="off"
@@ -2372,7 +2358,6 @@ export function Combobox({ label, options, value, defaultValue = "",
             : hint ? `${inputId}-hint` : undefined}
           placeholder={placeholder} value={text}
           onFocus={() => setOpen(true)}
-          onBlur={() => window.setTimeout(() => setOpen(false), 120)}
           onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0); }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") { e.preventDefault();
@@ -2424,6 +2409,8 @@ export function MultiSelect({ label, options, values, defaultValues = [],
   const selected = values ?? internal;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  useDropdownDismiss(open, () => setOpen(false), wrapRef);
   const [active, setActive] = useState(0);
   const filtered = options.filter((o) =>
     o.label.toLowerCase().includes(query.trim().toLowerCase()));
@@ -2453,7 +2440,7 @@ export function MultiSelect({ label, options, values, defaultValues = [],
             onClick={() => setSel([])}>Clear all</button>
         </span>
       ) : null}
-      <span className="jk-combobox">
+      <span className="jk-combobox" ref={wrapRef}>
         <input id={inputId} className="jk-input" role="combobox"
           aria-expanded={open} aria-controls={listId} aria-autocomplete="list"
           autoComplete="off" placeholder={placeholder} value={query}
@@ -2463,7 +2450,6 @@ export function MultiSelect({ label, options, values, defaultValues = [],
           aria-describedby={error ? `${inputId}-error`
             : hint ? `${inputId}-hint` : undefined}
           onFocus={() => setOpen(true)}
-          onBlur={() => window.setTimeout(() => setOpen(false), 120)}
           onChange={(e) => { setQuery(e.target.value); setOpen(true); setActive(0); }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true);
@@ -2472,7 +2458,7 @@ export function MultiSelect({ label, options, values, defaultValues = [],
               setActive((a) => Math.max(a - 1, 0)); }
             if ((e.key === "Enter" || e.key === " ") && open) {
               e.preventDefault(); toggle(filtered[active]); }
-            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Escape" || e.key === "Tab") setOpen(false);
           }} />
         {open ? (
           <ul className="jk-listbox" role="listbox" id={listId}

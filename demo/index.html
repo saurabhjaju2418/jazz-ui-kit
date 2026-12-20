@@ -2077,7 +2077,9 @@ console.log(JazzIcons.names().length); // 160</code></pre>
         combo.removeAttribute("aria-activedescendant");
       return items;
     };
+    window.__jkCloseCombo = function () { if (comboOpen) comboSetOpen(false); };
     var comboSetOpen = function (open) {
+      if (open && window.JazzDropdown) JazzDropdown.closeAll();
       comboOpen = open;
       comboList.hidden = !open;
       combo.setAttribute("aria-expanded", String(open));
@@ -2626,11 +2628,22 @@ renderI18n();
   if(p)p.addEventListener("click",function(){apply(idx-1);});
   if(n)n.addEventListener("click",function(){apply(idx+1);});
   var burger=document.getElementById("v-burger"),drawer=document.getElementById("v-drawer");
-  if(burger&&drawer)burger.addEventListener("click",function(){
-    var open=drawer.hidden;drawer.hidden=!open;
+  function closeDrawer(){ if(drawer&&!drawer.hidden){drawer.hidden=true;
+    burger.setAttribute("aria-expanded","false");
+    burger.setAttribute("aria-label","Open menu");burger.textContent="\u2630";} }
+  window.__jkCloseDrawer=closeDrawer;
+  if(burger&&drawer){burger.addEventListener("click",function(){
+    var open=drawer.hidden; if(open&&window.JazzDropdown)JazzDropdown.closeAll();
+    drawer.hidden=!open;
     burger.setAttribute("aria-expanded",String(open));
     burger.setAttribute("aria-label",open?"Close menu":"Open menu");
     burger.textContent=open?"\u2715":"\u2630";});
+  document.addEventListener("pointerdown",function(ev){
+    if(!drawer.hidden&&!ev.target.closest("#v-drawer,#v-burger"))closeDrawer();},true);
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&!drawer.hidden){closeDrawer();burger.focus();}});
+  drawer.addEventListener("click",function(ev){
+    if(ev.target.closest("a"))closeDrawer();});}
 })();
 </script>
 <script>
@@ -2669,6 +2682,7 @@ renderI18n();
 <script src="../src/aurora.vanilla.js"></script>
 <script src="../src/login-animations.vanilla.js"></script>
 <script src="../src/agent-flow.vanilla.js"></script>
+<script src="../src/dropdown.vanilla.js"></script>
 <script>
 /* Scrollspy: highlight the current section in header nav + dock. */
 (function () {

@@ -271,3 +271,6 @@ auto-publish; status always has a text label. Guide: `docs/agent-flow.md`.
 
 ## Sample media
 Demo includes original generated sample video/audio (`demo/media/sample-video.mp4`, `sample-audio.mp3`, poster + captions VTT) for VideoPlayer/AudioPlayer. Dummy data, no autoplay, reduced-motion poster-first. Reuse the pattern, replace media with the user's own.
+
+
+Dropdown rule: every dropdown/popover/menu/combobox/multi-select closes on outside click/tap and Escape; only one open at a time. Multi-select stays open while selecting inside, closes when tapping elsewhere. Vanilla: include `src/dropdown.vanilla.js`.

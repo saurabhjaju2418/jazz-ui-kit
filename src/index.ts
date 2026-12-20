@@ -116,3 +116,5 @@ export type {
   AgentGroupCardProps, KnowledgePanelProps, StyleMeterProps, EditorTimelineProps,
   ApprovalCardProps, UploadRailProps, StatusTerminalProps, PauseGuardrailsProps,
 } from "./agent-flow";
+
+export { useDropdownDismiss } from "./dismiss";
