@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,40 50,95 5,40' fill='%23f59e0b'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jazz UI Kit — Demo</title>
-<meta name="description" content="Jazz UI Kit demo: 172 liquid-glass components, 160 original icons, 44 themes with a live ThemePicker, wallpapers, Dark/Day/System modes. Zero dependencies, no CDN, no external fonts.">
+<meta name="description" content="Jazz UI Kit demo: 182 liquid-glass components, 160 original icons, 44 themes with a live ThemePicker, wallpapers, Dark/Day/System modes. Zero dependencies, no CDN, no external fonts.">
 <script>
 /* Restore saved mode/theme before first paint (demo only). */
 try {
@@ -158,12 +158,13 @@ margin-inline:auto;background:var(--jk-reading);border-radius:var(--jk-radius-pi
 <link rel="stylesheet" href="../src/variants.css">
 <link rel="stylesheet" href="../src/aurora.css">
 <link rel="stylesheet" href="../src/login-animations.css">
+<link rel="stylesheet" href="../src/agent-flow.css">
 
 <style>
 /* Demo-only layout (prefix: demo-). Uses kit tokens with safe fallbacks. */
 *{box-sizing:border-box}
 html{scroll-padding-top:84px}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+html,body{overflow-x:clip}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 color:var(--jk-text,#fff);background:var(--jk-scene,#171310);background-attachment:fixed;line-height:1.55}
 .demo-wrap{max-width:1180px;margin-inline:auto;padding:16px 16px 48px;display:grid;gap:28px}
 .demo-wrap>*{min-width:0;max-width:100%}
@@ -381,7 +382,7 @@ svg{flex:none}
         <a class="jk-button jk-button--primary" href="#components">Browse components <span data-jazz-icon="arrow-right" data-size="18"></span></a>
         <a class="jk-button" href="#icons"><span data-jazz-icon="grid" data-size="18"></span> Icon catalogue</a>
         <span class="jk-pill"><span data-jazz-icon="check-circle" data-size="16"></span> 160 original icons</span>
-        <span class="jk-pill"><span data-jazz-icon="layout" data-size="16"></span> 172 components</span>
+        <span class="jk-pill"><span data-jazz-icon="layout" data-size="16"></span> 182 components</span>
         <span class="jk-pill"><span data-jazz-icon="gem" data-size="16"></span> 44 themes</span>
         <span class="jk-pill"><span data-jazz-icon="shield" data-size="16"></span> No CDN · No external fonts</span>
       </div>
@@ -442,7 +443,7 @@ svg{flex:none}
   <!-- ===== Component gallery ===== -->
   <section class="demo-section" id="components" aria-labelledby="components-h">
     <h2 id="components-h">Component gallery</h2>
-    <p>111 core components (of 172 in the full kit) with live examples using the real <code>jk-*</code> classes from
+    <p>111 core components (of 182 in the full kit) with live examples using the real <code>jk-*</code> classes from
       <code>../src/components.css</code> (with an inline fallback if that file is missing).
       Switch Dark / Day / System and any theme above — every component follows.</p>
 
@@ -812,9 +813,9 @@ console.log(JazzIcons.names().length); // 160</code></pre>
 
     <div class="jk-marquee" aria-label="Kit highlights">
       <div class="jk-marquee__track">
-        <span>172 components</span><span>160 original icons</span><span>Dark · Day · System</span>
+        <span>182 components</span><span>160 original icons</span><span>Dark · Day · System</span>
         <span>44 themes</span><span>Zero dependencies</span><span>MIT licensed</span>
-        <span aria-hidden="true">172 components</span><span aria-hidden="true">160 original icons</span>
+        <span aria-hidden="true">182 components</span><span aria-hidden="true">160 original icons</span>
         <span aria-hidden="true">Dark · Day · System</span><span aria-hidden="true">44 themes</span>
         <span aria-hidden="true">Zero dependencies</span><span aria-hidden="true">MIT licensed</span>
       </div>
@@ -892,7 +893,7 @@ console.log(JazzIcons.names().length); // 160</code></pre>
         <h3 class="jk-card__title" style="margin:12px 0 2px">Saurabh Jaju</h3>
         <p class="jk-muted" style="margin:0">Senior Software Engineer · Dubai</p>
         <div class="jk-profile-card__stats">
-          <div><div class="jk-stat__value">172</div><div class="jk-stat__label">Components</div></div>
+          <div><div class="jk-stat__value">182</div><div class="jk-stat__label">Components</div></div>
           <div><div class="jk-stat__value">160</div><div class="jk-stat__label">Icons</div></div>
           <div><div class="jk-stat__value">330</div><div class="jk-stat__label">LeetCode</div></div>
         </div>
@@ -1268,6 +1269,53 @@ console.log(JazzIcons.names().length); // 160</code></pre>
           <span class="jk-hint" id="la-electric-hint">Demo only — password is “electric” (dummy data).</span></div><p class="jk-error" id="la-electric-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
         <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
         <button class="jk-button jk-button--primary jk-la-submit" type="submit">Sign in</button></form></section>
+    </div>
+  </section>
+
+
+  <section class="demo-section" id="agent-flow" aria-labelledby="agent-flow-h">
+    <h2 id="agent-flow-h">Agent Flow pack (10)</h2>
+    <p>Human-approved AI agent pipeline visuals: dotted canvas, dashed
+      connectors, stage pills, five-sub-agent groups, knowledge and style
+      panels, editor timeline, Approve/Edit gate, upload rail, terminal and
+      pause guardrails. Dummy data — nothing posts on its own.</p>
+    <section class="jk-af-canvas" aria-label="Agent pipeline">
+      <header class="jk-af-canvas__head"><h3>Agent pipeline</h3><p>Dummy data · human approval at the end</p></header>
+      <svg class="jk-af-canvas__wires" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M8 30 C 30 30, 32 62, 52 62 S 78 34, 94 34" fill="none"/><path d="M8 78 C 34 78, 40 46, 66 46 S 86 72, 94 72" fill="none"/></svg>
+      <ol class="jk-af-canvas__grid">
+        <li class="jk-af-group" style="--jk-af-tone:#38bdf8"><div class="jk-af-group__head"><h4>Research agents</h4><span class="jk-af-stage" role="img" aria-label="Stage 1 of 6: Research agents"><span class="jk-af-stage__count" aria-hidden="true">01/06</span><span aria-hidden="true">Research agents</span><span class="jk-af-stage__bar" aria-hidden="true"><span style="width:17%"></span></span></span></div><ul class="jk-af-group__list"><li class="jk-af-agent jk-af-agent--done"><span class="jk-af-agent__dot" aria-hidden="true">✓</span><span class="jk-af-agent__name">Trend spotter</span><span class="jk-af-agent__status">Done</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Trend spotter progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="width:100%"></span></span></li><li class="jk-af-agent jk-af-agent--done"><span class="jk-af-agent__dot" aria-hidden="true">✓</span><span class="jk-af-agent__name">Source scout</span><span class="jk-af-agent__status">Done</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Source scout progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="width:100%"></span></span></li><li class="jk-af-agent jk-af-agent--working"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Topic ranker</span><span class="jk-af-agent__status">Working</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Topic ranker progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><span style="width:64%"></span></span></li><li class="jk-af-agent jk-af-agent--waiting"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Fact checker</span><span class="jk-af-agent__status">Waiting</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Fact checker progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width:0%"></span></span></li><li class="jk-af-agent jk-af-agent--waiting"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Hook writer</span><span class="jk-af-agent__status">Waiting</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Hook writer progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width:0%"></span></span></li></ul></li>
+        <li class="jk-af-group" style="--jk-af-tone:#a78bfa"><div class="jk-af-group__head"><h4>Script &amp; hooks</h4><span class="jk-af-stage" role="img" aria-label="Stage 3 of 6: Script &amp; hooks"><span class="jk-af-stage__count" aria-hidden="true">03/06</span><span aria-hidden="true">Script &amp; hooks</span><span class="jk-af-stage__bar" aria-hidden="true"><span style="width:50%"></span></span></span></div><ul class="jk-af-group__list"><li class="jk-af-agent jk-af-agent--done"><span class="jk-af-agent__dot" aria-hidden="true">✓</span><span class="jk-af-agent__name">Style learner</span><span class="jk-af-agent__status">Done</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Style learner progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="width:100%"></span></span></li><li class="jk-af-agent jk-af-agent--working"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Script writer</span><span class="jk-af-agent__status">Working</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Script writer progress" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span style="width:72%"></span></span></li><li class="jk-af-agent jk-af-agent--working"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Hook generator</span><span class="jk-af-agent__status">Working</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Hook generator progress" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><span style="width:55%"></span></span></li><li class="jk-af-agent jk-af-agent--waiting"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Hook scorer</span><span class="jk-af-agent__status">Waiting</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Hook scorer progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width:0%"></span></span></li><li class="jk-af-agent jk-af-agent--waiting"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Fact checker</span><span class="jk-af-agent__status">Waiting</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Fact checker progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width:0%"></span></span></li></ul></li>
+        <li class="jk-af-group" style="--jk-af-tone:#f472b6"><div class="jk-af-group__head"><h4>Video &amp; edit</h4><span class="jk-af-stage" role="img" aria-label="Stage 4 of 6: Video &amp; edit"><span class="jk-af-stage__count" aria-hidden="true">04/06</span><span aria-hidden="true">Video &amp; edit</span><span class="jk-af-stage__bar" aria-hidden="true"><span style="width:67%"></span></span></span></div><ul class="jk-af-group__list"><li class="jk-af-agent jk-af-agent--done"><span class="jk-af-agent__dot" aria-hidden="true">✓</span><span class="jk-af-agent__name">Scene builder</span><span class="jk-af-agent__status">Done</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Scene builder progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="width:100%"></span></span></li><li class="jk-af-agent jk-af-agent--working"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Caption writer</span><span class="jk-af-agent__status">Working</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Caption writer progress" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span style="width:80%"></span></span></li><li class="jk-af-agent jk-af-agent--working"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Cut editor</span><span class="jk-af-agent__status">Working</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Cut editor progress" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100"><span style="width:46%"></span></span></li><li class="jk-af-agent jk-af-agent--waiting"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Sound mixer</span><span class="jk-af-agent__status">Waiting</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Sound mixer progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width:0%"></span></span></li><li class="jk-af-agent jk-af-agent--waiting"><span class="jk-af-agent__dot" aria-hidden="true"></span><span class="jk-af-agent__name">Thumbnail maker</span><span class="jk-af-agent__status">Waiting</span><span class="jk-af-agent__bar" role="progressbar" aria-label="Thumbnail maker progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width:0%"></span></span></li></ul></li>
+      </ol>
+    </section>
+    <div class="demo-grid">
+      <section class="jk-af-panel" aria-label="Knowledge — read only"><h4>Knowledge — read only</h4>
+        <ul class="jk-af-files"><li><code>/brand-voice</code></li><li><code>/offers</code></li><li><code>/hooks</code></li><li><code>/audience</code></li><li><code>/rules</code></li><li><code>/approvals</code></li></ul>
+        <p class="jk-af-note">Agents read these files. They never edit them without approval.</p></section>
+      <section class="jk-af-panel" aria-label="Your style, learned once"><h4>Your style, learned once</h4>
+        <div class="jk-af-meter"><span>Tone match</span><strong>92%</strong><span class="jk-af-meter__bar" role="progressbar" aria-label="Tone match" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><span style="width:92%"></span></span></div>
+        <div class="jk-af-meter"><span>Pace</span><strong>85%</strong><span class="jk-af-meter__bar" role="progressbar" aria-label="Pace" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span style="width:85%"></span></span></div>
+        <div class="jk-af-meter"><span>Word length</span><strong>78%</strong><span class="jk-af-meter__bar" role="progressbar" aria-label="Word length" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"><span style="width:78%"></span></span></div></section>
+      <section class="jk-af-panel jk-af-timeline" aria-label="Editor timeline"><h4>Editor timeline</h4>
+        <div class="jk-af-timeline__body"><span class="jk-af-timeline__head" style="left:42%" aria-hidden="true"></span>
+        <div class="jk-af-track"><span class="jk-af-track__label">Cut</span><span class="jk-af-track__lane"><span class="jk-af-clip" style="left:0%;width:34%">Hook</span><span class="jk-af-clip" style="left:36%;width:40%">Demo</span><span class="jk-af-clip" style="left:78%;width:22%">CTA</span></span></div>
+        <div class="jk-af-track"><span class="jk-af-track__label">Caption</span><span class="jk-af-track__lane"><span class="jk-af-clip" style="left:2%;width:30%">Line 1</span><span class="jk-af-clip" style="left:38%;width:36%">Line 2</span><span class="jk-af-clip" style="left:80%;width:18%">Line 3</span></span></div>
+        <div class="jk-af-track"><span class="jk-af-track__label">Sound</span><span class="jk-af-track__lane"><span class="jk-af-clip" style="left:0%;width:100%">Music bed</span></span></div></div>
+        <p class="jk-af-note">Playhead at 42% of the draft (dummy data).</p></section>
+      <section class="jk-af-panel jk-af-approval" data-jk-af-approval aria-label="Reel draft is ready"><h4>Reel draft is ready</h4>
+        <p>Dummy draft · 38 seconds · captions checked. Nothing posts until you approve.</p>
+        <div class="jk-af-approval__actions"><button type="button" class="jk-button jk-button--primary" data-jk-af-approve>Approve</button><button type="button" class="jk-button" data-jk-af-edit>Edit</button></div>
+        <p role="status" aria-live="polite" class="jk-af-note" data-jk-af-status>You tap once. Agents never post on their own.</p></section>
+      <section class="jk-af-panel" aria-label="Upload rail"><h4>Upload rail</h4>
+        <ul class="jk-af-rail"><li class="jk-af-rail__chip jk-af-rail__chip--done"><span aria-hidden="true">✓</span>Instagram<span class="jk-sr-only"> — Done</span></li><li class="jk-af-rail__chip jk-af-rail__chip--done"><span aria-hidden="true">✓</span>YouTube<span class="jk-sr-only"> — Done</span></li><li class="jk-af-rail__chip jk-af-rail__chip--working"><span aria-hidden="true">…</span>LinkedIn<span class="jk-sr-only"> — Working</span></li><li class="jk-af-rail__chip jk-af-rail__chip--waiting"><span aria-hidden="true">○</span>X<span class="jk-sr-only"> — Waiting</span></li></ul></section>
+      <section class="jk-af-terminal" aria-label="Run status"><h4>Run status</h4><pre>$ agent-flow run --demo
+✓ research: 5 topics ranked
+✓ script: hook scored 8.4/10
+… editor: captions rendering
+⏸ approval: waiting for you</pre></section>
+      <section class="jk-af-panel jk-af-guard" aria-label="The loop pauses when…"><h4>The loop pauses when…</h4>
+        <ul><li><span aria-hidden="true">⏸</span> You reject a draft</li><li><span aria-hidden="true">⏸</span> An angry comment arrives</li><li><span aria-hidden="true">⏸</span> A risky claim is detected</li><li><span aria-hidden="true">⏸</span> A post suddenly goes viral</li></ul>
+        <p class="jk-af-note">Paused means paused — a person reviews before anything continues.</p></section>
     </div>
   </section>
 
@@ -2405,6 +2453,7 @@ renderI18n();
 </script>
 <script src="../src/aurora.vanilla.js"></script>
 <script src="../src/login-animations.vanilla.js"></script>
+<script src="../src/agent-flow.vanilla.js"></script>
 <script>
 /* Scrollspy: highlight the current section in header nav + dock. */
 (function () {
@@ -2417,7 +2466,7 @@ renderI18n();
   });
   /* Sections without their own nav link highlight their parent concept. */
   var spyMap = { 'i18n': 'icons', 'variants': 'components',
-    'aurora-login': 'components', 'login-animations': 'components' };
+    'aurora-login': 'components', 'login-animations': 'components', 'agent-flow': 'components' };
   Object.keys(spyMap).forEach(function (id) {
     if (document.getElementById(id) && ids.indexOf(id) < 0) ids.push(id);
   });

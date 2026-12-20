@@ -62,7 +62,7 @@ if (opt.list || (!picked.length && opt.search)) {
 if (!picked.length) { console.error("Nothing picked. Example: node scripts/pick.mjs Button Card ThemePicker"); process.exit(2); }
 
 /* ---- extract component source + local dependencies ---- */
-const src = ["src/components.tsx", "src/variants.tsx", "src/aurora.tsx", "src/login-animations.tsx"]
+const src = ["src/components.tsx", "src/variants.tsx", "src/aurora.tsx", "src/login-animations.tsx", "src/agent-flow.tsx"]
   .filter((f) => existsSync(join(root, f)))
   .map((f) => readFileSync(join(root, f), "utf8")).join("\n");
 const declRe = /^(?:export\s+)?(?:default\s+)?(function|interface|type|const|class)\s+([A-Za-z_$][\w$]*)/gm;
@@ -141,6 +141,8 @@ if (picked.some((c) => c.category === "Aurora login"))
   extraCss += "\n" + readFileSync(join(root, "src/aurora.css"), "utf8");
 if (picked.some((c) => c.category === "Animated login"))
   extraCss += "\n" + readFileSync(join(root, "src/login-animations.css"), "utf8");
+if (picked.some((c) => c.category === "Agent flow"))
+  extraCss += "\n" + readFileSync(join(root, "src/agent-flow.css"), "utf8");
 const pickedCss = `/* Jazz UI Kit CSS subset for: ${picked.map((c) => c.name).join(", ")} (MIT) */\n${keptCss.join("\n\n")}\n${extraCss}`;
 
 const files = new Map([

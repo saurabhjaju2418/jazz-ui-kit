@@ -1,6 +1,6 @@
 # Component Catalogue
 
-172 components are **✅ implemented** in `src/` — React exports from
+182 components are **✅ implemented** in `src/` — React exports from
 `src/index.ts` (source: `src/components.tsx`, counted as exported
 component functions; 9 Glass* aliases not counted) with matching `jk-*`
 CSS classes in `src/components.css` for vanilla HTML. The patterns that
@@ -624,3 +624,11 @@ All seven: real labels, `aria-invalid` + explained `role="alert"` errors,
 labelled dummy demo passwords, `prefers-reduced-motion` still state and
 `prefers-reduced-transparency` solid fallback. Vanilla driver:
 `src/login-animations.vanilla.js`. Full guide: [login-animations.md](./login-animations.md).
+
+## Agent flow pack (10) — `src/agent-flow.tsx` + `src/agent-flow.css`
+
+`AgentFlowCanvas`, `StagePill`, `AgentGroupCard`, `KnowledgePanel`, `StyleMeter`, `EditorTimeline`, `ApprovalCard`, `UploadRail`, `StatusTerminal`, `PauseGuardrails`.
+Human-approved AI agent pipeline visuals: dotted canvas, dashed
+connectors, stage pills, five-sub-agent groups, knowledge/style/editor
+panels, Approve/Edit gate, upload rail, terminal, pause guardrails.
+Vanilla driver `src/agent-flow.vanilla.js`. Full guide: [agent-flow.md](./agent-flow.md).

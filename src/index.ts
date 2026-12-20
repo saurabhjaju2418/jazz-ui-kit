@@ -6,6 +6,7 @@
      import "jazz-ui-kit/variants.css"; // variant pack (login/themes/dashboard/…)
      import "jazz-ui-kit/aurora.css"; // Aurora Login animation
      import "jazz-ui-kit/login-animations.css"; // Animated Login pack
+     import "jazz-ui-kit/agent-flow.css"; // Agent Flow pack
    Mode + theme: <html data-theme="dark|day|system" data-jk-theme="sapphire">
    (44 themes: 14 gem, 10 material, 20 scene — see src/themes.ts) */
 
@@ -103,3 +104,15 @@ export {
 export type {
   LoginAnimState, LoginAnimLabels, AnimatedLoginProps, OtpFingerprintLoginProps,
 } from "./login-animations";
+
+/* agent flow pack (+10): human-approved AI agent pipeline visuals */
+export {
+  AgentFlowCanvas, StagePill, AgentGroupCard, KnowledgePanel, StyleMeter,
+  EditorTimeline, ApprovalCard, UploadRail, StatusTerminal, PauseGuardrails,
+  AGENT_FLOW_NAMES,
+} from "./agent-flow";
+export type {
+  AgentStatus, SubAgent, AgentStage, AgentFlowCanvasProps, StagePillProps,
+  AgentGroupCardProps, KnowledgePanelProps, StyleMeterProps, EditorTimelineProps,
+  ApprovalCardProps, UploadRailProps, StatusTerminalProps, PauseGuardrailsProps,
+} from "./agent-flow";

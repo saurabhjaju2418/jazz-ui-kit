@@ -1,11 +1,11 @@
 ---
 name: jazz-liquid-glass
-description: Build or restyle any website/app UI with Jazz UI Kit — 172 liquid-glass React + CSS components, 160 icons, 44 themes with ThemePicker on every website, Dark/Day/System modes, i18n library, 22 languages RTL. Use whenever creating pages, dashboards, portfolios, forms or components for Jazz, or when he asks for liquid glass UI.
+description: Build or restyle any website/app UI with Jazz UI Kit — 182 liquid-glass React + CSS components, 160 icons, 44 themes with ThemePicker on every website, Dark/Day/System modes, i18n library, 22 languages RTL. Use whenever creating pages, dashboards, portfolios, forms or components for Jazz, or when he asks for liquid glass UI.
 ---
 
 # Jazz UI Kit — AI agent guide
 
-Liquid-glass design system by Saurabh Jaju: **172 implemented React + CSS
+Liquid-glass design system by Saurabh Jaju: **182 implemented React + CSS
 components, 160 original icons, 44 themes** (14 gem, 10 material,
 20 scene) with a ThemePicker on every website, Dark/Day/System modes,
 i18n library in 22 languages (Arabic/Urdu RTL), zero runtime
@@ -57,7 +57,7 @@ pagination + page size, row selection, column show/hide, CSV export,
 loading/empty/no-results states. Give columns `sortValue`/`filterValue`/
 `exportValue` when render is not plain text. Localise via `labels`.
 
-## Component catalogue (172)
+## Component catalogue (182)
 
 - **Layout & surfaces:** Scene, Container, Shell, Card, Reading, Divider, Sidebar, Hero, Footer
 - **Data display:** Kbd, Avatar, Table, Stat, ChartBars, DonutChart, List, Timeline, PricingCard, CalendarChip, Accordion
@@ -258,3 +258,12 @@ CSS only). Guide: `docs/pick-what-you-need.md`.
 Animation must carry meaning, errors stay explained, demo passwords are
 labelled dummy data, and reduced-motion stills every pattern.
 Guide: `docs/login-animations.md`.
+
+## Agent Flow pack (10)
+
+`AgentFlowCanvas`, `StagePill`, `AgentGroupCard`, `KnowledgePanel`,
+`StyleMeter`, `EditorTimeline`, `ApprovalCard`, `UploadRail`,
+`StatusTerminal`, `PauseGuardrails` (import `jazz-ui-kit/agent-flow.css`
+after `login-animations.css`; vanilla driver `src/agent-flow.vanilla.js`).
+Human approval gate is first-class: Approve/Edit are callbacks, never
+auto-publish; status always has a text label. Guide: `docs/agent-flow.md`.

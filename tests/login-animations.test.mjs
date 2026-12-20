@@ -10,13 +10,13 @@ const catalogue = JSON.parse(readFileSync(new URL("../ai/component-index.json", 
 const NAMES = ["OtpFingerprintLogin", "PasswordMorphLogin", "TorchHaloLogin",
   "LampPullLogin", "GlassParallaxLogin", "WaveLabelLogin", "ElectricBorderLogin"];
 
-test("all 7 animated logins exported, re-exported, catalogued (172 total)", () => {
+test("all 7 animated logins exported, re-exported, catalogued (182 total)", () => {
   for (const name of NAMES) {
     assert.ok(src.includes(`export function ${name}(`), name);
     assert.ok(index.includes(name), `index: ${name}`);
     assert.ok(catalogue.components.some((c) => c.name === name), `catalogue: ${name}`);
   }
-  assert.equal(catalogue.components.length, 172);
+  assert.equal(catalogue.components.length, 182);
 });
 test("each pattern's signature animation exists", () => {
   assert.ok(src.includes("jk-la-fingerprint") && css.includes("--jk-la-draw"));

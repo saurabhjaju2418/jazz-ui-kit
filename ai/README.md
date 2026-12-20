@@ -1,7 +1,7 @@
 # Jazz UI Kit — AI skill / command pack
 
 Use the kit from **Claude Code, Codex, Cursor and VS Code** so every agent
-builds with the same 172 components, 44 themes, tokens and rules.
+builds with the same 182 components, 44 themes, tokens and rules.
 
 | Tool | File | How it activates |
 |---|---|---|
@@ -11,7 +11,7 @@ builds with the same 172 components, 44 themes, tokens and rules.
 | Cursor (rule) | `.cursor/rules/jazz-ui-kit.mdc` | Always applied to tsx/html/css |
 | Cursor (command) | `.cursor/commands/use-jazz-glass.md` | Type `/use-jazz-glass` in chat (alias `/use-jazz-ui`) |
 | VS Code (Copilot etc.) | `AGENTS.md` + `component-index.json` | Point the agent at these files |
-| Any agent | `component-index.json` | Machine-readable catalogue: 172 components, 160 icons, 44 themes, tokens, rules |
+| Any agent | `component-index.json` | Machine-readable catalogue: 182 components, 160 icons, 44 themes, tokens, rules |
 
 ## Install into a project
 

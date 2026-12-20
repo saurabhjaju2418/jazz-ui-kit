@@ -7,10 +7,10 @@
     "cursor": "/use-jazz-glass",
     "cursorAlias": "/use-jazz-ui"
   },
-  "version": "1.6.0",
+  "version": "1.7.0",
   "author": "Saurabh Jaju",
   "license": "MIT",
-  "description": "Liquid-glass design system: 172 React+CSS components, 160 original icons, 44 themes, Dark/Day/System, i18n library with 22 languages (RTL, plurals, Intl formatting).",
+  "description": "Liquid-glass design system: 182 React+CSS components, 160 original icons, 44 themes, Dark/Day/System, i18n library with 22 languages (RTL, plurals, Intl formatting).",
   "imports": {
     "react": "jazz-ui-kit",
     "tokensCss": "jazz-ui-kit/tokens.css",
@@ -21,7 +21,8 @@
       "components.css",
       "variants.css",
       "aurora.css",
-      "login-animations.css"
+      "login-animations.css",
+      "agent-flow.css"
     ],
     "themesCss": "jazz-ui-kit/themes.css",
     "variants.css": "jazz-ui-kit/variants.css",
@@ -2133,6 +2134,96 @@
       "css": "src/login-animations.css",
       "importPath": "jazz-ui-kit",
       "pickCommand": "node scripts/pick.mjs ElectricBorderLogin"
+    },
+    {
+      "name": "AgentFlowCanvas",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AgentFlowCanvas"
+    },
+    {
+      "name": "StagePill",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs StagePill"
+    },
+    {
+      "name": "AgentGroupCard",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs AgentGroupCard"
+    },
+    {
+      "name": "KnowledgePanel",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs KnowledgePanel"
+    },
+    {
+      "name": "StyleMeter",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs StyleMeter"
+    },
+    {
+      "name": "EditorTimeline",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs EditorTimeline"
+    },
+    {
+      "name": "ApprovalCard",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs ApprovalCard"
+    },
+    {
+      "name": "UploadRail",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs UploadRail"
+    },
+    {
+      "name": "StatusTerminal",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs StatusTerminal"
+    },
+    {
+      "name": "PauseGuardrails",
+      "category": "Agent flow",
+      "import": "jazz-ui-kit",
+      "source": "src/agent-flow.tsx",
+      "css": "src/agent-flow.css",
+      "importPath": "jazz-ui-kit",
+      "pickCommand": "node scripts/pick.mjs PauseGuardrails"
     }
   ],
   "aliases": [
@@ -2809,79 +2900,79 @@
       {
         "code": "hi",
         "label": "Hindi",
-        "nativeLabel": "हिन्दी",
+        "nativeLabel": "\u0939\u093f\u0928\u094d\u0926\u0940",
         "dir": "ltr"
       },
       {
         "code": "ar",
         "label": "Arabic",
-        "nativeLabel": "العربية",
+        "nativeLabel": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
         "dir": "rtl"
       },
       {
         "code": "ur",
         "label": "Urdu",
-        "nativeLabel": "اردو",
+        "nativeLabel": "\u0627\u0631\u062f\u0648",
         "dir": "rtl"
       },
       {
         "code": "mr",
         "label": "Marathi",
-        "nativeLabel": "मराठी",
+        "nativeLabel": "\u092e\u0930\u093e\u0920\u0940",
         "dir": "ltr"
       },
       {
         "code": "ta",
         "label": "Tamil",
-        "nativeLabel": "தமிழ்",
+        "nativeLabel": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd",
         "dir": "ltr"
       },
       {
         "code": "te",
         "label": "Telugu",
-        "nativeLabel": "తెలుగు",
+        "nativeLabel": "\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41",
         "dir": "ltr"
       },
       {
         "code": "bn",
         "label": "Bengali",
-        "nativeLabel": "বাংলা",
+        "nativeLabel": "\u09ac\u09be\u0982\u09b2\u09be",
         "dir": "ltr"
       },
       {
         "code": "ml",
         "label": "Malayalam",
-        "nativeLabel": "മലയാളം",
+        "nativeLabel": "\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02",
         "dir": "ltr"
       },
       {
         "code": "kn",
         "label": "Kannada",
-        "nativeLabel": "ಕನ್ನಡ",
+        "nativeLabel": "\u0c95\u0ca8\u0ccd\u0ca8\u0ca1",
         "dir": "ltr"
       },
       {
         "code": "gu",
         "label": "Gujarati",
-        "nativeLabel": "ગુજરાતી",
+        "nativeLabel": "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0",
         "dir": "ltr"
       },
       {
         "code": "pa",
         "label": "Punjabi",
-        "nativeLabel": "ਪੰਜਾਬੀ",
+        "nativeLabel": "\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40",
         "dir": "ltr"
       },
       {
         "code": "es",
         "label": "Spanish",
-        "nativeLabel": "Español",
+        "nativeLabel": "Espa\u00f1ol",
         "dir": "ltr"
       },
       {
         "code": "fr",
         "label": "French",
-        "nativeLabel": "Français",
+        "nativeLabel": "Fran\u00e7ais",
         "dir": "ltr"
       },
       {
@@ -2893,31 +2984,31 @@
       {
         "code": "pt",
         "label": "Portuguese",
-        "nativeLabel": "Português",
+        "nativeLabel": "Portugu\u00eas",
         "dir": "ltr"
       },
       {
         "code": "ja",
         "label": "Japanese",
-        "nativeLabel": "日本語",
+        "nativeLabel": "\u65e5\u672c\u8a9e",
         "dir": "ltr"
       },
       {
         "code": "ko",
         "label": "Korean",
-        "nativeLabel": "한국어",
+        "nativeLabel": "\ud55c\uad6d\uc5b4",
         "dir": "ltr"
       },
       {
         "code": "zh",
         "label": "Chinese (Simplified)",
-        "nativeLabel": "简体中文",
+        "nativeLabel": "\u7b80\u4f53\u4e2d\u6587",
         "dir": "ltr"
       },
       {
         "code": "ru",
         "label": "Russian",
-        "nativeLabel": "Русский",
+        "nativeLabel": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
         "dir": "ltr"
       },
       {
@@ -2929,7 +3020,7 @@
       {
         "code": "tr",
         "label": "Turkish",
-        "nativeLabel": "Türkçe",
+        "nativeLabel": "T\u00fcrk\u00e7e",
         "dir": "ltr"
       }
     ],
@@ -2946,7 +3037,7 @@
   },
   "variantPack": {
     "count": 52,
-    "totalComponents": 172,
+    "totalComponents": 182,
     "categories": [
       "animation",
       "login",
@@ -2998,5 +3089,23 @@
     "docs": "docs/login-animations.md",
     "demo": "demo/index.html#login-animations",
     "rule": "Animation carries meaning: fingerprint draws with OTP, button morphs loading to success, torch stays legible, lamp cord flips light, glass parallaxes, labels wave, electric border charges on focus. Reduced-motion stills all; errors explained; demo passwords labelled dummy data."
+  },
+  "agentFlow": {
+    "components": [
+      "AgentFlowCanvas",
+      "StagePill",
+      "AgentGroupCard",
+      "KnowledgePanel",
+      "StyleMeter",
+      "EditorTimeline",
+      "ApprovalCard",
+      "UploadRail",
+      "StatusTerminal",
+      "PauseGuardrails"
+    ],
+    "vanilla": "src/agent-flow.vanilla.js",
+    "docs": "docs/agent-flow.md",
+    "demo": "demo/index.html#agent-flow",
+    "rule": "Human approval gate first-class: Approve/Edit are callbacks, kit never auto-publishes; status never colour alone."
   }
 }
