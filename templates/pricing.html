@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="system" data-jk-theme="liquid-glass">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,40 50,95 5,40' fill='%23f59e0b'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Jazz UI Kit template</title>
+<meta name="description" content="Pricing template with highlighted plan and billing toggle.">
+<!-- Jazz UI Kit: tokens first, then components. Wallpaper = .jk-scene
+     (pure CSS gradients tinted by data-gem; swap in
+     ../assets/wallpapers/*.webp if you want a photo scene).
+     No external assets: no fonts, CDNs or remote images. -->
+<link rel="stylesheet" href="../src/tokens.css">
+<link rel="stylesheet" href="../src/themes.css">
+<link rel="stylesheet" href="../src/components.css">
+<style>
+  /* Template layout only — components come from ../src/components.css */
+  body{margin:0}
+  .tpl-skip{position:absolute;inset-inline-start:16px;top:-64px;z-index:200;background:var(--jk-solid);color:var(--jk-text);padding:12px 16px;border-radius:0 0 12px 12px;transition:top var(--jk-motion)}
+  .tpl-skip:focus{top:0}
+  .tpl-wrap{padding-block:var(--jk-space-4) var(--jk-space-6);display:grid;gap:var(--jk-space-5)}
+  .tpl-grid{display:grid;gap:var(--jk-space-4)}
+  .tpl-grid--2{grid-template-columns:repeat(2,1fr)}
+  .tpl-grid--3{grid-template-columns:repeat(3,1fr)}
+  .tpl-grid--4{grid-template-columns:repeat(4,1fr)}
+  .tpl-split{display:grid;grid-template-columns:260px 1fr;gap:var(--jk-space-5);align-items:start}
+  .tpl-centre{display:grid;place-items:center;min-height:calc(100dvh - 180px)}
+  .tpl-narrow{width:min(440px,100%)}
+  .tpl-form{display:grid;gap:var(--jk-space-4)}
+  .tpl-actions{display:flex;gap:var(--jk-space-3);flex-wrap:wrap;align-items:center}
+  .tpl-actions--end{justify-content:flex-end}
+  .tpl-section-title{font-size:var(--jk-text-xl);margin:0 0 var(--jk-space-2)}
+  .tpl-lead{color:var(--jk-text-muted);max-width:var(--jk-measure);margin:0}
+  .tpl-price{font-size:var(--jk-text-3xl);font-weight:var(--jk-weight-bold);line-height:1.1}
+  .tpl-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--jk-space-2)}
+  .tpl-list li{display:flex;gap:var(--jk-space-2);align-items:flex-start}
+  .tpl-list .jk-icon{color:var(--jk-success);margin-top:3px}
+  .tpl-danger{border-color:var(--jk-danger)}
+  .tpl-avatar-lg{width:88px;height:88px;font-size:var(--jk-text-2xl)}
+  [dir="rtl"] .tpl-flip{transform:scaleX(-1)}
+  @media (max-width:900px){.tpl-grid--3,.tpl-grid--4{grid-template-columns:repeat(2,1fr)}.tpl-split{grid-template-columns:1fr}.jk-sidebar{width:100%}}
+  @media (max-width:560px){.tpl-grid--2,.tpl-grid--3,.tpl-grid--4{grid-template-columns:1fr}.tpl-actions .jk-button{flex:1}}
+</style>
+</head>
+<body class="jk-scene">
+<div class="jk-container" style="padding-top:16px"><div class="jk-card" role="note" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;justify-content:space-between"><span><strong>Demo template</strong> <span class="jk-badge jk-badge--warning">Dummy data</span><br><span class="jk-muted">All names, numbers and prices on this page are sample data for preview only.</span></span><span style="display:flex;gap:12px;flex-wrap:wrap"><label>Theme<br><select class="jk-input" id="tpl-theme" aria-label="Theme"><option value="liquid-glass">Liquid Glass</option><option value="classical-painting">Classical Painting</option><option value="dubai-night">Dubai Night</option><option value="marble">Marble</option><option value="amber">Amber</option><option value="ruby">Ruby</option><option value="emerald">Emerald</option><option value="sapphire">Sapphire</option><option value="amethyst">Amethyst</option><option value="topaz">Topaz</option><option value="aquamarine">Aquamarine</option><option value="rose">Rose</option><option value="onyx">Onyx</option><option value="pearl">Pearl</option><option value="rubellite">Rubellite</option><option value="peridot">Peridot</option><option value="tourmaline">Tourmaline</option><option value="diamond">Diamond</option><option value="neumorphic">Neumorphic</option><option value="skeuomorphic">Skeuomorphic</option><option value="material-dark">Material Dark</option><option value="soft">Soft</option><option value="frosted">Frosted</option><option value="chrome">Chrome</option><option value="acrylic">Acrylic</option><option value="clay">Clay</option><option value="glossy">Glossy</option><option value="iridescent">Iridescent</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="rose-gold">Rose Gold</option><option value="midnight">Midnight</option><option value="arctic">Arctic</option><option value="desert">Desert</option><option value="neon-cyber">Neon Cyber</option><option value="pastel">Pastel</option><option value="mono">Mono</option><option value="royal">Royal</option><option value="coffee">Coffee</option><option value="mint">Mint</option><option value="lavender">Lavender</option><option value="coral">Coral</option><option value="indigo">Indigo</option></select></label><label>Mode<br><select class="jk-input" id="tpl-mode" aria-label="Mode"><option value="system">System</option><option value="dark">Dark</option><option value="day">Day</option></select></label><label>Language<br><select class="jk-input" id="tpl-lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="bn">বাংলা</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ru">Русский</option><option value="it">Italiano</option><option value="tr">Türkçe</option></select></label></span></div></div>
+<script>
+(function(){var r=document.documentElement,t=document.getElementById('tpl-theme'),m=document.getElementById('tpl-mode'),l=document.getElementById('tpl-lang');
+try{t.value=localStorage.getItem('jazz-ui-theme-preset')||'liquid-glass';m.value=localStorage.getItem('jazz-ui-mode')||'system';l.value=localStorage.getItem('jazz-ui-language')||'en';}catch(e){}
+function apply(){r.dataset.jkTheme=t.value;r.dataset.theme=m.value;r.lang=l.value;r.dir=['ar','ur'].includes(l.value)?'rtl':'ltr';try{localStorage.setItem('jazz-ui-theme-preset',t.value);localStorage.setItem('jazz-ui-mode',m.value);localStorage.setItem('jazz-ui-language',l.value);}catch(e){}}
+[t,m,l].forEach(function(el){el.addEventListener('change',apply)});apply();})();
+</script>
+
+<a class="tpl-skip" href="#main">Skip to main content</a>
+<div class="jk-container tpl-wrap" style="padding-bottom:0">
+  <header><nav class="jk-nav" aria-label="Primary">
+    <a class="jk-nav__brand" href="#"><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l2.5-6M12 21l4-12-2.5-6"/></svg>Jazz UI Kit</a>
+    <span class="jk-row"><a href="landing.html#features">Features</a><a href="#" aria-current="page">Pricing</a><a href="../README.md">Docs</a></span><a class="jk-button jk-button--primary jk-button--sm" href="login.html">Sign in</a>
+  </nav></header>
+</div>
+<main id="main" class="jk-container tpl-wrap">
+  <section class="jk-hero" style="text-align:center">
+    <h1 class="jk-hero__title" style="margin-inline:auto">Simple pricing, honest labels.</h1>
+    <p class="jk-hero__sub" style="margin-inline:auto">The kit itself is MIT and free.
+    These tiers are template content — replace them with your own plans.</p>
+    <div class="jk-row" role="group" aria-label="Billing period" style="justify-content:center">
+      <button class="jk-pill" type="button" aria-pressed="true"><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Monthly</button>
+      <button class="jk-pill" type="button" aria-pressed="false">Yearly</button>
+    </div>
+  </section>
+
+  <section class="tpl-grid tpl-grid--3" aria-label="Plans">
+    <article class="jk-card"  aria-label="Free plan">
+      <span class="jk-badge">Starter</span><h2 class="jk-card__title" style="margin-top:8px">Free</h2>
+      <p class="tpl-price">$0<span class="jk-muted" style="font-size:var(--jk-text-base);font-weight:400"> forever</span></p>
+      <ul class="tpl-list"><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>110 components, React + CSS</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>160 original icons</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Dark / Day / System themes</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Community support</span></li></ul>
+      <p style="margin:16px 0 0"><a class="jk-button jk-button--block" href="#">Start free</a></p></article>
+    <article class="jk-card"  style="border-color:var(--jk-accent);box-shadow:var(--jk-specular),var(--jk-shadow),inset 0 0 0 1px var(--jk-accent)" aria-label="Pro plan">
+      <span class="jk-badge jk-badge--accent">Most popular</span><h2 class="jk-card__title" style="margin-top:8px">Pro</h2>
+      <p class="tpl-price">$12<span class="jk-muted" style="font-size:var(--jk-text-base);font-weight:400"> per month</span></p>
+      <ul class="tpl-list"><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Everything in Free</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>All 6 page templates</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>10 gem accents + wallpapers</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Priority support</span></li></ul>
+      <p style="margin:16px 0 0"><a class="jk-button jk-button--primary jk-button--block" href="#">Choose Pro</a></p></article>
+    <article class="jk-card"  aria-label="Team plan">
+      <span class="jk-badge jk-badge--info">For teams</span><h2 class="jk-card__title" style="margin-top:8px">Team</h2>
+      <p class="tpl-price">$29<span class="jk-muted" style="font-size:var(--jk-text-base);font-weight:400"> per month</span></p>
+      <ul class="tpl-list"><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Everything in Pro</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Shared design tokens</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>EN / HI / AR string tables</span></li><li><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Team reviews</span></li></ul>
+      <p style="margin:16px 0 0"><a class="jk-button jk-button--block" href="#">Choose Team</a></p></article>
+  </section>
+
+  <section class="jk-reading" aria-labelledby="faq-title" style="max-width:none">
+    <h2 class="jk-card__title" id="faq-title">Questions</h2>
+    <p><strong>Can I cancel anytime?</strong><br>
+    <span class="jk-muted">Yes — cancel in Settings and keep access until the period ends.
+    No dark patterns, no hidden fees.</span></p>
+    <p><strong>Is the featured plan only marked by colour?</strong><br>
+    <span class="jk-muted">No. It carries a “Most popular” badge and a stronger border,
+    so it reads without colour too.</span></p>
+  </section>
+</main>
+<div class="jk-container"><footer class="jk-footer">
+  <span>Built with Jazz UI Kit — liquid glass, one accent, no external assets.</span>
+  <span class="jk-row"><a href="../README.md">Docs</a><a href="../docs/components.md">Components</a><a href="../LICENSE">MIT Licence</a></span>
+</footer></div>
+
+<script>
+  // Theme + language: apply the user's stored choice. English is the
+  // default and is NEVER auto-switched from the device locale.
+  (function () {
+    var root = document.documentElement;
+    var theme = localStorage.getItem("jazz-ui-theme");
+    if (theme) root.dataset.theme = theme;
+    var gem = localStorage.getItem("jazz-ui-gem");
+    if (gem) root.dataset.gem = gem;
+    var lang = localStorage.getItem("jazz-ui-lang");
+    if (lang) { root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; }
+    document.querySelectorAll("[data-set-theme]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.dataset.theme = b.dataset.setTheme;
+        localStorage.setItem("jazz-ui-theme", b.dataset.setTheme);
+        document.querySelectorAll("[data-set-theme]").forEach(function (x) {
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+      });
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (sel) {
+      if (lang) sel.value = lang;
+      sel.addEventListener("change", function () {
+        root.lang = sel.value;
+        root.dir = sel.value === "ar" ? "rtl" : "ltr";
+        localStorage.setItem("jazz-ui-lang", sel.value);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

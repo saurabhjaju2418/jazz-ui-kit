@@ -1,0 +1,727 @@
+/* Jazz UI Kit — 44 themes (original). Load AFTER tokens.css, BEFORE components.css.
+   Usage: <html data-theme="dark|day|system" data-jk-theme="sapphire">
+   Categories: gem (14) · material (10) · scene (20). One preset at a time.
+   Legacy data-gem still works; if both are set, data-jk-theme wins (later file).
+   Recommended mode per theme is in src/themes.ts / docs/themes.md; every
+   preset also gets a readable Day adaptation below. Text stays on Card/
+   Reading tiers — never directly on Shell. */
+
+/* Amber (gem) — Warm gold, the kit default. Recommended: both. */
+:root[data-jk-theme="amber"] {
+  --jk-accent: #f59e0b; --jk-accent-strong: #d97706;
+  --jk-accent-soft: rgba(245,158,11,.16); --jk-accent-contrast: #1a1206;
+  --jk-gem-a: rgba(217,164,65,.85); --jk-gem-b: rgba(138,90,43,.55);
+  --jk-gem-c: rgba(91,58,110,.8); --jk-gem-d: rgba(43,33,24,.6);
+  --jk-gem-base: #3a2a1a;
+  --jk-border: rgba(255,235,200,.42); --jk-border-soft: rgba(255,235,200,.22);
+}
+/* Ruby (gem) — Deep red jewel. Recommended: both. */
+:root[data-jk-theme="ruby"] {
+  --jk-accent: #e11d48; --jk-accent-strong: #be123c;
+  --jk-accent-soft: rgba(225,29,72,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(225,29,72,.8); --jk-gem-b: rgba(136,19,55,.55);
+  --jk-gem-c: rgba(124,58,237,.65); --jk-gem-d: rgba(40,16,28,.6);
+  --jk-gem-base: #2a1018;
+  --jk-border: rgba(255,205,215,.42); --jk-border-soft: rgba(255,205,215,.22);
+}
+/* Emerald (gem) — Green jewel, finance and growth. Recommended: both. */
+:root[data-jk-theme="emerald"] {
+  --jk-accent: #10b981; --jk-accent-strong: #059669;
+  --jk-accent-soft: rgba(16,185,129,.16); --jk-accent-contrast: #04150e;
+  --jk-gem-a: rgba(16,185,129,.75); --jk-gem-b: rgba(6,78,59,.55);
+  --jk-gem-c: rgba(14,116,144,.7); --jk-gem-d: rgba(12,34,28,.6);
+  --jk-gem-base: #0c211a;
+  --jk-border: rgba(200,255,230,.42); --jk-border-soft: rgba(200,255,230,.22);
+}
+/* Sapphire (gem) — Trust blue, enterprise. Recommended: both. */
+:root[data-jk-theme="sapphire"] {
+  --jk-accent: #2563eb; --jk-accent-strong: #2563eb;
+  --jk-accent-soft: rgba(37,99,235,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(59,130,246,.8); --jk-gem-b: rgba(30,58,138,.55);
+  --jk-gem-c: rgba(124,58,237,.65); --jk-gem-d: rgba(15,23,42,.6);
+  --jk-gem-base: #101a30;
+  --jk-border: rgba(200,220,255,.42); --jk-border-soft: rgba(200,220,255,.22);
+}
+/* Amethyst (gem) — Violet jewel, creative AI. Recommended: both. */
+:root[data-jk-theme="amethyst"] {
+  --jk-accent: #9333ea; --jk-accent-strong: #9333ea;
+  --jk-accent-soft: rgba(147,51,234,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(168,85,247,.8); --jk-gem-b: rgba(88,28,135,.55);
+  --jk-gem-c: rgba(219,39,119,.6); --jk-gem-d: rgba(30,16,44,.6);
+  --jk-gem-base: #1e1230;
+  --jk-border: rgba(230,210,255,.42); --jk-border-soft: rgba(230,210,255,.22);
+}
+/* Topaz (gem) — Orange jewel, energy. Recommended: both. */
+:root[data-jk-theme="topaz"] {
+  --jk-accent: #f97316; --jk-accent-strong: #ea580c;
+  --jk-accent-soft: rgba(249,115,22,.16); --jk-accent-contrast: #1c0e02;
+  --jk-gem-a: rgba(249,115,22,.8); --jk-gem-b: rgba(154,52,18,.55);
+  --jk-gem-c: rgba(190,24,93,.6); --jk-gem-d: rgba(44,24,12,.6);
+  --jk-gem-base: #2c180a;
+  --jk-border: rgba(255,225,195,.42); --jk-border-soft: rgba(255,225,195,.22);
+}
+/* Aquamarine (gem) — Teal water jewel. Recommended: both. */
+:root[data-jk-theme="aquamarine"] {
+  --jk-accent: #14b8a6; --jk-accent-strong: #0d9488;
+  --jk-accent-soft: rgba(20,184,166,.16); --jk-accent-contrast: #031816;
+  --jk-gem-a: rgba(20,184,166,.75); --jk-gem-b: rgba(19,78,74,.55);
+  --jk-gem-c: rgba(2,132,199,.65); --jk-gem-d: rgba(10,32,36,.6);
+  --jk-gem-base: #0a2226;
+  --jk-border: rgba(195,250,240,.42); --jk-border-soft: rgba(195,250,240,.22);
+}
+/* Rose Quartz (gem) — Soft pink quartz. Recommended: both. */
+:root[data-jk-theme="rose"] {
+  --jk-accent: #f472b6; --jk-accent-strong: #ec4899;
+  --jk-accent-soft: rgba(244,114,182,.16); --jk-accent-contrast: #20060f;
+  --jk-gem-a: rgba(244,114,182,.75); --jk-gem-b: rgba(157,23,77,.5);
+  --jk-gem-c: rgba(168,85,247,.6); --jk-gem-d: rgba(44,18,34,.6);
+  --jk-gem-base: #2a1220;
+  --jk-border: rgba(255,215,235,.42); --jk-border-soft: rgba(255,215,235,.22);
+}
+/* Onyx (gem) — Monochrome black jewel. Recommended: both. */
+:root[data-jk-theme="onyx"] {
+  --jk-accent: #e5e7eb; --jk-accent-strong: #ffffff;
+  --jk-accent-soft: rgba(229,231,235,.16); --jk-accent-contrast: #111111;
+  --jk-gem-a: rgba(120,125,135,.7); --jk-gem-b: rgba(55,58,66,.55);
+  --jk-gem-c: rgba(80,84,94,.65); --jk-gem-d: rgba(18,19,22,.6);
+  --jk-gem-base: #17181c;
+  --jk-border: rgba(235,238,245,.42); --jk-border-soft: rgba(235,238,245,.22);
+}
+/* Pearl (gem) — Ivory champagne. Recommended: both. */
+:root[data-jk-theme="pearl"] {
+  --jk-accent: #e7c98a; --jk-accent-strong: #d4af5f;
+  --jk-accent-soft: rgba(231,201,138,.16); --jk-accent-contrast: #221806;
+  --jk-gem-a: rgba(231,201,138,.8); --jk-gem-b: rgba(160,130,80,.5);
+  --jk-gem-c: rgba(196,181,253,.6); --jk-gem-d: rgba(46,38,28,.6);
+  --jk-gem-base: #2e261c;
+  --jk-border: rgba(255,246,225,.42); --jk-border-soft: rgba(255,246,225,.22);
+}
+/* Rubellite (gem) — Hot pink tourmaline, from the earlier reel set. Recommended: both. */
+:root[data-jk-theme="rubellite"] {
+  --jk-accent: #c2185b; --jk-accent-strong: #c2185b;
+  --jk-accent-soft: rgba(194,24,91,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(236,28,110,.8); --jk-gem-b: rgba(131,24,67,.55);
+  --jk-gem-c: rgba(109,40,217,.6); --jk-gem-d: rgba(42,10,28,.6);
+  --jk-gem-base: #2b0f1e;
+  --jk-border: rgba(255,205,228,.42); --jk-border-soft: rgba(255,205,228,.22);
+}
+/* Peridot (gem) — Lime-green jewel, fresh and young. Recommended: both. */
+:root[data-jk-theme="peridot"] {
+  --jk-accent: #a3c614; --jk-accent-strong: #84cc16;
+  --jk-accent-soft: rgba(163,198,20,.16); --jk-accent-contrast: #162004;
+  --jk-gem-a: rgba(163,198,20,.75); --jk-gem-b: rgba(77,104,10,.55);
+  --jk-gem-c: rgba(13,148,136,.6); --jk-gem-d: rgba(26,34,8,.6);
+  --jk-gem-base: #1c260a;
+  --jk-border: rgba(235,250,190,.42); --jk-border-soft: rgba(235,250,190,.22);
+}
+/* Tourmaline (gem) — Teal-pink watermelon jewel. Recommended: both. */
+:root[data-jk-theme="tourmaline"] {
+  --jk-accent: #0f766e; --jk-accent-strong: #0f766e;
+  --jk-accent-soft: rgba(15,118,110,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(14,165,164,.75); --jk-gem-b: rgba(13,84,84,.55);
+  --jk-gem-c: rgba(190,24,93,.55); --jk-gem-d: rgba(8,34,36,.6);
+  --jk-gem-base: #0a2426;
+  --jk-border: rgba(190,250,245,.42); --jk-border-soft: rgba(190,250,245,.22);
+}
+/* Diamond (gem) — Ice-white sparkle, maximum specular. Recommended: both. */
+:root[data-jk-theme="diamond"] {
+  --jk-accent: #dbeafe; --jk-accent-strong: #93c5fd;
+  --jk-accent-soft: rgba(219,234,254,.16); --jk-accent-contrast: #0b1c33;
+  --jk-gem-a: rgba(219,234,254,.85); --jk-gem-b: rgba(147,197,253,.5);
+  --jk-gem-c: rgba(196,181,253,.65); --jk-gem-d: rgba(30,41,59,.6);
+  --jk-gem-base: #16202e;
+  --jk-border: rgba(240,248,255,.42); --jk-border-soft: rgba(240,248,255,.22);
+  --jk-specular: inset 0 1px 0 rgba(255,255,255,.65);
+  --jk-brightness: 1.1;
+}
+/* Neumorphic (material) — Soft extruded surfaces, dual shadow, no blur. Recommended: day. */
+:root[data-jk-theme="neumorphic"] {
+  --jk-accent: #4f5bd5; --jk-accent-strong: #5563e8;
+  --jk-accent-soft: rgba(79,91,213,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(190,200,230,.9); --jk-gem-b: rgba(160,175,215,.6);
+  --jk-gem-c: rgba(220,225,245,.8); --jk-gem-d: rgba(190,200,225,.6);
+  --jk-gem-base: #e6eaf5;
+  --jk-border: rgba(255,255,255,.42); --jk-border-soft: rgba(255,255,255,.22);
+  --jk-shell: rgba(230,234,245,.92);
+  --jk-card: rgba(230,234,245,.96);
+  --jk-reading: #eef1f8;
+  --jk-solid: #e6eaf5;
+  --jk-text: #232946;
+  --jk-text-muted: rgba(35,41,70,.78);
+  --jk-text-faint: rgba(35,41,70,.62);
+  --jk-blur-shell: 0px;
+  --jk-blur-card: 0px;
+  --jk-blur-reading: 0px;
+  --jk-saturate: 1;
+  --jk-shadow: 10px 10px 24px rgba(160,170,200,.55),-10px -10px 24px rgba(255,255,255,.9);
+  --jk-shadow-sm: 6px 6px 14px rgba(160,170,200,.5),-6px -6px 14px rgba(255,255,255,.9);
+  --jk-specular: inset 1px 1px 2px rgba(255,255,255,.9);
+  --jk-inner-shadow: inset -1px -1px 2px rgba(160,170,200,.35);
+  --jk-radius-shell: 28px;
+  --jk-radius-card: 22px;
+  --jk-radius-control: 16px;
+}
+/* Skeuomorphic (material) — Leather, brass and bevel: physical, crafted. Recommended: both. */
+:root[data-jk-theme="skeuomorphic"] {
+  --jk-accent: #8a5f1a; --jk-accent-strong: #8a5f1a;
+  --jk-accent-soft: rgba(138,95,26,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(196,150,84,.85); --jk-gem-b: rgba(120,84,40,.6);
+  --jk-gem-c: rgba(90,60,30,.75); --jk-gem-d: rgba(50,36,18,.65);
+  --jk-gem-base: #33240f;
+  --jk-border: rgba(255,230,190,.42); --jk-border-soft: rgba(255,230,190,.22);
+  --jk-shell: rgba(74,54,28,.72);
+  --jk-card: rgba(62,44,22,.85);
+  --jk-reading: rgba(48,34,16,.94);
+  --jk-solid: #2e2110;
+  --jk-blur-shell: 2px;
+  --jk-blur-card: 3px;
+  --jk-blur-reading: 4px;
+  --jk-saturate: 1.05;
+  --jk-specular: inset 0 2px 2px rgba(255,236,200,.55);
+  --jk-inner-shadow: inset 0 -3px 6px rgba(0,0,0,.5);
+  --jk-shadow: 0 18px 36px rgba(0,0,0,.55);
+  --jk-radius-shell: 18px;
+  --jk-radius-card: 12px;
+  --jk-radius-control: 9px;
+}
+/* Dark Material (material) — Near-black opaque material, minimal glass. Recommended: dark. */
+:root[data-jk-theme="material-dark"] {
+  --jk-accent: #f5f5f4; --jk-accent-strong: #ffffff;
+  --jk-accent-soft: rgba(245,245,244,.16); --jk-accent-contrast: #111111;
+  --jk-gem-a: rgba(70,70,78,.8); --jk-gem-b: rgba(40,40,46,.6);
+  --jk-gem-c: rgba(90,90,100,.6); --jk-gem-d: rgba(12,12,14,.7);
+  --jk-gem-base: #101012;
+  --jk-border: rgba(240,240,245,.42); --jk-border-soft: rgba(240,240,245,.22);
+  --jk-shell: rgba(18,18,20,.88);
+  --jk-card: rgba(24,24,27,.94);
+  --jk-reading: rgba(30,30,34,.98);
+  --jk-solid: #101012;
+  --jk-blur-shell: 4px;
+  --jk-blur-card: 6px;
+  --jk-blur-reading: 8px;
+  --jk-saturate: 1;
+  --jk-shadow: 0 20px 44px rgba(0,0,0,.6);
+}
+/* Soft (material) — Pillow-soft pastel glass, big radius. Recommended: both. */
+:root[data-jk-theme="soft"] {
+  --jk-accent: #f9a8d4; --jk-accent-strong: #ec4899;
+  --jk-accent-soft: rgba(249,168,212,.16); --jk-accent-contrast: #2a0a1a;
+  --jk-gem-a: rgba(249,168,212,.8); --jk-gem-b: rgba(196,181,253,.55);
+  --jk-gem-c: rgba(165,243,252,.7); --jk-gem-d: rgba(254,215,226,.55);
+  --jk-gem-base: #2b1a26;
+  --jk-border: rgba(255,230,242,.42); --jk-border-soft: rgba(255,230,242,.22);
+  --jk-shell: rgba(255,240,247,.3);
+  --jk-card: rgba(60,36,52,.5);
+  --jk-reading: rgba(44,26,40,.82);
+  --jk-blur-shell: 20px;
+  --jk-blur-card: 24px;
+  --jk-blur-reading: 26px;
+  --jk-saturate: 1.15;
+  --jk-shadow: 0 24px 54px rgba(80,30,60,.35);
+  --jk-radius-shell: 32px;
+  --jk-radius-card: 26px;
+  --jk-radius-control: 18px;
+}
+/* Frosted (material) — Milky frosted glass, high blur, calm. Recommended: both. */
+:root[data-jk-theme="frosted"] {
+  --jk-accent: #0369a1; --jk-accent-strong: #0284c7;
+  --jk-accent-soft: rgba(3,105,161,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(186,230,253,.85); --jk-gem-b: rgba(125,211,252,.55);
+  --jk-gem-c: rgba(224,242,254,.75); --jk-gem-d: rgba(186,230,253,.5);
+  --jk-gem-base: #10222e;
+  --jk-border: rgba(235,248,255,.42); --jk-border-soft: rgba(235,248,255,.22);
+  --jk-shell: rgba(240,249,255,.34);
+  --jk-card: rgba(22,42,56,.52);
+  --jk-reading: rgba(16,34,46,.84);
+  --jk-blur-shell: 24px;
+  --jk-blur-card: 28px;
+  --jk-blur-reading: 30px;
+  --jk-saturate: 1.05;
+  --jk-brightness: 1.08;
+}
+/* Chrome (material) — Polished metal edge, strong specular. Recommended: both. */
+:root[data-jk-theme="chrome"] {
+  --jk-accent: #cbd5e1; --jk-accent-strong: #94a3b8;
+  --jk-accent-soft: rgba(203,213,225,.16); --jk-accent-contrast: #0f172a;
+  --jk-gem-a: rgba(226,232,240,.9); --jk-gem-b: rgba(148,163,184,.6);
+  --jk-gem-c: rgba(100,116,139,.7); --jk-gem-d: rgba(30,41,59,.65);
+  --jk-gem-base: #1a2432;
+  --jk-border: rgba(248,250,252,.42); --jk-border-soft: rgba(248,250,252,.22);
+  --jk-shell: rgba(203,213,225,.3);
+  --jk-card: rgba(30,41,59,.58);
+  --jk-reading: rgba(15,23,42,.88);
+  --jk-blur-shell: 10px;
+  --jk-blur-card: 12px;
+  --jk-blur-reading: 14px;
+  --jk-saturate: .75;
+  --jk-brightness: 1.14;
+  --jk-specular: inset 0 2px 1px rgba(255,255,255,.75);
+  --jk-shadow: 0 22px 48px rgba(2,6,23,.55);
+  --jk-radius-shell: 20px;
+  --jk-radius-card: 14px;
+  --jk-radius-control: 10px;
+}
+/* Acrylic (material) — Windows-style acrylic: blur plus grain feel. Recommended: both. */
+:root[data-jk-theme="acrylic"] {
+  --jk-accent: #2563eb; --jk-accent-strong: #2563eb;
+  --jk-accent-soft: rgba(37,99,235,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(147,197,253,.8); --jk-gem-b: rgba(96,165,250,.5);
+  --jk-gem-c: rgba(196,181,253,.65); --jk-gem-d: rgba(30,41,59,.55);
+  --jk-gem-base: #14233a;
+  --jk-border: rgba(220,238,255,.42); --jk-border-soft: rgba(220,238,255,.22);
+  --jk-shell: rgba(30,50,80,.42);
+  --jk-card: rgba(24,42,68,.62);
+  --jk-reading: rgba(18,32,54,.88);
+  --jk-blur-shell: 22px;
+  --jk-blur-card: 26px;
+  --jk-blur-reading: 28px;
+  --jk-saturate: 1.35;
+  --jk-scene: repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(circle at 18% 12%,var(--jk-gem-a) 0,var(--jk-gem-b) 30%,transparent 58%),radial-gradient(circle at 86% 82%,var(--jk-gem-c) 0,var(--jk-gem-d) 46%,transparent 72%),linear-gradient(135deg,var(--jk-gem-base),var(--jk-solid) 60%,var(--jk-gem-base));
+}
+/* Clay (material) — Matte claymorphism, chunky inner shade. Recommended: day. */
+:root[data-jk-theme="clay"] {
+  --jk-accent: #c2410c; --jk-accent-strong: #ea580c;
+  --jk-accent-soft: rgba(194,65,12,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(254,215,170,.9); --jk-gem-b: rgba(253,186,116,.6);
+  --jk-gem-c: rgba(254,226,226,.8); --jk-gem-d: rgba(254,215,170,.55);
+  --jk-gem-base: #fdeeda;
+  --jk-border: rgba(255,255,255,.42); --jk-border-soft: rgba(255,255,255,.22);
+  --jk-shell: rgba(255,247,237,.94);
+  --jk-card: rgba(255,251,245,.97);
+  --jk-reading: #fffdf9;
+  --jk-solid: #fff7ed;
+  --jk-text: #431407;
+  --jk-text-muted: rgba(67,20,7,.78);
+  --jk-text-faint: rgba(67,20,7,.62);
+  --jk-blur-shell: 0px;
+  --jk-blur-card: 0px;
+  --jk-blur-reading: 0px;
+  --jk-saturate: 1;
+  --jk-specular: inset 0 3px 6px rgba(255,255,255,.95);
+  --jk-inner-shadow: inset 0 -8px 14px rgba(234,88,12,.18);
+  --jk-shadow: 0 20px 36px rgba(194,65,12,.22);
+  --jk-radius-shell: 34px;
+  --jk-radius-card: 28px;
+  --jk-radius-control: 18px;
+}
+/* Glossy (material) — Wet-look gloss, bright top light. Recommended: both. */
+:root[data-jk-theme="glossy"] {
+  --jk-accent: #0e7490; --jk-accent-strong: #0891b2;
+  --jk-accent-soft: rgba(14,116,144,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(103,232,249,.85); --jk-gem-b: rgba(34,211,238,.55);
+  --jk-gem-c: rgba(167,139,250,.65); --jk-gem-d: rgba(8,47,73,.6);
+  --jk-gem-base: #0a2432;
+  --jk-border: rgba(220,252,255,.42); --jk-border-soft: rgba(220,252,255,.22);
+  --jk-shell: rgba(224,242,254,.26);
+  --jk-card: rgba(12,44,60,.52);
+  --jk-reading: rgba(8,34,48,.86);
+  --jk-blur-shell: 12px;
+  --jk-blur-card: 16px;
+  --jk-blur-reading: 18px;
+  --jk-saturate: 1.4;
+  --jk-brightness: 1.12;
+  --jk-specular: inset 0 2px 2px rgba(255,255,255,.7);
+  --jk-shadow: 0 24px 52px rgba(8,47,73,.5);
+}
+/* Iridescent (material) — Oil-slick rainbow sheen over glass. Recommended: both. */
+:root[data-jk-theme="iridescent"] {
+  --jk-accent: #9333ea; --jk-accent-strong: #9333ea;
+  --jk-accent-soft: rgba(147,51,234,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(240,171,252,.85); --jk-gem-b: rgba(103,232,249,.55);
+  --jk-gem-c: rgba(253,224,171,.75); --jk-gem-d: rgba(88,28,135,.6);
+  --jk-gem-base: #241433;
+  --jk-border: rgba(250,230,255,.42); --jk-border-soft: rgba(250,230,255,.22);
+  --jk-shell: rgba(250,230,255,.24);
+  --jk-card: rgba(46,26,66,.52);
+  --jk-reading: rgba(34,18,52,.86);
+  --jk-blur-shell: 16px;
+  --jk-blur-card: 20px;
+  --jk-blur-reading: 22px;
+  --jk-saturate: 1.55;
+  --jk-brightness: 1.08;
+  --jk-specular: inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(103,232,249,.45);
+  --jk-scene: linear-gradient(120deg,rgba(240,171,252,.55),rgba(103,232,249,.45) 35%,rgba(253,224,171,.5) 65%,rgba(167,243,208,.45)),radial-gradient(circle at 18% 12%,var(--jk-gem-a) 0,var(--jk-gem-b) 30%,transparent 58%),linear-gradient(135deg,var(--jk-gem-base),var(--jk-solid) 60%,var(--jk-gem-base));
+}
+/* Liquid Glass (scene) — The signature: transparent shell over rich art. Recommended: both. */
+:root[data-jk-theme="liquid-glass"] {
+  --jk-accent: #f59e0b; --jk-accent-strong: #d97706;
+  --jk-accent-soft: rgba(245,158,11,.16); --jk-accent-contrast: #1a1206;
+  --jk-gem-a: rgba(217,164,65,.85); --jk-gem-b: rgba(138,90,43,.55);
+  --jk-gem-c: rgba(91,58,110,.8); --jk-gem-d: rgba(43,33,24,.6);
+  --jk-gem-base: #3a2a1a;
+  --jk-border: rgba(255,235,200,.42); --jk-border-soft: rgba(255,235,200,.22);
+  --jk-shell: rgba(20,16,12,.16);
+  --jk-card: rgba(15,12,10,.46);
+  --jk-reading: rgba(10,8,7,.8);
+  --jk-blur-shell: 8px;
+  --jk-blur-card: 16px;
+  --jk-blur-reading: 20px;
+  --jk-saturate: 1.3;
+}
+/* Classical Painting (scene) — Golden oil-painting valley behind glass. Recommended: dark. */
+:root[data-jk-theme="classical-painting"] {
+  --jk-accent: #b45309; --jk-accent-strong: #b45309;
+  --jk-accent-soft: rgba(180,83,9,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(212,160,23,.85); --jk-gem-b: rgba(146,104,40,.55);
+  --jk-gem-c: rgba(101,67,33,.8); --jk-gem-d: rgba(43,33,24,.65);
+  --jk-gem-base: #33240f;
+  --jk-border: rgba(255,238,205,.42); --jk-border-soft: rgba(255,238,205,.22);
+  --jk-shell: rgba(32,24,14,.18);
+  --jk-card: rgba(28,20,12,.5);
+  --jk-reading: rgba(22,16,9,.84);
+  --jk-blur-shell: 6px;
+  --jk-blur-card: 14px;
+}
+/* Dubai Night (scene) — Skyline glow, cyan and magenta waves. Recommended: dark. */
+:root[data-jk-theme="dubai-night"] {
+  --jk-accent: #0369a1; --jk-accent-strong: #0284c7;
+  --jk-accent-soft: rgba(3,105,161,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(56,189,248,.8); --jk-gem-b: rgba(30,64,175,.55);
+  --jk-gem-c: rgba(217,70,239,.55); --jk-gem-d: rgba(15,23,42,.65);
+  --jk-gem-base: #0b1626;
+  --jk-border: rgba(210,240,255,.42); --jk-border-soft: rgba(210,240,255,.22);
+  --jk-shell: rgba(10,20,38,.3);
+  --jk-card: rgba(10,22,42,.58);
+  --jk-reading: rgba(7,16,32,.88);
+  --jk-saturate: 1.4;
+}
+/* Marble (scene) — Molten marble swirls, emerald and violet. Recommended: both. */
+:root[data-jk-theme="marble"] {
+  --jk-accent: #7c3aed; --jk-accent-strong: #7c3aed;
+  --jk-accent-soft: rgba(124,58,237,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(167,139,250,.8); --jk-gem-b: rgba(109,40,217,.5);
+  --jk-gem-c: rgba(45,212,191,.6); --jk-gem-d: rgba(30,27,46,.6);
+  --jk-gem-base: #1d1a2e;
+  --jk-border: rgba(238,232,255,.42); --jk-border-soft: rgba(238,232,255,.22);
+}
+/* Sunset (scene) — Coral dusk over violet. Recommended: both. */
+:root[data-jk-theme="sunset"] {
+  --jk-accent: #e11d48; --jk-accent-strong: #e11d48;
+  --jk-accent-soft: rgba(225,29,72,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(251,113,133,.85); --jk-gem-b: rgba(249,115,22,.55);
+  --jk-gem-c: rgba(124,58,237,.6); --jk-gem-d: rgba(67,20,40,.6);
+  --jk-gem-base: #33141f;
+  --jk-border: rgba(255,228,220,.42); --jk-border-soft: rgba(255,228,220,.22);
+}
+/* Ocean (scene) — Deep sea teal to blue. Recommended: both. */
+:root[data-jk-theme="ocean"] {
+  --jk-accent: #0f766e; --jk-accent-strong: #0d9488;
+  --jk-accent-soft: rgba(15,118,110,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(45,212,191,.8); --jk-gem-b: rgba(8,145,178,.55);
+  --jk-gem-c: rgba(37,99,235,.65); --jk-gem-d: rgba(8,47,73,.65);
+  --jk-gem-base: #082f3a;
+  --jk-border: rgba(205,250,245,.42); --jk-border-soft: rgba(205,250,245,.22);
+}
+/* Forest (scene) — Canopy greens, calm and grounded. Recommended: both. */
+:root[data-jk-theme="forest"] {
+  --jk-accent: #15803d; --jk-accent-strong: #16a34a;
+  --jk-accent-soft: rgba(21,128,61,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(74,222,128,.75); --jk-gem-b: rgba(22,101,52,.55);
+  --jk-gem-c: rgba(101,163,13,.6); --jk-gem-d: rgba(20,40,24,.65);
+  --jk-gem-base: #12261a;
+  --jk-border: rgba(220,252,225,.42); --jk-border-soft: rgba(220,252,225,.22);
+}
+/* Rose Gold (scene) — Blush metal, warm and premium. Recommended: both. */
+:root[data-jk-theme="rose-gold"] {
+  --jk-accent: #e8a2a2; --jk-accent-strong: #c96f6f;
+  --jk-accent-soft: rgba(232,162,162,.16); --jk-accent-contrast: #2a0f0f;
+  --jk-gem-a: rgba(232,162,162,.85); --jk-gem-b: rgba(201,111,111,.55);
+  --jk-gem-c: rgba(212,175,95,.65); --jk-gem-d: rgba(74,36,36,.6);
+  --jk-gem-base: #2e1a1a;
+  --jk-border: rgba(255,232,228,.42); --jk-border-soft: rgba(255,232,228,.22);
+}
+/* Midnight (scene) — Indigo night, stars implied. Recommended: dark. */
+:root[data-jk-theme="midnight"] {
+  --jk-accent: #4f46e5; --jk-accent-strong: #6366f1;
+  --jk-accent-soft: rgba(79,70,229,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(129,140,248,.75); --jk-gem-b: rgba(55,48,163,.55);
+  --jk-gem-c: rgba(14,116,144,.55); --jk-gem-d: rgba(10,12,34,.7);
+  --jk-gem-base: #0a0c22;
+  --jk-border: rgba(225,230,255,.42); --jk-border-soft: rgba(225,230,255,.22);
+  --jk-shell: rgba(12,14,40,.34);
+  --jk-card: rgba(14,16,46,.6);
+  --jk-reading: rgba(10,12,36,.9);
+}
+/* Arctic (scene) — Ice light, pale blue, airy. Recommended: day. */
+:root[data-jk-theme="arctic"] {
+  --jk-accent: #0369a1; --jk-accent-strong: #0284c7;
+  --jk-accent-soft: rgba(3,105,161,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(224,242,254,.95); --jk-gem-b: rgba(186,230,253,.65);
+  --jk-gem-c: rgba(165,243,252,.8); --jk-gem-d: rgba(224,242,254,.6);
+  --jk-gem-base: #eef7fd;
+  --jk-border: rgba(255,255,255,.42); --jk-border-soft: rgba(255,255,255,.22);
+  --jk-shell: rgba(255,255,255,.42);
+  --jk-card: rgba(255,255,255,.66);
+  --jk-reading: rgba(255,255,255,.92);
+  --jk-solid: #f4f9fd;
+  --jk-text: #0c2d42;
+  --jk-text-muted: rgba(12,45,66,.8);
+  --jk-text-faint: rgba(12,45,66,.64);
+  --jk-shadow: 0 24px 54px rgba(2,132,199,.18);
+  --jk-blur-shell: 18px;
+  --jk-blur-card: 22px;
+}
+/* Desert (scene) — Dune gold and terracotta. Recommended: both. */
+:root[data-jk-theme="desert"] {
+  --jk-accent: #b45309; --jk-accent-strong: #b45309;
+  --jk-accent-soft: rgba(180,83,9,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(251,191,36,.85); --jk-gem-b: rgba(217,119,6,.55);
+  --jk-gem-c: rgba(180,83,9,.6); --jk-gem-d: rgba(69,39,12,.6);
+  --jk-gem-base: #33200c;
+  --jk-border: rgba(255,238,205,.42); --jk-border-soft: rgba(255,238,205,.22);
+}
+/* Neon Cyber (scene) — Optional neon: use sparingly, one accent only. Recommended: dark. */
+:root[data-jk-theme="neon-cyber"] {
+  --jk-accent: #22ffcc; --jk-accent-strong: #00c2a8;
+  --jk-accent-soft: rgba(34,255,204,.16); --jk-accent-contrast: #02231c;
+  --jk-gem-a: rgba(34,255,204,.7); --jk-gem-b: rgba(0,140,160,.5);
+  --jk-gem-c: rgba(255,0,170,.55); --jk-gem-d: rgba(6,10,26,.7);
+  --jk-gem-base: #060a1a;
+  --jk-border: rgba(190,255,240,.42); --jk-border-soft: rgba(190,255,240,.22);
+  --jk-shell: rgba(6,14,28,.36);
+  --jk-card: rgba(8,18,36,.62);
+  --jk-reading: rgba(5,12,26,.9);
+  --jk-saturate: 1.5;
+  --jk-border: rgba(34,255,204,.5);
+}
+/* Pastel (scene) — Candy pastel, light and friendly. Recommended: day. */
+:root[data-jk-theme="pastel"] {
+  --jk-accent: #db2777; --jk-accent-strong: #db2777;
+  --jk-accent-soft: rgba(219,39,119,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(249,168,212,.9); --jk-gem-b: rgba(196,181,253,.6);
+  --jk-gem-c: rgba(165,243,252,.8); --jk-gem-d: rgba(254,215,226,.6);
+  --jk-gem-base: #fdf2f8;
+  --jk-border: rgba(255,255,255,.42); --jk-border-soft: rgba(255,255,255,.22);
+  --jk-shell: rgba(255,255,255,.44);
+  --jk-card: rgba(255,255,255,.68);
+  --jk-reading: rgba(255,255,255,.93);
+  --jk-solid: #fdf2f8;
+  --jk-text: #3b1230;
+  --jk-text-muted: rgba(59,18,48,.8);
+  --jk-text-faint: rgba(59,18,48,.64);
+  --jk-shadow: 0 24px 54px rgba(219,39,119,.16);
+  --jk-radius-shell: 30px;
+  --jk-radius-card: 24px;
+}
+/* Mono (scene) — Neutral #f4f5f8, one dark accent, zero colour. Recommended: day. */
+:root[data-jk-theme="mono"] {
+  --jk-accent: #111827; --jk-accent-strong: #000000;
+  --jk-accent-soft: rgba(17,24,39,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(209,213,219,.9); --jk-gem-b: rgba(156,163,175,.55);
+  --jk-gem-c: rgba(229,231,235,.85); --jk-gem-d: rgba(209,213,219,.55);
+  --jk-gem-base: #f4f5f8;
+  --jk-border: rgba(31,41,55,.42); --jk-border-soft: rgba(31,41,55,.22);
+  --jk-shell: rgba(255,255,255,.55);
+  --jk-card: rgba(255,255,255,.78);
+  --jk-reading: rgba(255,255,255,.96);
+  --jk-solid: #f4f5f8;
+  --jk-text: #111827;
+  --jk-text-muted: rgba(17,24,39,.78);
+  --jk-text-faint: rgba(17,24,39,.62);
+  --jk-saturate: 1;
+  --jk-shadow: 0 20px 44px rgba(17,24,39,.14);
+}
+/* Royal (scene) — Purple and gold, ceremonial. Recommended: dark. */
+:root[data-jk-theme="royal"] {
+  --jk-accent: #facc15; --jk-accent-strong: #ca8a04;
+  --jk-accent-soft: rgba(250,204,21,.16); --jk-accent-contrast: #241a02;
+  --jk-gem-a: rgba(250,204,21,.8); --jk-gem-b: rgba(161,98,7,.55);
+  --jk-gem-c: rgba(88,28,135,.75); --jk-gem-d: rgba(40,16,60,.65);
+  --jk-gem-base: #22103a;
+  --jk-border: rgba(255,244,205,.42); --jk-border-soft: rgba(255,244,205,.22);
+}
+/* Coffee (scene) — Espresso browns, warm cafe light. Recommended: both. */
+:root[data-jk-theme="coffee"] {
+  --jk-accent: #7c4a1e; --jk-accent-strong: #96662f;
+  --jk-accent-soft: rgba(124,74,30,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(192,138,78,.85); --jk-gem-b: rgba(120,72,32,.55);
+  --jk-gem-c: rgba(74,44,24,.75); --jk-gem-d: rgba(36,22,12,.65);
+  --jk-gem-base: #26180d;
+  --jk-border: rgba(255,236,214,.42); --jk-border-soft: rgba(255,236,214,.22);
+}
+/* Mint (scene) — Fresh mint light, clean health feel. Recommended: day. */
+:root[data-jk-theme="mint"] {
+  --jk-accent: #047857; --jk-accent-strong: #059669;
+  --jk-accent-soft: rgba(4,120,87,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(167,243,208,.9); --jk-gem-b: rgba(52,211,153,.55);
+  --jk-gem-c: rgba(153,246,228,.8); --jk-gem-d: rgba(209,250,229,.6);
+  --jk-gem-base: #ecfdf5;
+  --jk-border: rgba(255,255,255,.42); --jk-border-soft: rgba(255,255,255,.22);
+  --jk-shell: rgba(255,255,255,.46);
+  --jk-card: rgba(255,255,255,.7);
+  --jk-reading: rgba(255,255,255,.94);
+  --jk-solid: #ecfdf5;
+  --jk-text: #064e3b;
+  --jk-text-muted: rgba(6,78,59,.8);
+  --jk-text-faint: rgba(6,78,59,.64);
+  --jk-shadow: 0 24px 54px rgba(5,150,105,.16);
+}
+/* Lavender (scene) — Soft violet fields, gentle. Recommended: day. */
+:root[data-jk-theme="lavender"] {
+  --jk-accent: #7c3aed; --jk-accent-strong: #7c3aed;
+  --jk-accent-soft: rgba(124,58,237,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(221,214,254,.92); --jk-gem-b: rgba(167,139,250,.6);
+  --jk-gem-c: rgba(249,168,212,.7); --jk-gem-d: rgba(237,233,254,.6);
+  --jk-gem-base: #f5f0ff;
+  --jk-border: rgba(255,255,255,.42); --jk-border-soft: rgba(255,255,255,.22);
+  --jk-shell: rgba(255,255,255,.46);
+  --jk-card: rgba(255,255,255,.7);
+  --jk-reading: rgba(255,255,255,.94);
+  --jk-solid: #f5f0ff;
+  --jk-text: #2e1065;
+  --jk-text-muted: rgba(46,16,101,.8);
+  --jk-text-faint: rgba(46,16,101,.64);
+  --jk-shadow: 0 24px 54px rgba(124,58,237,.16);
+}
+/* Coral (scene) — Warm coral reef light. Recommended: both. */
+:root[data-jk-theme="coral"] {
+  --jk-accent: #e11d48; --jk-accent-strong: #e11d48;
+  --jk-accent-soft: rgba(225,29,72,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(253,164,175,.9); --jk-gem-b: rgba(251,113,133,.55);
+  --jk-gem-c: rgba(253,186,116,.75); --jk-gem-d: rgba(255,228,230,.6);
+  --jk-gem-base: #fff1f2;
+  --jk-border: rgba(255,255,255,.42); --jk-border-soft: rgba(255,255,255,.22);
+}
+/* Indigo (scene) — Deep indigo, product and SaaS. Recommended: both. */
+:root[data-jk-theme="indigo"] {
+  --jk-accent: #4f46e5; --jk-accent-strong: #4338ca;
+  --jk-accent-soft: rgba(79,70,229,.16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(99,102,241,.85); --jk-gem-b: rgba(55,48,163,.55);
+  --jk-gem-c: rgba(14,165,233,.6); --jk-gem-d: rgba(23,20,64,.65);
+  --jk-gem-base: #171440;
+  --jk-border: rgba(228,230,255,.42); --jk-border-soft: rgba(228,230,255,.22);
+}
+
+/* New gems also work through legacy data-gem. */
+:root[data-gem="rubellite"] { --jk-accent:#c2185b; --jk-accent-strong:#c2185b; --jk-accent-soft:rgba(194,24,91,.16); --jk-accent-contrast:#ffffff; --jk-gem-a:rgba(236,28,110,.8); --jk-gem-b:rgba(131,24,67,.55); --jk-gem-c:rgba(109,40,217,.6); --jk-gem-d:rgba(42,10,28,.6); --jk-gem-base:#2b0f1e; --jk-border:rgba(255,205,228,.42); --jk-border-soft:rgba(255,205,228,.22); }
+:root[data-gem="peridot"] { --jk-accent:#a3c614; --jk-accent-strong:#84cc16; --jk-accent-soft:rgba(163,198,20,.16); --jk-accent-contrast:#162004; --jk-gem-a:rgba(163,198,20,.75); --jk-gem-b:rgba(77,104,10,.55); --jk-gem-c:rgba(13,148,136,.6); --jk-gem-d:rgba(26,34,8,.6); --jk-gem-base:#1c260a; --jk-border:rgba(235,250,190,.42); --jk-border-soft:rgba(235,250,190,.22); }
+:root[data-gem="tourmaline"] { --jk-accent:#0f766e; --jk-accent-strong:#0f766e; --jk-accent-soft:rgba(15,118,110,.16); --jk-accent-contrast:#ffffff; --jk-gem-a:rgba(14,165,164,.75); --jk-gem-b:rgba(13,84,84,.55); --jk-gem-c:rgba(190,24,93,.55); --jk-gem-d:rgba(8,34,36,.6); --jk-gem-base:#0a2426; --jk-border:rgba(190,250,245,.42); --jk-border-soft:rgba(190,250,245,.22); }
+:root[data-gem="diamond"] { --jk-accent:#dbeafe; --jk-accent-strong:#93c5fd; --jk-accent-soft:rgba(219,234,254,.16); --jk-accent-contrast:#0b1c33; --jk-gem-a:rgba(219,234,254,.85); --jk-gem-b:rgba(147,197,253,.5); --jk-gem-c:rgba(196,181,253,.65); --jk-gem-d:rgba(30,41,59,.6); --jk-gem-base:#16202e; --jk-border:rgba(240,248,255,.42); --jk-border-soft:rgba(240,248,255,.22); }
+
+ /* Day / system-light adaptation for every preset: pale scene, white glass,
+   dark text, darker accent for link/button contrast. Material presets that
+   are light by design (neumorphic/clay/arctic/pastel/mono/mint/lavender)
+   keep their character through their own surface tokens in dark mode and
+   this readable light version in Day. */
+:root[data-theme="day"][data-jk-theme] {
+  --jk-shell: rgba(255,255,255,.42); --jk-card: rgba(255,255,255,.68);
+  --jk-reading: rgba(255,255,255,.92); --jk-solid: #ffffff;
+  --jk-sunken: rgba(60,45,25,.08); --jk-scrim: rgba(60,45,25,.28);
+  --jk-text: #1c150c; --jk-text-muted: rgba(28,21,12,.8);
+  --jk-text-faint: rgba(28,21,12,.64);
+  --jk-gem-a: color-mix(in srgb, var(--jk-accent) 42%, white);
+  --jk-gem-b: color-mix(in srgb, var(--jk-accent) 20%, transparent);
+  --jk-gem-c: rgba(196,181,253,.55); --jk-gem-d: rgba(251,207,232,.45);
+  --jk-gem-base: #fdf8ef;
+  --jk-border: color-mix(in srgb, var(--jk-accent) 42%, rgba(90,70,40,.35));
+  --jk-border-soft: color-mix(in srgb, var(--jk-accent) 24%, rgba(90,70,40,.2));
+  --jk-shadow: 0 24px 54px rgba(80,55,20,.18);
+  --jk-shadow-sm: 0 10px 26px rgba(80,55,20,.14);
+  --jk-specular: inset 0 1px 0 rgba(255,255,255,.85);
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"][data-jk-theme] {
+    --jk-shell: rgba(255,255,255,.42); --jk-card: rgba(255,255,255,.68);
+    --jk-reading: rgba(255,255,255,.92); --jk-solid: #ffffff;
+    --jk-sunken: rgba(60,45,25,.08); --jk-scrim: rgba(60,45,25,.28);
+    --jk-text: #1c150c; --jk-text-muted: rgba(28,21,12,.8);
+    --jk-text-faint: rgba(28,21,12,.64);
+    --jk-gem-a: color-mix(in srgb, var(--jk-accent) 42%, white);
+    --jk-gem-b: color-mix(in srgb, var(--jk-accent) 20%, transparent);
+    --jk-gem-c: rgba(196,181,253,.55); --jk-gem-d: rgba(251,207,232,.45);
+    --jk-gem-base: #fdf8ef;
+    --jk-border: color-mix(in srgb, var(--jk-accent) 42%, rgba(90,70,40,.35));
+    --jk-border-soft: color-mix(in srgb, var(--jk-accent) 24%, rgba(90,70,40,.2));
+    --jk-shadow: 0 24px 54px rgba(80,55,20,.18);
+    --jk-shadow-sm: 0 10px 26px rgba(80,55,20,.14);
+    --jk-specular: inset 0 1px 0 rgba(255,255,255,.85);
+  }
+}
+:root[data-theme="day"][data-jk-theme="amber"] { --jk-accent: #b45309; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="amber"] { --jk-accent: #b45309; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="ruby"] { --jk-accent: #be123c; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="ruby"] { --jk-accent: #be123c; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="emerald"] { --jk-accent: #047857; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="emerald"] { --jk-accent: #047857; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="sapphire"] { --jk-accent: #1d4ed8; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="sapphire"] { --jk-accent: #1d4ed8; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="amethyst"] { --jk-accent: #7e22ce; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="amethyst"] { --jk-accent: #7e22ce; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="topaz"] { --jk-accent: #c2410c; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="topaz"] { --jk-accent: #c2410c; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="aquamarine"] { --jk-accent: #0f766e; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="aquamarine"] { --jk-accent: #0f766e; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="rose"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="rose"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="onyx"] { --jk-accent: #1f2430; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="onyx"] { --jk-accent: #1f2430; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="pearl"] { --jk-accent: #92600a; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="pearl"] { --jk-accent: #92600a; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="rubellite"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="rubellite"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="peridot"] { --jk-accent: #4d7c0f; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="peridot"] { --jk-accent: #4d7c0f; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="tourmaline"] { --jk-accent: #0f766e; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="tourmaline"] { --jk-accent: #0f766e; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="diamond"] { --jk-accent: #2563eb; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="diamond"] { --jk-accent: #2563eb; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="neumorphic"] { --jk-accent: #4453d6; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="neumorphic"] { --jk-accent: #4453d6; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="skeuomorphic"] { --jk-accent: #8a5f1a; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="skeuomorphic"] { --jk-accent: #8a5f1a; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="material-dark"] { --jk-accent: #111111; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="material-dark"] { --jk-accent: #111111; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="soft"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="soft"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="frosted"] { --jk-accent: #0369a1; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="frosted"] { --jk-accent: #0369a1; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="chrome"] { --jk-accent: #475569; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="chrome"] { --jk-accent: #475569; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="acrylic"] { --jk-accent: #1d4ed8; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="acrylic"] { --jk-accent: #1d4ed8; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="clay"] { --jk-accent: #c2410c; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="clay"] { --jk-accent: #c2410c; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="glossy"] { --jk-accent: #0e7490; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="glossy"] { --jk-accent: #0e7490; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="iridescent"] { --jk-accent: #7e22ce; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="iridescent"] { --jk-accent: #7e22ce; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="liquid-glass"] { --jk-accent: #b45309; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="liquid-glass"] { --jk-accent: #b45309; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="classical-painting"] { --jk-accent: #92400e; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="classical-painting"] { --jk-accent: #92400e; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="dubai-night"] { --jk-accent: #0369a1; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="dubai-night"] { --jk-accent: #0369a1; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="marble"] { --jk-accent: #6d28d9; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="marble"] { --jk-accent: #6d28d9; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="sunset"] { --jk-accent: #be123c; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="sunset"] { --jk-accent: #be123c; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="ocean"] { --jk-accent: #0f766e; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="ocean"] { --jk-accent: #0f766e; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="forest"] { --jk-accent: #15803d; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="forest"] { --jk-accent: #15803d; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="rose-gold"] { --jk-accent: #9f4a4a; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="rose-gold"] { --jk-accent: #9f4a4a; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="midnight"] { --jk-accent: #4338ca; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="midnight"] { --jk-accent: #4338ca; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="arctic"] { --jk-accent: #0369a1; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="arctic"] { --jk-accent: #0369a1; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="desert"] { --jk-accent: #92400e; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="desert"] { --jk-accent: #92400e; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="neon-cyber"] { --jk-accent: #047857; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="neon-cyber"] { --jk-accent: #047857; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="pastel"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="pastel"] { --jk-accent: #be185d; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="mono"] { --jk-accent: #111827; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="mono"] { --jk-accent: #111827; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="royal"] { --jk-accent: #a16207; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="royal"] { --jk-accent: #a16207; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="coffee"] { --jk-accent: #7c4a1e; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="coffee"] { --jk-accent: #7c4a1e; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="mint"] { --jk-accent: #047857; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="mint"] { --jk-accent: #047857; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="lavender"] { --jk-accent: #6d28d9; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="lavender"] { --jk-accent: #6d28d9; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="coral"] { --jk-accent: #be123c; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="coral"] { --jk-accent: #be123c; --jk-accent-contrast: #ffffff; } }
+:root[data-theme="day"][data-jk-theme="indigo"] { --jk-accent: #4338ca; --jk-accent-contrast: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="indigo"] { --jk-accent: #4338ca; --jk-accent-contrast: #ffffff; } }

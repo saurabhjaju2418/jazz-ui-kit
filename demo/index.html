@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-jk-theme="liquid-glass">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,40 50,95 5,40' fill='%23f59e0b'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazz UI Kit — Demo</title>
+<meta name="description" content="Jazz UI Kit demo: 163 liquid-glass components, 160 original icons, 44 themes with a live ThemePicker, wallpapers, Dark/Day/System modes. Zero dependencies, no CDN, no external fonts.">
+<script>
+/* Restore saved mode/theme before first paint (demo only). */
+try {
+  var t = localStorage.getItem("jazz-demo-theme");
+  var g = localStorage.getItem("jazz-ui-theme-preset");
+  if (["dark","day","system"].includes(t)) document.documentElement.dataset.theme = t;
+  if (/^[a-z0-9-]{1,40}$/.test(g || "")) document.documentElement.dataset.jkTheme = g;
+} catch (e) { /* private mode: defaults stay */ }
+</script>
+
+<!--
+  FALLBACK NOTE: the <style id="jk-fallback"> block below is a minimal
+  stand-in so this demo still renders standalone if ../src/tokens.css or
+  ../src/components.css are missing. When the real files exist they are
+  linked AFTER the fallback and override it. Keep the link order.
+-->
+<style id="jk-fallback">
+:root{--jk-shell:rgba(20,16,12,.28);--jk-card:rgba(15,12,10,.55);--jk-reading:rgba(10,8,7,.85);
+--jk-solid:#171310;--jk-scrim:rgba(10,8,7,.5);--jk-sunken:rgba(0,0,0,.28);
+--jk-border:rgba(255,235,200,.42);--jk-border-soft:rgba(255,235,200,.22);
+--jk-accent:#f59e0b;--jk-accent-strong:#d97706;--jk-accent-contrast:#1a1206;--jk-accent-soft:rgba(245,158,11,.16);
+--jk-success:#22c55e;--jk-danger:#ef4444;--jk-warning:#eab308;--jk-info:#38bdf8;
+--jk-text:#fff;--jk-text-muted:rgba(255,255,255,.78);--jk-text-faint:rgba(255,255,255,.6);
+--jk-radius-shell:22px;--jk-radius-card:16px;--jk-radius-control:12px;--jk-radius-pill:999px;
+--jk-space-1:4px;--jk-space-2:8px;--jk-space-3:12px;--jk-space-4:16px;--jk-space-5:24px;--jk-space-7:40px;
+--jk-shadow:0 24px 60px rgba(0,0,0,.42);--jk-specular:inset 0 1px 0 rgba(255,255,255,.35);--jk-inner-shadow:inset 0 -1px 0 rgba(0,0,0,.18);
+--jk-blur-shell:14px;--jk-blur-card:18px;--jk-blur-reading:20px;--jk-saturate:1.25;--jk-motion:200ms cubic-bezier(.22,.8,.32,1);
+--jk-target:48px;--jk-target-sm:48px;--jk-text-sm:.875rem;--jk-text-xl:1.375rem;
+--jk-weight-bold:700;--jk-weight-medium:500;--jk-leading:1.55;--jk-leading-reading:1.7;--jk-leading-tight:1.15;--jk-measure:68ch;
+--jk-z-nav:40;--jk-z-modal:80;--jk-z-toast:90;--jk-focus-ring:0 0 0 2px var(--jk-solid),0 0 0 4px var(--jk-accent)}
+:root[data-theme="day"]{--jk-shell:rgba(255,255,255,.35);--jk-card:rgba(255,255,255,.62);--jk-reading:rgba(255,255,255,.9);
+--jk-solid:#fff;--jk-sunken:rgba(60,45,25,.1);--jk-border:rgba(146,104,40,.38);--jk-border-soft:rgba(146,104,40,.2);
+--jk-text:#1c150c;--jk-text-muted:rgba(28,21,12,.78);--jk-text-faint:rgba(28,21,12,.62);--jk-shadow:0 24px 60px rgba(80,55,20,.22)}
+@media(prefers-color-scheme:light){:root[data-theme="system"]{--jk-shell:rgba(255,255,255,.35);--jk-card:rgba(255,255,255,.62);
+--jk-reading:rgba(255,255,255,.9);--jk-solid:#fff;--jk-sunken:rgba(60,45,25,.1);--jk-border:rgba(146,104,40,.38);
+--jk-border-soft:rgba(146,104,40,.2);--jk-text:#1c150c;--jk-text-muted:rgba(28,21,12,.78);--jk-text-faint:rgba(28,21,12,.62)}}
+.jk-shell,.jk-card,.jk-reading,.jk-nav,.jk-dock,.jk-modal,.jk-toast,.jk-table-wrap,.jk-hero{border:1px solid var(--jk-border);
+box-shadow:var(--jk-specular),var(--jk-inner-shadow),var(--jk-shadow);color:var(--jk-text)}
+.jk-shell{background:var(--jk-shell);border-radius:var(--jk-radius-shell);padding:var(--jk-space-5);
+-webkit-backdrop-filter:blur(var(--jk-blur-shell)) saturate(var(--jk-saturate));backdrop-filter:blur(var(--jk-blur-shell)) saturate(var(--jk-saturate))}
+.jk-card{background:var(--jk-card);border-radius:var(--jk-radius-card);padding:var(--jk-space-4);
+-webkit-backdrop-filter:blur(var(--jk-blur-card)) saturate(var(--jk-saturate));backdrop-filter:blur(var(--jk-blur-card)) saturate(var(--jk-saturate));
+transition:transform var(--jk-motion),border-color var(--jk-motion)}
+.jk-card--hover:hover{transform:translateY(-2px);border-color:var(--jk-accent)}
+.jk-card__title{margin:0 0 var(--jk-space-2)}
+.jk-reading{background:var(--jk-reading);border-radius:var(--jk-radius-card);padding:var(--jk-space-5);
+line-height:var(--jk-leading-reading);max-width:var(--jk-measure);
+-webkit-backdrop-filter:blur(var(--jk-blur-reading));backdrop-filter:blur(var(--jk-blur-reading))}
+.jk-nav{position:sticky;top:12px;z-index:var(--jk-z-nav);display:flex;align-items:center;justify-content:space-between;
+gap:var(--jk-space-3);flex-wrap:wrap;background:var(--jk-card);border-radius:var(--jk-radius-pill);
+padding:var(--jk-space-2) var(--jk-space-4);-webkit-backdrop-filter:blur(var(--jk-blur-card));backdrop-filter:blur(var(--jk-blur-card))}
+.jk-nav__brand{font-weight:var(--jk-weight-bold);display:inline-flex;align-items:center;gap:var(--jk-space-2);color:var(--jk-text);text-decoration:none}
+.jk-nav a:not(.jk-nav__brand),.jk-dock a{color:var(--jk-text-muted);text-decoration:none;min-height:var(--jk-target);
+display:inline-flex;align-items:center;gap:var(--jk-space-2);padding:0 var(--jk-space-3);border-radius:var(--jk-radius-pill)}
+.jk-dock{position:sticky;bottom:12px;z-index:var(--jk-z-nav);display:flex;justify-content:center;gap:var(--jk-space-1);
+flex-wrap:wrap;width:fit-content;max-width:calc(100vw - 32px);margin-inline:auto;background:var(--jk-card);
+border-radius:var(--jk-radius-pill);padding:var(--jk-space-1);-webkit-backdrop-filter:blur(var(--jk-blur-card));backdrop-filter:blur(var(--jk-blur-card))}
+.jk-hero{background:var(--jk-shell);border-radius:var(--jk-radius-shell);padding:var(--jk-space-7) var(--jk-space-5);
+-webkit-backdrop-filter:blur(var(--jk-blur-shell));backdrop-filter:blur(var(--jk-blur-shell))}
+.jk-hero__title{font-size:clamp(2rem,5vw,3rem);line-height:var(--jk-leading-tight);margin:0 0 var(--jk-space-3);max-width:22ch}
+.jk-hero__sub{color:var(--jk-text-muted);max-width:56ch;line-height:var(--jk-leading)}
+.jk-button{min-height:var(--jk-target);padding:0 var(--jk-space-5);border-radius:var(--jk-radius-control);
+border:1px solid var(--jk-border);background:var(--jk-card);color:var(--jk-text);font:inherit;font-weight:var(--jk-weight-bold);
+cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--jk-space-2);text-decoration:none;
+box-shadow:var(--jk-specular);transition:transform var(--jk-motion),border-color var(--jk-motion)}
+.jk-button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--jk-accent)}
+.jk-button--primary{background:var(--jk-accent);color:var(--jk-accent-contrast);border-color:var(--jk-accent)}
+.jk-button--danger{background:var(--jk-danger);color:#fff;border-color:var(--jk-danger)}
+.jk-button--ghost{background:transparent;box-shadow:none}
+.jk-button--sm{min-height:var(--jk-target-sm);padding:0 var(--jk-space-4)}
+.jk-button:disabled{opacity:.55;cursor:not-allowed}
+.jk-disabled-reason{display:block;font-size:var(--jk-text-sm);color:var(--jk-text-muted);margin-top:var(--jk-space-1)}
+.jk-pill,.jk-badge,.jk-chip{display:inline-flex;align-items:center;gap:var(--jk-space-1);min-height:32px;
+padding:0 var(--jk-space-3);border:1px solid var(--jk-border-soft);border-radius:var(--jk-radius-pill);
+background:var(--jk-card);color:var(--jk-text-muted);font-size:var(--jk-text-sm)}
+.jk-badge--success{color:var(--jk-success);border-color:var(--jk-success)}
+.jk-badge--warning{color:var(--jk-warning);border-color:var(--jk-warning)}
+.jk-badge--danger{color:var(--jk-danger);border-color:var(--jk-danger)}
+.jk-badge--accent{color:var(--jk-accent);border-color:var(--jk-accent);background:var(--jk-accent-soft)}
+.jk-avatar{width:44px;height:44px;border-radius:var(--jk-radius-pill);display:inline-grid;place-items:center;flex:none;
+background:var(--jk-accent);color:var(--jk-accent-contrast);font-weight:var(--jk-weight-bold);border:1px solid var(--jk-border)}
+.jk-field{display:grid;gap:var(--jk-space-1)}
+.jk-field>label,.jk-label{font-weight:var(--jk-weight-bold);font-size:var(--jk-text-sm)}
+.jk-hint{color:var(--jk-text-faint);font-size:var(--jk-text-sm)}
+.jk-error{color:var(--jk-danger);font-size:var(--jk-text-sm)}
+.jk-input,.jk-textarea,.jk-select{min-height:var(--jk-target);width:100%;padding:var(--jk-space-2) var(--jk-space-3);
+border:1px solid var(--jk-border);border-radius:var(--jk-radius-control);background:var(--jk-reading);color:var(--jk-text);font:inherit}
+.jk-input[aria-invalid="true"]{border-color:var(--jk-danger);box-shadow:inset 0 0 0 1px var(--jk-danger)}
+.jk-search{position:relative;display:flex;align-items:center}
+.jk-search .jk-input{padding-inline-start:44px;border-radius:var(--jk-radius-pill)}
+.jk-search__icon{position:absolute;inset-inline-start:12px;color:var(--jk-text-faint);display:grid;place-items:center;pointer-events:none}
+.jk-check{display:flex;align-items:center;gap:var(--jk-space-3);min-height:var(--jk-target);cursor:pointer}
+.jk-checkbox,.jk-radio{width:22px;height:22px;accent-color:var(--jk-accent);cursor:pointer;margin:0}
+.jk-switch{position:relative;display:inline-flex;align-items:center;gap:var(--jk-space-3);min-height:var(--jk-target);cursor:pointer}
+.jk-switch input{position:absolute;opacity:0;width:52px;height:48px;margin:0;cursor:pointer}
+.jk-switch__track{width:52px;height:30px;flex:none;border-radius:var(--jk-radius-pill);border:1px solid var(--jk-border);
+background:var(--jk-sunken);position:relative;transition:background var(--jk-motion)}
+.jk-switch__track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;
+border-radius:50%;background:var(--jk-text);transition:transform var(--jk-motion)}
+.jk-switch input:checked+.jk-switch__track{background:var(--jk-accent);border-color:var(--jk-accent)}
+.jk-switch input:checked+.jk-switch__track::after{transform:translateX(22px);background:var(--jk-accent-contrast)}
+.jk-switch input:focus-visible+.jk-switch__track{box-shadow:var(--jk-focus-ring)}
+.jk-segmented{display:inline-flex;gap:var(--jk-space-1);padding:var(--jk-space-1);border:1px solid var(--jk-border-soft);
+border-radius:var(--jk-radius-pill);background:var(--jk-sunken);flex-wrap:wrap}
+.jk-segmented button{min-height:var(--jk-target-sm);padding:0 var(--jk-space-4);border:0;border-radius:var(--jk-radius-pill);
+background:transparent;color:var(--jk-text-muted);font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.jk-segmented button[aria-pressed="true"]{background:var(--jk-accent);color:var(--jk-accent-contrast);font-weight:var(--jk-weight-bold)}
+.jk-table-wrap{background:var(--jk-reading);border-radius:var(--jk-radius-card);overflow-x:auto}
+.jk-table{width:100%;border-collapse:collapse}
+.jk-table th,.jk-table td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--jk-border-soft)}
+.jk-progress{height:10px;border-radius:var(--jk-radius-pill);background:var(--jk-sunken);overflow:hidden}
+.jk-progress__fill{height:100%;background:var(--jk-accent);border-radius:inherit;transition:width var(--jk-motion)}
+.jk-stepper{display:flex;gap:var(--jk-space-2);flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.jk-stepper li{display:flex;align-items:center;gap:var(--jk-space-2);color:var(--jk-text-faint);font-size:var(--jk-text-sm)}
+.jk-stepper__dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--jk-border);
+background:var(--jk-card);font-weight:var(--jk-weight-bold);flex:none}
+.jk-stepper li[aria-current="step"]{color:var(--jk-text);font-weight:var(--jk-weight-bold)}
+.jk-stepper li[aria-current="step"] .jk-stepper__dot{border-color:var(--jk-accent);color:var(--jk-accent);box-shadow:inset 0 0 0 1px var(--jk-accent)}
+.jk-stepper li[data-done="true"] .jk-stepper__dot{background:var(--jk-accent);color:var(--jk-accent-contrast);border-color:var(--jk-accent)}
+.jk-stepper__bar{width:28px;border-top:2px solid var(--jk-border-soft)}
+.jk-alert{border:1px solid var(--jk-border);border-radius:var(--jk-radius-card);padding:var(--jk-space-4);background:var(--jk-card)}
+.jk-alert--success{border-color:var(--jk-success)} .jk-alert--warning{border-color:var(--jk-warning)}
+.jk-alert__title{font-weight:var(--jk-weight-bold);margin:0 0 4px}
+.jk-empty{border:1px dashed var(--jk-border);border-radius:var(--jk-radius-card);padding:var(--jk-space-5);text-align:center;color:var(--jk-text-muted)}
+.jk-empty__title{color:var(--jk-text);font-weight:var(--jk-weight-bold);margin:0 0 6px}
+.jk-stat__value{font-size:1.8rem;font-weight:var(--jk-weight-bold);line-height:1.1}
+.jk-stat__label{color:var(--jk-text-muted);font-size:var(--jk-text-sm)}
+.jk-modal-backdrop{position:fixed;inset:0;z-index:var(--jk-z-modal);background:var(--jk-scrim);display:grid;place-items:center;padding:16px}
+.jk-modal{background:var(--jk-reading);border-radius:var(--jk-radius-shell);padding:var(--jk-space-5);width:min(560px,100%);max-height:90dvh;overflow:auto}
+.jk-modal__title{margin:0 0 var(--jk-space-3);font-size:var(--jk-text-xl)}
+.jk-modal__actions{display:flex;gap:var(--jk-space-3);flex-wrap:wrap;justify-content:flex-end;margin-top:var(--jk-space-5)}
+.jk-toast{position:fixed;inset-inline:16px;bottom:16px;z-index:var(--jk-z-toast);width:fit-content;max-width:min(480px,calc(100vw - 32px));
+margin-inline:auto;background:var(--jk-reading);border-radius:var(--jk-radius-pill);padding:12px 20px}
+.jk-muted{color:var(--jk-text-muted)} .jk-faint{color:var(--jk-text-faint)}
+.jk-row{display:flex;gap:var(--jk-space-3);flex-wrap:wrap;align-items:center}
+.jk-stack{display:grid;gap:var(--jk-space-3)}
+[hidden]{display:none!important}
+:focus-visible{outline:none;box-shadow:var(--jk-focus-ring)}
+</style>
+
+<!-- Real kit styles (override the fallback above when present) -->
+<link rel="stylesheet" href="../src/tokens.css">
+<link rel="stylesheet" href="../src/themes.css">
+<link rel="stylesheet" href="../src/components.css">
+<link rel="stylesheet" href="../src/variants.css">
+
+<style>
+/* Demo-only layout (prefix: demo-). Uses kit tokens with safe fallbacks. */
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+color:var(--jk-text,#fff);background:var(--jk-scene,#171310);background-attachment:fixed;line-height:1.55}
+.demo-wrap{max-width:1180px;margin-inline:auto;padding:16px 16px 48px;display:grid;gap:28px}
+.demo-hero{border-radius:var(--jk-radius-shell,22px);padding:10px;
+background:#241a12 url("../assets/wallpapers/classical-painting.webp") center/cover no-repeat;
+transition:background-image 200ms ease-out}
+.demo-hero .jk-hero{margin:18px}
+.demo-section{display:grid;gap:16px;scroll-margin-top:96px}
+.demo-section>h2{margin:0;font-size:1.6rem}
+.demo-section>p{margin:0;color:var(--jk-text-muted,rgba(255,255,255,.78));max-width:68ch}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.demo-grid--wide{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.demo-controls{display:flex;gap:20px;flex-wrap:wrap;align-items:end}
+.demo-control{display:grid;gap:8px}
+.demo-control>span{font-weight:700;font-size:.875rem}
+.demo-gems{display:flex;gap:8px;flex-wrap:wrap}
+.demo-gem{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:999px;
+border:1px solid var(--jk-border-soft,rgba(255,235,200,.22));background:var(--jk-card,rgba(15,12,10,.55));
+color:var(--jk-text,#fff);font:inherit;cursor:pointer;transition:border-color 200ms ease-out}
+.demo-gem .demo-dot{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.5);flex:none}
+.demo-gem[aria-pressed="true"]{border-color:var(--jk-accent,#f59e0b);box-shadow:inset 0 0 0 1px var(--jk-accent,#f59e0b);font-weight:700}
+.demo-gem .demo-check{display:none}
+.demo-gem[aria-pressed="true"] .demo-check{display:inline-grid;place-items:center}
+.demo-walls{display:flex;gap:10px;flex-wrap:wrap}
+.demo-wall{border:2px solid transparent;border-radius:14px;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:start}
+.demo-wall img{width:132px;height:76px;object-fit:cover;border-radius:12px;display:block}
+.demo-wall span{display:block;font-size:.8rem;padding:6px 2px 0;color:var(--jk-text-muted,rgba(255,255,255,.78))}
+.demo-wall[aria-pressed="true"]{border-color:var(--jk-accent,#f59e0b)}
+.demo-wall[aria-pressed="true"] span{color:var(--jk-text,#fff);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.demo-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.demo-icon{display:grid;justify-items:center;gap:8px;padding:16px 8px 12px;border-radius:14px;cursor:pointer;font:inherit;
+border:1px solid var(--jk-border-soft,rgba(255,235,200,.22));background:var(--jk-card,rgba(15,12,10,.55));color:var(--jk-text,#fff);
+transition:border-color 200ms ease-out,transform 200ms ease-out}
+.demo-icon:hover{border-color:var(--jk-accent,#f59e0b);transform:translateY(-2px)}
+.demo-icon code{font-size:.78rem;color:var(--jk-text-muted,rgba(255,255,255,.78));word-break:break-all;text-align:center}
+.demo-icon-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.demo-icon-bar .jk-field{flex:1 1 260px}
+.demo-template-mock{height:110px;border-radius:12px;border:1px solid var(--jk-border-soft,rgba(255,235,200,.22));
+background:var(--jk-sunken,rgba(0,0,0,.28));padding:12px;display:grid;gap:8px;align-content:start;margin-bottom:12px}
+.demo-template-mock i{display:block;height:12px;border-radius:6px;background:var(--jk-border-soft,rgba(255,235,200,.22))}
+.demo-template-mock i:first-child{width:55%;height:18px;background:var(--jk-accent,#f59e0b)}
+.demo-template-mock i:nth-child(2){width:85%}
+.demo-template-mock i:nth-child(3){width:40%}
+.demo-danger-zone{border-top:1px solid var(--jk-border-soft,rgba(255,235,200,.22));padding-top:16px;margin-top:16px;
+display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.demo-footer{color:var(--jk-text-faint,rgba(255,255,255,.6));font-size:.875rem;text-align:center}
+svg{flex:none}
+@media(max-width:640px){.demo-hero .jk-hero{margin:6px}.demo-wall img{width:104px;height:62px}.jk-nav{border-radius:20px;padding:10px 14px;gap:6px}.jk-nav a:not(.jk-nav__brand){min-height:48px;padding:4px 8px}.jk-dock{border-radius:20px;flex-wrap:wrap;justify-content:center}}
+
+/* ===== New component examples (forms-extra / data-extra / media-social) =====
+   Demo fallback styles for the jk-* classes; src/components.css overrides. */
+.demo-grid>*{min-width:0}.jk-card{min-width:0;overflow-wrap:break-word}
+.jk-password__wrap{position:relative;display:flex}.jk-password__wrap .jk-input{padding-inline-end:52px}
+.jk-password__toggle{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);min-width:48px;min-height:48px;border:0;background:none;color:var(--jk-text-muted,#ccc);cursor:pointer;display:grid;place-items:center;border-radius:10px}
+.jk-password__meter{height:8px;border-radius:999px;background:var(--jk-sunken,rgba(0,0,0,.28));overflow:hidden}
+.jk-password__meter i{display:block;height:100%;width:60%;background:var(--jk-warning,#eab308);border-radius:inherit;transition:width 200ms ease-out}
+.jk-otp{display:flex;gap:8px;flex-wrap:wrap}.jk-otp input{width:48px;height:56px;text-align:center;font-size:1.25rem;font-weight:700;border:1px solid var(--jk-border);border-radius:12px;background:var(--jk-reading);color:var(--jk-text)}
+.jk-combobox,.jk-multi-select{position:relative}
+.jk-multi-select summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--jk-border);border-radius:12px;background:var(--jk-reading);cursor:pointer;list-style:none}
+.jk-multi-select summary::-webkit-details-marker{display:none}
+.jk-multi-select__menu{display:grid;gap:2px;margin-top:8px;padding:8px;border:1px solid var(--jk-border-soft);border-radius:12px;background:var(--jk-reading)}
+.jk-tag-input{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1px solid var(--jk-border);border-radius:12px;background:var(--jk-reading)}
+.jk-tag-input input{flex:1 1 120px;min-height:48px;border:0;background:none;color:var(--jk-text);font:inherit;outline:none}
+.jk-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:999px;border:1px solid var(--jk-accent);background:var(--jk-accent-soft);font-size:.875rem}
+.jk-tag button{border:0;background:none;color:inherit;cursor:pointer;min-width:48px;min-height:48px;margin-block:-8px;margin-inline-end:-8px;display:grid;place-items:center;border-radius:50%}
+.jk-color-picker{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.jk-color-picker input[type=color]{width:56px;height:48px;padding:4px;border:1px solid var(--jk-border);border-radius:12px;background:var(--jk-reading);cursor:pointer}
+.jk-color-picker__swatches{display:flex;gap:8px;flex-wrap:wrap}
+.jk-color-picker__swatches button{width:48px;height:48px;border-radius:50%;border:2px solid var(--jk-border);cursor:pointer;padding:0}
+.jk-dual-range{display:grid;gap:10px}.jk-dual-range input[type=range]{width:100%;min-height:48px;accent-color:var(--jk-accent)}
+.jk-dual-range__values{display:flex;justify-content:space-between;font-weight:700}
+.jk-quantity{display:inline-flex;align-items:stretch;border:1px solid var(--jk-border);border-radius:12px;overflow:hidden;background:var(--jk-reading)}
+.jk-quantity button{min-width:48px;min-height:48px;border:0;background:none;color:var(--jk-text);font-size:1.2rem;cursor:pointer}
+.jk-quantity input{width:56px;border:0;border-inline:1px solid var(--jk-border-soft);background:none;color:var(--jk-text);text-align:center;font:inherit;font-weight:700}
+.jk-data-grid{overflow-x:auto;border:1px solid var(--jk-border-soft);border-radius:14px;background:var(--jk-reading)}
+.jk-data-grid table{width:100%;border-collapse:collapse;min-width:520px}
+.jk-data-grid th,.jk-data-grid td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--jk-border-soft);white-space:nowrap}
+.jk-data-grid th button{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:4px;min-height:48px}
+.jk-data-grid__footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px}
+.jk-grid-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:12px 14px}
+.jk-grid-toolbar label{display:grid;gap:4px;font-weight:700;font-size:.85rem}
+.jk-grid-toolbar .jk-input{min-height:48px}
+.jk-data-grid thead th{position:sticky;top:0;background:var(--jk-reading);z-index:2}
+.jk-data-grid__filters input,.jk-data-grid__filters select{min-height:48px;width:100%;min-width:110px}
+.jk-grid-columns{position:relative}.jk-grid-columns summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;padding:0 14px;border:1px solid var(--jk-border);border-radius:999px}
+.jk-grid-columns__menu{position:absolute;z-index:20;inset-inline-start:0;top:calc(100% + 6px);display:grid;gap:8px;min-width:190px;padding:12px;background:var(--jk-reading);border:1px solid var(--jk-border);border-radius:14px;box-shadow:var(--jk-shadow)}
+.jk-grid-columns__menu label{display:flex;gap:8px;align-items:center;min-height:48px}
+@media(max-width:640px){.jk-data-grid table{min-width:480px}}
+.jk-calendar__head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.jk-calendar{overflow-x:auto}.jk-calendar__grid{display:grid;grid-template-columns:repeat(7,minmax(48px,1fr));gap:4px;text-align:center}
+.jk-calendar__grid span{font-size:.8rem;color:var(--jk-text-faint);padding:6px 0}
+.jk-calendar__day{min-height:48px;border:1px solid transparent;border-radius:10px;background:none;color:var(--jk-text);font:inherit;cursor:pointer}
+.jk-calendar__day:hover{border-color:var(--jk-border)}
+.jk-calendar__day[aria-pressed=true]{background:var(--jk-accent);color:var(--jk-accent-contrast);font-weight:700}
+.jk-calendar__day--today{border-color:var(--jk-accent);font-weight:700}
+.jk-tree,.jk-tree ul{list-style:none;margin:0;padding-inline-start:20px}.jk-tree{padding-inline-start:0}
+.jk-tree summary,.jk-tree__leaf{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;padding:2px 6px;border-radius:8px}
+.jk-tree summary:hover,.jk-tree__leaf:hover{background:var(--jk-accent-soft)}
+.jk-code-block{border:1px solid var(--jk-border-soft);border-radius:14px;overflow:hidden;background:var(--jk-reading)}
+.jk-code-block__head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--jk-border-soft);font-size:.875rem}
+.jk-code-block pre{margin:0;padding:14px;overflow-x:auto;font-size:.875rem;line-height:1.6}
+.jk-diff{border:1px solid var(--jk-border-soft);border-radius:14px;overflow-x:auto;background:var(--jk-reading);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875rem}
+.jk-diff__line{padding:6px 14px;white-space:pre}
+.jk-diff__line--add{background:rgba(34,197,94,.14)}.jk-diff__line--del{background:rgba(239,68,68,.14)}
+.jk-file-manager__crumbs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--jk-text-muted);margin-bottom:10px}
+.jk-file-manager__row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid var(--jk-border-soft);min-height:52px}
+.jk-file-manager__row:last-child{border-bottom:0}
+.jk-file-manager__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.jk-chat__thread{display:grid;gap:10px;max-height:320px;overflow-y:auto;padding:4px}
+.jk-chat__msg{max-width:82%;padding:10px 14px;border-radius:16px;background:var(--jk-sunken);line-height:1.45}
+.jk-chat__msg--me{justify-self:end;background:var(--jk-accent);color:var(--jk-accent-contrast);border-end-end-radius:4px}
+.jk-chat__msg:not(.jk-chat__msg--me){border-end-start-radius:4px}
+.jk-chat__meta{display:block;font-size:.75rem;opacity:.75;margin-top:4px}
+.jk-chat__composer{display:flex;gap:8px;margin-top:12px}.jk-chat__composer .jk-input{flex:1;min-width:0}
+.jk-video-player__screen{aspect-ratio:16/9;border-radius:14px;background:var(--jk-sunken);display:grid;place-items:center;border:1px solid var(--jk-border-soft)}
+.jk-video-player__play,.jk-audio-player__play{width:64px;height:64px;border-radius:50%;border:1px solid var(--jk-accent);background:var(--jk-accent-soft);color:var(--jk-accent);cursor:pointer;display:grid;place-items:center}
+.jk-player__bar{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.jk-player__bar .jk-progress{flex:1;min-width:80px}
+.jk-audio-player__wave{display:flex;align-items:center;gap:3px;height:44px;flex:1;min-width:100px;overflow:hidden}
+.jk-audio-player__wave i{flex:1;min-width:2px;border-radius:2px;background:var(--jk-border);display:block}
+.jk-audio-player__wave i[data-played=true]{background:var(--jk-accent)}
+.jk-music-card__cover{height:120px;border-radius:14px;background:var(--jk-accent-soft);border:1px solid var(--jk-accent);display:grid;place-items:center;color:var(--jk-accent);margin-bottom:12px}
+.jk-weather__now{display:flex;align-items:center;gap:16px}.jk-weather__temp{font-size:2.6rem;font-weight:700;line-height:1}
+.jk-weather__hours{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.jk-weather__hour{flex:1 0 64px;text-align:center;padding:10px 4px;border:1px solid var(--jk-border-soft);border-radius:12px;display:grid;gap:4px;justify-items:center}
+.jk-testimonial blockquote{margin:0;font-size:1.05rem;line-height:1.6}
+.jk-testimonial__stars{color:var(--jk-accent);display:flex;gap:2px;margin-bottom:10px}
+.jk-faq details{border-bottom:1px solid var(--jk-border-soft);padding:6px 0}
+.jk-faq summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:700;list-style:none}
+.jk-faq summary::-webkit-details-marker{display:none}.jk-faq p{color:var(--jk-text-muted);margin:0 0 12px}
+.jk-newsletter__row{display:flex;gap:8px;flex-wrap:wrap}.jk-newsletter__row .jk-input{flex:1 1 200px;min-width:0}
+.jk-profile-card{text-align:center}.jk-profile-card .jk-avatar{width:72px;height:72px;font-size:1.4rem;margin-inline:auto}
+.jk-profile-card__stats{display:flex;justify-content:space-around;gap:8px;margin:16px 0;text-align:center}
+.jk-leaderboard{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.jk-leaderboard li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;min-height:52px}
+.jk-leaderboard li:first-child{background:var(--jk-accent-soft);border:1px solid var(--jk-accent)}
+.jk-leaderboard__rank{font-weight:700;width:28px;text-align:center;color:var(--jk-accent)}
+.jk-activity-feed{list-style:none;margin:0;padding:0;display:grid}
+.jk-activity-feed li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--jk-border-soft)}
+.jk-activity-feed li:last-child{border-bottom:0}
+.jk-activity-feed__dot{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--jk-accent-soft);color:var(--jk-accent)}
+.jk-notification-center__item{display:flex;gap:12px;padding:12px 8px;border-bottom:1px solid var(--jk-border-soft);align-items:flex-start}
+.jk-notification-center__item:last-child{border-bottom:0}
+.jk-notification-center__unread{width:10px;height:10px;border-radius:50%;background:var(--jk-accent);flex:none;margin-top:6px}
+.jk-invoice table,.jk-checkout-summary table{width:100%;border-collapse:collapse}
+.jk-invoice th,.jk-invoice td,.jk-checkout-summary td{padding:8px 4px;text-align:start;border-bottom:1px solid var(--jk-border-soft)}
+.jk-invoice td:last-child,.jk-invoice th:last-child,.jk-checkout-summary td:last-child{text-align:end;white-space:nowrap}
+.jk-invoice__total,.jk-checkout-summary__total{font-weight:700;font-size:1.05rem}
+.jk-marquee{overflow:hidden;border:1px solid var(--jk-border-soft);border-radius:999px;padding:12px 0;background:var(--jk-card)}
+.jk-marquee__track{display:flex;gap:40px;width:max-content;padding-inline:20px;animation:jk-marquee 28s linear infinite}
+.jk-marquee:hover .jk-marquee__track,.jk-marquee:focus-within .jk-marquee__track{animation-play-state:paused}
+@keyframes jk-marquee{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.jk-marquee__track{animation:none;flex-wrap:wrap;width:auto}}
+.jk-countdown{display:flex;gap:10px;flex-wrap:wrap}
+.jk-countdown__unit{flex:1 1 64px;text-align:center;padding:14px 6px;border:1px solid var(--jk-border-soft);border-radius:14px;background:var(--jk-reading)}
+.jk-countdown__value{font-size:1.8rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.jk-carousel__viewport{overflow:hidden;border-radius:14px;border:1px solid var(--jk-border-soft)}
+.jk-carousel__track{display:flex;transition:transform 250ms ease-out}
+.jk-carousel__slide{flex:0 0 100%;min-height:170px;display:grid;place-items:center;text-align:center;padding:24px;background:var(--jk-accent-soft)}
+.jk-carousel__controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.jk-carousel__dots{display:flex;gap:8px}.jk-carousel__dots button{width:48px;height:48px;border-radius:50%;border:1px solid var(--jk-border);background:none;cursor:pointer;display:grid;place-items:center;color:var(--jk-text-muted)}
+.jk-carousel__dots button[aria-current=true]{background:var(--jk-accent);color:var(--jk-accent-contrast);font-weight:700;border-color:var(--jk-accent)}
+.jk-gallery__main{aspect-ratio:16/10;border-radius:14px;border:1px solid var(--jk-border-soft);display:grid;place-items:center;text-align:center;padding:20px;background:var(--jk-accent-soft);color:var(--jk-text)}
+.jk-gallery__thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.jk-gallery__thumbs button{flex:1 1 64px;min-height:52px;border-radius:10px;border:2px solid var(--jk-border-soft);background:var(--jk-sunken);color:var(--jk-text-muted);cursor:pointer;font:inherit}
+.jk-gallery__thumbs button[aria-pressed=true]{border-color:var(--jk-accent);color:var(--jk-text);font-weight:700}
+.jk-map-placeholder{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--jk-border-soft);background:var(--jk-reading)}
+.jk-map-placeholder svg{display:block;width:100%;height:auto}
+.jk-map-placeholder__pin{position:absolute;inset:0;display:grid;place-items:center;color:var(--jk-accent);pointer-events:none}
+.jk-map-placeholder__zoom{position:absolute;inset-inline-end:10px;top:10px;display:grid;gap:6px}
+.jk-map-placeholder__zoom button{width:48px;height:48px;border-radius:10px;border:1px solid var(--jk-border);background:var(--jk-reading);color:var(--jk-text);cursor:pointer;font-size:1.1rem}
+.jk-map-placeholder__label{position:absolute;inset-inline-start:10px;bottom:10px;background:var(--jk-reading);border:1px solid var(--jk-border-soft);border-radius:999px;padding:6px 14px;font-size:.875rem}
+</style>
+</head>
+<body>
+<div class="demo-wrap">
+
+  <!-- ===== Nav ===== -->
+  <header class="jk-nav">
+    <a class="jk-nav__brand" href="#top"><span data-jazz-icon="gem" data-size="22"></span> Jazz UI Kit</a>
+    <nav aria-label="Demo sections">
+      <a href="#themes">Themes</a>
+      <a href="#components">Components</a>
+      <a href="#forms-extra">Forms</a>
+      <a href="#data-extra">Data</a>
+      <a href="#media-social">Media</a>
+      <a href="#icons">Icons</a>
+      <a href="#templates">Templates</a>
+      <a href="catalogue.html">Pick components</a>
+    </nav>
+    <div class="jk-segmented" role="group" aria-label="Theme">
+      <button type="button" data-theme-value="dark" aria-pressed="true"><span data-jazz-icon="moon" data-size="16"></span>Dark</button>
+      <button type="button" data-theme-value="day" aria-pressed="false"><span data-jazz-icon="sun" data-size="16"></span>Day</button>
+      <button type="button" data-theme-value="system" aria-pressed="false"><span data-jazz-icon="settings" data-size="16"></span>System</button>
+    </div>
+  </header>
+
+  <!-- ===== Hero over classical wallpaper ===== -->
+  <section class="demo-hero" id="top" aria-label="Hero">
+    <div class="jk-hero">
+      <span class="jk-badge jk-badge--accent"><span data-jazz-icon="sparkles" data-size="16"></span> Liquid glass, zero dependencies</span>
+      <h1 class="jk-hero__title">One kit. Every site. Glass that stays readable.</h1>
+      <p class="jk-hero__sub">Shell is atmosphere, Card is information, Reading is focus.
+        Text never sits directly on the wallpaper. Pick any of the 44 themes below —
+        the whole page follows live, with one accent at a time. Dark / Day / System
+        stays separate, up top.</p>
+      <div class="jk-row" style="margin:20px 0">
+        <a class="jk-button jk-button--primary" href="#components">Browse components <span data-jazz-icon="arrow-right" data-size="18"></span></a>
+        <a class="jk-button" href="#icons"><span data-jazz-icon="grid" data-size="18"></span> Icon catalogue</a>
+        <span class="jk-pill"><span data-jazz-icon="check-circle" data-size="16"></span> 160 original icons</span>
+        <span class="jk-pill"><span data-jazz-icon="layout" data-size="16"></span> 111 components</span>
+        <span class="jk-pill"><span data-jazz-icon="gem" data-size="16"></span> 44 themes</span>
+        <span class="jk-pill"><span data-jazz-icon="shield" data-size="16"></span> No CDN · No external fonts</span>
+      </div>
+
+      <div class="demo-controls">
+        <div class="demo-control">
+          <span id="gem-label">Gem accent (one per site)</span>
+          <div class="demo-gems" role="group" aria-labelledby="gem-label" id="gem-picker"></div>
+        </div>
+      </div>
+
+      <div class="demo-control" style="margin-top:20px">
+        <span id="wall-label">Hero wallpaper</span>
+        <div class="demo-walls" role="group" aria-labelledby="wall-label" id="wall-picker">
+          <button type="button" class="demo-wall" data-wall="classical-painting.webp" data-wall-name="Classical painting" aria-pressed="true">
+            <img src="../assets/wallpapers/classical-painting.webp" alt="" loading="lazy"><span>Classical painting</span></button>
+          <button type="button" class="demo-wall" data-wall="warm-classical.webp" data-wall-name="Warm classical" aria-pressed="false">
+            <img src="../assets/wallpapers/warm-classical.webp" alt="" loading="lazy"><span>Warm classical</span></button>
+          <button type="button" class="demo-wall" data-wall="dubai-night.webp" data-wall-name="Dubai night" aria-pressed="false">
+            <img src="../assets/wallpapers/dubai-night.webp" alt="" loading="lazy"><span>Dubai night</span></button>
+          <button type="button" class="demo-wall" data-wall="marble-glass.webp" data-wall-name="Marble glass" aria-pressed="false">
+            <img src="../assets/wallpapers/marble-glass.webp" alt="" loading="lazy"><span>Marble glass</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Theme gallery: all 44 themes, live switching ===== -->
+  <section class="demo-section" id="themes" aria-labelledby="themes-h">
+    <h2 id="themes-h">Theme gallery — 44 themes</h2>
+    <p>14 gem, 10 material and 20 scene themes. Click any card and the whole
+      page switches live; your choice is saved on this device. This is the
+      vanilla twin of the React <code>&lt;ThemePicker /&gt;</code> — every
+      website built with the kit ships this picker so users can choose.</p>
+    <div class="jk-theme-picker">
+      <div class="jk-theme-picker__bar">
+        <div class="jk-search" role="search">
+          <span class="jk-search__icon" aria-hidden="true">⌕</span>
+          <input type="search" class="jk-input" id="theme-search"
+            aria-label="Search themes" placeholder="Search themes">
+        </div>
+        <div class="jk-row" role="group" aria-label="Theme category" id="theme-cats">
+          <button type="button" class="jk-pill" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="jk-pill" data-cat="gem" aria-pressed="false">Gem</button>
+          <button type="button" class="jk-pill" data-cat="material" aria-pressed="false">Material</button>
+          <button type="button" class="jk-pill" data-cat="scene" aria-pressed="false">Scene</button>
+        </div>
+      </div>
+      <div class="jk-theme-gallery" id="theme-gallery"></div>
+      <div class="jk-empty" id="theme-empty" hidden>
+        <div class="jk-empty__title">No themes found</div>
+        <p>Try a different search, or clear it to see all 44 themes.</p>
+        <button type="button" class="jk-button jk-button--sm" id="theme-clear">Clear search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Component gallery ===== -->
+  <section class="demo-section" id="components" aria-labelledby="components-h">
+    <h2 id="components-h">Component gallery</h2>
+    <p>111 components with live examples using the real <code>jk-*</code> classes from
+      <code>../src/components.css</code> (with an inline fallback if that file is missing).
+      Switch Dark / Day / System and any theme above — every component follows.</p>
+
+    <div class="demo-grid demo-grid--wide">
+      <article class="jk-card">
+        <h3 class="jk-card__title">Buttons</h3>
+        <div class="jk-row">
+          <button type="button" class="jk-button jk-button--primary"><span data-jazz-icon="check" data-size="18"></span>Save changes</button>
+          <button type="button" class="jk-button">Cancel</button>
+          <button type="button" class="jk-button jk-button--ghost">Skip for now</button>
+          <button type="button" class="jk-button jk-button--sm">Small</button>
+        </div>
+        <div style="margin-top:14px">
+          <button type="button" class="jk-button" disabled aria-describedby="disabled-why">Publish</button>
+          <span class="jk-disabled-reason" id="disabled-why">Disabled because the title is empty — add a title to publish.</span>
+        </div>
+        <div class="demo-danger-zone">
+          <span class="jk-muted">Danger zone, kept away from Save</span>
+          <button type="button" class="jk-button jk-button--danger"><span data-jazz-icon="trash" data-size="18"></span>Delete project</button>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Badges, pills &amp; people</h3>
+        <div class="jk-row">
+          <span class="jk-badge jk-badge--success"><span data-jazz-icon="check-circle" data-size="15"></span>Live</span>
+          <span class="jk-badge jk-badge--warning"><span data-jazz-icon="alert" data-size="15"></span>Needs review</span>
+          <span class="jk-badge jk-badge--danger"><span data-jazz-icon="x-circle" data-size="15"></span>Failed</span>
+          <span class="jk-badge jk-badge--accent">New</span>
+          <span class="jk-pill"><span data-jazz-icon="tag" data-size="15"></span>Java</span>
+          <span class="jk-pill"><span data-jazz-icon="code" data-size="15"></span>MCP</span>
+        </div>
+        <div class="jk-row" style="margin-top:16px">
+          <span class="jk-avatar" aria-hidden="true">SJ</span>
+          <span class="jk-avatar" aria-hidden="true">AR</span>
+          <span class="jk-avatar" aria-hidden="true">+9</span>
+          <span class="jk-muted">Avatar group</span>
+        </div>
+        <div class="jk-row" style="margin-top:16px;gap:28px">
+          <div><div class="jk-stat__value">160</div><div class="jk-stat__label">Original icons</div></div>
+          <div><div class="jk-stat__value">44</div><div class="jk-stat__label">Themes</div></div>
+          <div><div class="jk-stat__value">0</div><div class="jk-stat__label">External requests</div></div>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Form — label above, error explains the fix</h3>
+        <form id="demo-form" novalidate>
+          <div class="jk-field">
+            <label for="demo-email">Email address</label>
+            <span class="jk-hint" id="email-hint">We send the download link here. No spam.</span>
+            <input class="jk-input" id="demo-email" name="email" type="email" autocomplete="email"
+                   placeholder="you@example.com" aria-describedby="email-hint email-error">
+            <span class="jk-error" id="email-error" role="alert" hidden></span>
+          </div>
+          <label class="jk-check"><input class="jk-checkbox" type="checkbox" checked> Email me release notes</label>
+          <label class="jk-switch">
+            <input type="checkbox" id="demo-switch" checked>
+            <span class="jk-switch__track" aria-hidden="true"></span>
+            <span>Glass blur effects <span class="jk-faint" id="switch-state">(on)</span></span>
+          </label>
+          <div class="jk-row" style="margin-top:8px">
+            <button type="submit" class="jk-button jk-button--primary"><span data-jazz-icon="send" data-size="18"></span>Send link</button>
+            <button type="button" class="jk-button jk-button--ghost" id="open-modal">Open modal</button>
+            <button type="button" class="jk-button jk-button--ghost" id="show-toast">Show toast</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Progress &amp; steps</h3>
+        <p class="jk-muted" style="margin-top:0">Step 2 of 4 — Profile</p>
+        <ol class="jk-stepper">
+          <li data-done="true"><span class="jk-stepper__dot"><span data-jazz-icon="check" data-size="15"></span></span>Account</li>
+          <li aria-hidden="true"><span class="jk-stepper__bar"></span></li>
+          <li aria-current="step"><span class="jk-stepper__dot">2</span>Profile</li>
+          <li aria-hidden="true"><span class="jk-stepper__bar"></span></li>
+          <li><span class="jk-stepper__dot">3</span>Theme</li>
+          <li aria-hidden="true"><span class="jk-stepper__bar"></span></li>
+          <li><span class="jk-stepper__dot">4</span>Done</li>
+        </ol>
+        <div class="jk-progress" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+             aria-label="Setup progress, 50 percent" style="margin-top:18px">
+          <div class="jk-progress__fill" style="width:50%"></div>
+        </div>
+        <div class="jk-alert jk-alert--success" style="margin-top:18px">
+          <p class="jk-alert__title">Saved</p>
+          <span class="jk-muted">Your theme and gem choices are remembered on this device.</span>
+        </div>
+      </article>
+
+      <article class="jk-reading">
+        <h3 style="margin-top:0">Reading tier</h3>
+        <p>Long text, forms and decisions sit on the Reading tier — the most opaque glass —
+          so contrast holds over any wallpaper. Line length stays readable, and the specular
+          top edge keeps the glass feel without neon.</p>
+        <p class="jk-muted">Shell = atmosphere · Card = information · Reading = focus.</p>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Empty state that guides</h3>
+        <div class="jk-empty">
+          <span data-jazz-icon="folder" data-size="32"></span>
+          <p class="jk-empty__title">No projects yet</p>
+          <p>Create your first project to see it here.</p>
+          <button type="button" class="jk-button jk-button--primary jk-button--sm" id="empty-cta">
+            <span data-jazz-icon="plus" data-size="16"></span>Create project</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="jk-table-wrap">
+      <table class="jk-table">
+        <caption class="jk-muted" style="text-align:start;padding:12px 14px 0">Wallpapers shipped with the kit</caption>
+        <thead><tr><th scope="col">File</th><th scope="col">Scene</th><th scope="col">Pairs with gem</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>classical-painting.webp</code></td><td>Oil-painting valley</td><td>Amber</td>
+              <td><span class="jk-badge jk-badge--success">Default hero</span></td></tr>
+          <tr><td><code>warm-classical.webp</code></td><td>Gold / ruby / teal marble</td><td>Ruby</td>
+              <td><span class="jk-badge">Ready</span></td></tr>
+          <tr><td><code>dubai-night.webp</code></td><td>Dubai skyline, liquid waves</td><td>Sapphire</td>
+              <td><span class="jk-badge">Ready</span></td></tr>
+          <tr><td><code>marble-glass.webp</code></td><td>Multicolour marble swirl</td><td>Emerald</td>
+              <td><span class="jk-badge">Ready</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ===== Forms extra ===== -->
+  <section class="demo-section" id="forms-extra" aria-labelledby="forms-extra-h">
+    <h2 id="forms-extra-h">Forms extra</h2>
+    <p>Password, one-time code, date, combobox, multi-select, tags, colour,
+      dual range and quantity — labels above fields, errors explain the fix.</p>
+    <div class="demo-grid">
+      <article class="jk-card jk-password">
+        <h3 class="jk-card__title">Password</h3>
+        <div class="jk-field">
+          <label for="demo-password">Password</label>
+          <span class="jk-hint" id="pw-hint">At least 8 characters, with a number.</span>
+          <div class="jk-password__wrap">
+            <input class="jk-input" id="demo-password" type="password" value="jazz-kit-2026"
+                   autocomplete="new-password" aria-describedby="pw-hint pw-strength">
+            <button type="button" class="jk-password__toggle" id="pw-toggle" aria-label="Show password" aria-pressed="false">
+              <span data-jazz-icon="eye" data-size="20"></span></button>
+          </div>
+          <div class="jk-password__meter" aria-hidden="true"><i id="pw-meter"></i></div>
+          <span class="jk-hint" id="pw-strength">Strength: good — add a symbol to make it strong.</span>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">One-time code (OTP)</h3>
+        <div class="jk-field">
+          <label id="otp-label">6-digit code</label>
+          <span class="jk-hint">Type or paste — focus moves to the next box.</span>
+          <div class="jk-otp" role="group" aria-labelledby="otp-label" id="demo-otp">
+            <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <span class="jk-hint" id="otp-status" role="status">0 of 6 digits entered.</span>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Date &amp; time</h3>
+        <div class="jk-stack">
+          <div class="jk-field jk-date">
+            <label for="demo-date">Release date</label>
+            <input class="jk-input" id="demo-date" type="date">
+          </div>
+          <div class="jk-field">
+            <label for="demo-time">Release time (Dubai)</label>
+            <input class="jk-input" id="demo-time" type="time" value="09:37">
+          </div>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Combobox</h3>
+        <div class="jk-field jk-combobox">
+          <label for="demo-combobox">City</label>
+          <span class="jk-hint">Start typing, or pick from the list.</span>
+          <input class="jk-input" id="demo-combobox" list="demo-cities" placeholder="Search cities…" autocomplete="off">
+          <datalist id="demo-cities">
+            <option value="Dubai"></option><option value="Abu Dhabi"></option>
+            <option value="Mumbai"></option><option value="Pune"></option>
+            <option value="Bengaluru"></option><option value="Delhi"></option>
+          </datalist>
+        </div>
+        <div class="jk-field" style="margin-top:16px">
+          <label id="ms-label">Skills (multi-select)</label>
+          <details class="jk-multi-select">
+            <summary aria-labelledby="ms-label"><span id="ms-summary">2 selected: Java, MCP</span>
+              <span data-jazz-icon="chevron-down" data-size="18"></span></summary>
+            <div class="jk-multi-select__menu" id="demo-multiselect">
+              <label class="jk-check"><input class="jk-checkbox" type="checkbox" value="Java" checked> Java</label>
+              <label class="jk-check"><input class="jk-checkbox" type="checkbox" value="MCP" checked> MCP</label>
+              <label class="jk-check"><input class="jk-checkbox" type="checkbox" value="SQL"> SQL</label>
+              <label class="jk-check"><input class="jk-checkbox" type="checkbox" value="Python"> Python</label>
+              <label class="jk-check"><input class="jk-checkbox" type="checkbox" value="Kafka"> Kafka</label>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Tag input</h3>
+        <div class="jk-field">
+          <label for="demo-tag-input">Topics</label>
+          <span class="jk-hint">Press Enter or comma to add a tag.</span>
+          <div class="jk-tag-input" id="demo-tags">
+            <input id="demo-tag-input" type="text" placeholder="Add a topic…" autocomplete="off">
+          </div>
+        </div>
+        <div class="jk-field" style="margin-top:16px">
+          <label for="demo-quantity">Quantity</label>
+          <div class="jk-quantity">
+            <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
+            <input id="demo-quantity" type="number" value="2" min="1" max="99" aria-label="Quantity value">
+            <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Colour picker</h3>
+        <div class="jk-field">
+          <label for="demo-color">Gem accent colour</label>
+          <div class="jk-color-picker">
+            <input type="color" id="demo-color" value="#f59e0b">
+            <input class="jk-input" id="demo-color-hex" value="#f59e0b" style="flex:1 1 110px;min-width:0"
+                   aria-label="Hex colour value" spellcheck="false">
+          </div>
+          <div class="jk-color-picker__swatches" role="group" aria-label="Preset colours" id="demo-swatches">
+            <button type="button" data-color="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+            <button type="button" data-color="#e11d48" style="background:#e11d48" aria-label="Ruby"></button>
+            <button type="button" data-color="#10b981" style="background:#10b981" aria-label="Emerald"></button>
+            <button type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Sapphire"></button>
+            <button type="button" data-color="#9333ea" style="background:#9333ea" aria-label="Amethyst"></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Dual range — price</h3>
+        <div class="jk-dual-range">
+          <div class="jk-dual-range__values"><span id="range-min-out">AED 100</span><span id="range-max-out">AED 800</span></div>
+          <label class="jk-hint" for="range-min">Minimum price</label>
+          <input type="range" id="range-min" min="0" max="1000" step="10" value="100">
+          <label class="jk-hint" for="range-max">Maximum price</label>
+          <input type="range" id="range-max" min="0" max="1000" step="10" value="800">
+          <span class="jk-hint" id="range-status" role="status">Showing items from AED 100 to AED 800.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Data extra ===== -->
+  <section class="demo-section" id="data-extra" aria-labelledby="data-extra-h">
+    <h2 id="data-extra-h">Data extra</h2>
+    <p>Data grid, calendar month, tree view, code block, diff viewer and a
+      file manager list.</p>
+
+    <div class="jk-data-grid" id="demo-grid">
+      <div class="jk-grid-toolbar">
+        <label style="flex:1 1 220px">Search table
+          <input class="jk-input" type="search" id="grid-search" placeholder="Search projects, owners, status…"></label>
+        <details class="jk-grid-columns"><summary>Columns</summary>
+          <div class="jk-grid-columns__menu" id="grid-columns"></div></details>
+        <button type="button" class="jk-button jk-button--sm" id="grid-export">Export CSV</button>
+        <span class="jk-muted" id="grid-status" role="status" aria-live="polite"></span>
+      </div>
+      <div style="overflow-x:auto">
+      <table aria-label="Projects data grid — dummy data">
+        <caption style="text-align:start;font-weight:700;padding:10px 14px">Projects (dummy data) — sort, search, filter, paginate, export</caption>
+        <thead><tr id="grid-head"></tr><tr class="jk-data-grid__filters" id="grid-filters"></tr></thead>
+        <tbody id="grid-body"></tbody>
+      </table></div>
+      <div class="jk-data-grid__footer">
+        <label>Rows per page <select class="jk-input" id="grid-size" style="min-height:48px">
+          <option selected>5</option><option>10</option><option>25</option></select></label>
+        <span class="jk-muted" id="grid-range" role="status"></span>
+        <span class="jk-row">
+          <button type="button" class="jk-button jk-button--sm" id="grid-prev">Previous</button>
+          <span id="grid-page" aria-live="polite"></span>
+          <button type="button" class="jk-button jk-button--sm" id="grid-next">Next</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="demo-grid demo-grid--wide">
+      <article class="jk-card jk-calendar">
+        <div class="jk-calendar__head">
+          <button type="button" class="jk-button jk-button--sm" id="cal-prev" aria-label="Previous month"><span data-jazz-icon="chevron-left" data-size="16"></span></button>
+          <h3 class="jk-card__title" id="cal-title" style="margin:0">Calendar</h3>
+          <button type="button" class="jk-button jk-button--sm" id="cal-next" aria-label="Next month"><span data-jazz-icon="chevron-right" data-size="16"></span></button>
+        </div>
+        <div class="jk-calendar__grid" id="cal-grid" role="group" aria-label="Days of the month"></div>
+        <p class="jk-muted" id="cal-status" role="status" style="margin:10px 0 0"></p>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Tree view</h3>
+        <ul class="jk-tree">
+          <li><details open><summary><span data-jazz-icon="folder-open" data-size="18"></span>jazz-ui-kit</summary>
+            <ul>
+              <li><details open><summary><span data-jazz-icon="folder-open" data-size="18"></span>icons</summary>
+                <ul>
+                  <li class="jk-tree__leaf"><span data-jazz-icon="file-code" data-size="18"></span>icons.js</li>
+                  <li class="jk-tree__leaf"><span data-jazz-icon="file-text" data-size="18"></span>icons.json</li>
+                </ul></details></li>
+              <li><details><summary><span data-jazz-icon="folder" data-size="18"></span>src</summary>
+                <ul><li class="jk-tree__leaf"><span data-jazz-icon="file-code" data-size="18"></span>components.tsx</li></ul>
+              </details></li>
+              <li class="jk-tree__leaf"><span data-jazz-icon="file-text" data-size="18"></span>README.md</li>
+            </ul></details></li>
+        </ul>
+      </article>
+
+      <article class="jk-card jk-file-manager">
+        <h3 class="jk-card__title">File manager</h3>
+        <nav class="jk-file-manager__crumbs" aria-label="Breadcrumb">
+          <span data-jazz-icon="home" data-size="16"></span> Home
+          <span data-jazz-icon="chevron-right" data-size="14"></span> Projects
+          <span data-jazz-icon="chevron-right" data-size="14"></span> <strong>jazz-ui-kit</strong>
+        </nav>
+        <div>
+          <div class="jk-file-manager__row"><span data-jazz-icon="folder-open" data-size="20"></span><span class="jk-file-manager__name">icons</span><span class="jk-muted">160 items</span></div>
+          <div class="jk-file-manager__row"><span data-jazz-icon="file-image" data-size="20"></span><span class="jk-file-manager__name">hero-wallpaper.webp</span><span class="jk-muted">412 KB</span></div>
+          <div class="jk-file-manager__row"><span data-jazz-icon="file-video" data-size="20"></span><span class="jk-file-manager__name">demo-walkthrough.mp4</span><span class="jk-muted">8.2 MB</span></div>
+          <div class="jk-file-manager__row"><span data-jazz-icon="file-archive" data-size="20"></span><span class="jk-file-manager__name">jazz-ui-kit-v1.zip</span><span class="jk-muted">1.4 MB</span></div>
+          <div class="jk-file-manager__row"><span data-jazz-icon="file-text" data-size="20"></span><span class="jk-file-manager__name">release-notes.md</span><span class="jk-muted">6 KB</span></div>
+        </div>
+      </article>
+
+      <article class="jk-card" style="padding:0;border:0;background:none;box-shadow:none">
+        <div class="jk-code-block">
+          <div class="jk-code-block__head"><span><span data-jazz-icon="code" data-size="16"></span> render-icon.js</span>
+            <button type="button" class="jk-button jk-button--sm jk-button--ghost" id="code-copy">
+              <span data-jazz-icon="copy" data-size="15"></span>Copy</button></div>
+          <pre><code>// 160 original icons, zero dependencies
+const svg = JazzIcons.render("qr-code", { size: 20 });
+document.getElementById("slot").innerHTML = svg;
+console.log(JazzIcons.names().length); // 160</code></pre>
+        </div>
+        <div class="jk-diff" style="margin-top:16px" role="table" aria-label="Code diff">
+          <div class="jk-diff__line jk-diff__line--del">- count: 111, icons: oldSet,</div>
+          <div class="jk-diff__line jk-diff__line--add">+ count: 160,</div>
+          <div class="jk-diff__line jk-diff__line--add">+ icons: [...oldSet, ...newIcons],</div>
+          <div class="jk-diff__line">  license: "MIT"</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Media & social ===== -->
+  <section class="demo-section" id="media-social" aria-labelledby="media-social-h">
+    <h2 id="media-social-h">Media &amp; social</h2>
+    <p>Chat, players, cards, feeds, commerce summaries and motion pieces —
+      all vanilla, no external assets.</p>
+
+    <div class="jk-marquee" aria-label="Kit highlights">
+      <div class="jk-marquee__track">
+        <span>111 components</span><span>160 original icons</span><span>Dark · Day · System</span>
+        <span>44 themes</span><span>Zero dependencies</span><span>MIT licensed</span>
+        <span aria-hidden="true">111 components</span><span aria-hidden="true">160 original icons</span>
+        <span aria-hidden="true">Dark · Day · System</span><span aria-hidden="true">44 themes</span>
+        <span aria-hidden="true">Zero dependencies</span><span aria-hidden="true">MIT licensed</span>
+      </div>
+    </div>
+
+    <div class="demo-grid">
+      <article class="jk-card jk-chat">
+        <h3 class="jk-card__title">Chat thread</h3>
+        <div class="jk-chat__thread" id="chat-thread" aria-live="polite">
+          <div class="jk-chat__msg">Did the new icons land?<span class="jk-chat__meta">Arati · 09:31</span></div>
+          <div class="jk-chat__msg jk-chat__msg--me">Yes — 160 total now, all original.<span class="jk-chat__meta">You · 09:33</span></div>
+          <div class="jk-chat__msg">Search “qr” in the catalogue, it is there.<span class="jk-chat__meta">Arati · 09:34</span></div>
+        </div>
+        <form class="jk-chat__composer" id="chat-form">
+          <label class="jk-sr-only" for="chat-input">Message</label>
+          <input class="jk-input" id="chat-input" type="text" placeholder="Write a message…" autocomplete="off">
+          <button type="submit" class="jk-button jk-button--primary"><span data-jazz-icon="send" data-size="17"></span>Send</button>
+        </form>
+      </article>
+
+      <article class="jk-card jk-video-player">
+        <h3 class="jk-card__title">Video player</h3>
+        <div class="jk-video-player__screen">
+          <button type="button" class="jk-video-player__play" id="video-play" aria-label="Play video" aria-pressed="false">
+            <span data-jazz-icon="play" data-size="26"></span></button>
+        </div>
+        <div class="jk-player__bar">
+          <span class="jk-muted" id="video-time">0:00 / 1:30</span>
+          <div class="jk-progress" role="progressbar" aria-label="Video progress" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="video-progress">
+            <div class="jk-progress__fill" id="video-fill" style="width:0%"></div></div>
+          <span data-jazz-icon="volume" data-size="18"></span>
+          <span data-jazz-icon="scan" data-size="18"></span>
+        </div>
+      </article>
+
+      <article class="jk-card jk-audio-player">
+        <h3 class="jk-card__title">Audio player</h3>
+        <div class="jk-player__bar" style="margin-top:0">
+          <button type="button" class="jk-audio-player__play" id="audio-play" aria-label="Play audio" aria-pressed="false" style="width:52px;height:52px">
+            <span data-jazz-icon="play" data-size="22"></span></button>
+          <div class="jk-audio-player__wave" id="audio-wave" aria-hidden="true"></div>
+          <span class="jk-muted" id="audio-time">0:00</span>
+        </div>
+        <p class="jk-muted" style="margin-bottom:0">Voice note · demo shell, no audio file.</p>
+      </article>
+
+      <article class="jk-card jk-music-card">
+        <div class="jk-music-card__cover"><span data-jazz-icon="music" data-size="44"></span></div>
+        <h3 class="jk-card__title" style="margin-bottom:2px">Midnight Build</h3>
+        <p class="jk-muted" style="margin-top:0">Jazz UI Kit Sessions · 3:42</p>
+        <div class="jk-row" style="justify-content:center">
+          <button type="button" class="jk-button jk-button--ghost" aria-label="Previous track"><span data-jazz-icon="skip-back" data-size="20"></span></button>
+          <button type="button" class="jk-button jk-button--primary" id="music-play" aria-label="Play track" aria-pressed="false"><span data-jazz-icon="play-circle" data-size="20"></span>Play</button>
+          <button type="button" class="jk-button jk-button--ghost" aria-label="Next track"><span data-jazz-icon="skip-forward" data-size="20"></span></button>
+        </div>
+      </article>
+
+      <article class="jk-card jk-weather">
+        <h3 class="jk-card__title">Weather — Dubai</h3>
+        <div class="jk-weather__now">
+          <span data-jazz-icon="sun" data-size="44"></span>
+          <div><div class="jk-weather__temp">28°C</div><span class="jk-muted">Sunny · feels 30°</span></div>
+        </div>
+        <div class="jk-weather__hours">
+          <div class="jk-weather__hour"><span>Now</span><span data-jazz-icon="sun" data-size="18"></span><strong>28°</strong></div>
+          <div class="jk-weather__hour"><span>13:00</span><span data-jazz-icon="sun" data-size="18"></span><strong>30°</strong></div>
+          <div class="jk-weather__hour"><span>16:00</span><span data-jazz-icon="cloud" data-size="18"></span><strong>29°</strong></div>
+          <div class="jk-weather__hour"><span>19:00</span><span data-jazz-icon="moon" data-size="18"></span><strong>25°</strong></div>
+          <div class="jk-weather__hour"><span>22:00</span><span data-jazz-icon="moon" data-size="18"></span><strong>23°</strong></div>
+        </div>
+      </article>
+
+      <article class="jk-card jk-profile-card">
+        <span class="jk-avatar" aria-hidden="true">SJ</span>
+        <h3 class="jk-card__title" style="margin:12px 0 2px">Saurabh Jaju</h3>
+        <p class="jk-muted" style="margin:0">Senior Software Engineer · Dubai</p>
+        <div class="jk-profile-card__stats">
+          <div><div class="jk-stat__value">111</div><div class="jk-stat__label">Components</div></div>
+          <div><div class="jk-stat__value">160</div><div class="jk-stat__label">Icons</div></div>
+          <div><div class="jk-stat__value">330</div><div class="jk-stat__label">LeetCode</div></div>
+        </div>
+        <button type="button" class="jk-button jk-button--primary" id="follow-btn" aria-pressed="false">
+          <span data-jazz-icon="user-plus" data-size="17"></span><span id="follow-label">Follow</span></button>
+      </article>
+
+      <article class="jk-card jk-testimonial">
+        <div class="jk-testimonial__stars" aria-label="Rated 5 out of 5">
+          <span data-jazz-icon="star" data-size="18"></span><span data-jazz-icon="star" data-size="18"></span>
+          <span data-jazz-icon="star" data-size="18"></span><span data-jazz-icon="star" data-size="18"></span>
+          <span data-jazz-icon="star" data-size="18"></span>
+        </div>
+        <blockquote>“One kit for every site I ship. The glass stays readable,
+          the icons are mine, and nothing phones home.”</blockquote>
+        <p class="jk-muted" style="margin-bottom:0"><strong style="color:var(--jk-text)">Jazz</strong> · kit author, daily user</p>
+      </article>
+
+      <article class="jk-card jk-faq">
+        <h3 class="jk-card__title">FAQ</h3>
+        <details open><summary>Is it really zero-dependency?<span data-jazz-icon="chevron-down" data-size="18"></span></summary>
+          <p>Yes. Plain CSS classes and one small icons file — no CDN, no external fonts.</p></details>
+        <details><summary>Can I use the icons commercially?<span data-jazz-icon="chevron-down" data-size="18"></span></summary>
+          <p>Yes, all 160 icons are original work under the MIT licence.</p></details>
+        <details><summary>Does it support right-to-left?<span data-jazz-icon="chevron-down" data-size="18"></span></summary>
+          <p>Layout uses logical properties, so RTL mirrors automatically.</p></details>
+      </article>
+
+      <article class="jk-card jk-newsletter">
+        <h3 class="jk-card__title">Newsletter</h3>
+        <p class="jk-muted">One short email when a new component ships. No spam.</p>
+        <form class="jk-newsletter__row" id="newsletter-form" novalidate>
+          <label class="jk-sr-only" for="newsletter-email">Email address</label>
+          <input class="jk-input" id="newsletter-email" type="email" placeholder="you@example.com" autocomplete="email">
+          <button type="submit" class="jk-button jk-button--primary"><span data-jazz-icon="mail" data-size="17"></span>Subscribe</button>
+        </form>
+        <span class="jk-hint" id="newsletter-status" role="status"></span>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Leaderboard</h3>
+        <ol class="jk-leaderboard">
+          <li><span class="jk-leaderboard__rank">1</span><span class="jk-avatar" aria-hidden="true">SJ</span>
+            <span style="flex:1;min-width:0"><strong>Jazz</strong><br><span class="jk-muted">330 solutions</span></span>
+            <span class="jk-badge jk-badge--accent"><span data-jazz-icon="award" data-size="14"></span>Top</span></li>
+          <li><span class="jk-leaderboard__rank">2</span><span class="jk-avatar" aria-hidden="true">AR</span>
+            <span style="flex:1;min-width:0"><strong>Arati</strong><br><span class="jk-muted">214 solutions</span></span><strong>214</strong></li>
+          <li><span class="jk-leaderboard__rank">3</span><span class="jk-avatar" aria-hidden="true">MK</span>
+            <span style="flex:1;min-width:0"><strong>M. Khan</strong><br><span class="jk-muted">187 solutions</span></span><strong>187</strong></li>
+        </ol>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Activity feed</h3>
+        <ul class="jk-activity-feed">
+          <li><span class="jk-activity-feed__dot"><span data-jazz-icon="git-merge" data-size="17"></span></span>
+            <span><strong>Merged</strong> icon expansion (+49)<br><span class="jk-muted">2 hours ago</span></span></li>
+          <li><span class="jk-activity-feed__dot"><span data-jazz-icon="cloud-upload" data-size="17"></span></span>
+            <span><strong>Deployed</strong> demo to Cloudflare<br><span class="jk-muted">Yesterday</span></span></li>
+          <li><span class="jk-activity-feed__dot"><span data-jazz-icon="thumbs-up" data-size="17"></span></span>
+            <span><strong>Liked</strong> by 42 builders<br><span class="jk-muted">2 days ago</span></span></li>
+        </ul>
+      </article>
+
+      <article class="jk-card jk-notification-center">
+        <div class="jk-row" style="justify-content:space-between">
+          <h3 class="jk-card__title" style="margin:0">Notifications <span class="jk-badge jk-badge--accent" id="notif-count">2 new</span></h3>
+          <button type="button" class="jk-button jk-button--sm jk-button--ghost" id="notif-read">Mark all read</button>
+        </div>
+        <div id="notif-list">
+          <div class="jk-notification-center__item"><span class="jk-notification-center__unread" aria-label="Unread"></span>
+            <span><strong>Build passed</strong><br><span class="jk-muted">160 icons validated · 10 min ago</span></span></div>
+          <div class="jk-notification-center__item"><span class="jk-notification-center__unread" aria-label="Unread"></span>
+            <span><strong>New follower</strong><br><span class="jk-muted">Someone followed your kit · 1 hour ago</span></span></div>
+          <div class="jk-notification-center__item"><span style="width:10px;flex:none"></span>
+            <span><strong>Weekly digest ready</strong><br><span class="jk-muted">Yesterday</span></span></div>
+        </div>
+      </article>
+
+      <article class="jk-card jk-invoice">
+        <div class="jk-row" style="justify-content:space-between">
+          <h3 class="jk-card__title" style="margin:0">Invoice</h3>
+          <span class="jk-badge jk-badge--success">Paid</span>
+        </div>
+        <p class="jk-muted">#INV-2026-041 · 20 Dec 2026</p>
+        <table aria-label="Invoice items">
+          <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Jazz UI Kit — Pro</td><td>1</td><td>AED 149</td></tr>
+            <tr><td>Icon pack licence</td><td>1</td><td>AED 49</td></tr>
+            <tr class="jk-invoice__total"><td>Total</td><td></td><td>AED 198</td></tr>
+          </tbody>
+        </table>
+        <button type="button" class="jk-button jk-button--sm" style="margin-top:12px" id="invoice-dl">
+          <span data-jazz-icon="receipt" data-size="16"></span>Download receipt</button>
+      </article>
+
+      <article class="jk-card jk-checkout-summary">
+        <h3 class="jk-card__title">Checkout summary</h3>
+        <table aria-label="Order summary">
+          <tbody>
+            <tr><td><span data-jazz-icon="shopping-bag" data-size="16"></span> Jazz UI Kit — Pro</td><td>AED 149</td></tr>
+            <tr><td><span data-jazz-icon="truck" data-size="16"></span> Delivery</td><td>Free</td></tr>
+            <tr><td>VAT (5%)</td><td>AED 7.45</td></tr>
+            <tr class="jk-checkout-summary__total"><td>Total</td><td>AED 156.45</td></tr>
+          </tbody>
+        </table>
+        <button type="button" class="jk-button jk-button--primary" style="margin-top:14px;width:100%" id="checkout-btn">
+          <span data-jazz-icon="credit-card" data-size="18"></span>Pay AED 156.45</button>
+        <span class="jk-hint">Demo only — no payment is taken.</span>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Countdown — v1.1 launch</h3>
+        <div class="jk-countdown" id="demo-countdown" role="timer" aria-label="Time until launch">
+          <div class="jk-countdown__unit"><div class="jk-countdown__value" data-cd="d">0</div><div class="jk-stat__label">Days</div></div>
+          <div class="jk-countdown__unit"><div class="jk-countdown__value" data-cd="h">0</div><div class="jk-stat__label">Hours</div></div>
+          <div class="jk-countdown__unit"><div class="jk-countdown__value" data-cd="m">0</div><div class="jk-stat__label">Minutes</div></div>
+          <div class="jk-countdown__unit"><div class="jk-countdown__value" data-cd="s">0</div><div class="jk-stat__label">Seconds</div></div>
+        </div>
+        <p class="jk-muted" style="margin-bottom:0">Counts down live; pauses are not needed — it is just a clock.</p>
+      </article>
+
+      <article class="jk-card jk-carousel">
+        <h3 class="jk-card__title">Carousel</h3>
+        <div class="jk-carousel__viewport">
+          <div class="jk-carousel__track" id="carousel-track">
+            <div class="jk-carousel__slide"><div><span data-jazz-icon="gem" data-size="36"></span><p><strong>44 themes</strong><br><span class="jk-muted">One accent at a time, 44 to choose from.</span></p></div></div>
+            <div class="jk-carousel__slide"><div><span data-jazz-icon="grid" data-size="36"></span><p><strong>160 icons</strong><br><span class="jk-muted">Original geometric strokes, MIT.</span></p></div></div>
+            <div class="jk-carousel__slide"><div><span data-jazz-icon="shield" data-size="36"></span><p><strong>Zero dependencies</strong><br><span class="jk-muted">No CDN, no tracking, no external fonts.</span></p></div></div>
+          </div>
+        </div>
+        <div class="jk-carousel__controls">
+          <button type="button" class="jk-button jk-button--sm" id="carousel-prev"><span data-jazz-icon="chevron-left" data-size="16"></span>Prev</button>
+          <div class="jk-carousel__dots" id="carousel-dots" role="group" aria-label="Choose slide"></div>
+          <button type="button" class="jk-button jk-button--sm" id="carousel-next">Next<span data-jazz-icon="chevron-right" data-size="16"></span></button>
+        </div>
+        <p class="jk-muted" id="carousel-status" role="status" style="margin:8px 0 0"></p>
+      </article>
+
+      <article class="jk-card jk-gallery">
+        <h3 class="jk-card__title">Image gallery</h3>
+        <div class="jk-gallery__main" id="gallery-main">
+          <div><span data-jazz-icon="image" data-size="40"></span>
+            <p style="margin:8px 0 0"><strong id="gallery-title">Classical painting</strong><br>
+            <span class="jk-muted" id="gallery-sub">Wallpaper 1 of 4 — CSS placeholder, no external image.</span></p></div>
+        </div>
+        <div class="jk-gallery__thumbs" id="gallery-thumbs" role="group" aria-label="Choose image">
+          <button type="button" data-title="Classical painting" aria-pressed="true">Painting</button>
+          <button type="button" data-title="Warm classical" aria-pressed="false">Warm</button>
+          <button type="button" data-title="Dubai night" aria-pressed="false">Dubai</button>
+          <button type="button" data-title="Marble glass" aria-pressed="false">Marble</button>
+        </div>
+      </article>
+
+      <article class="jk-card">
+        <h3 class="jk-card__title">Map placeholder</h3>
+        <div class="jk-map-placeholder">
+          <svg viewBox="0 0 400 240" role="img" aria-label="Stylised street map placeholder for Al Muteena, Dubai">
+            <path d="M0 70 H400 M0 150 H400 M80 0 V240 M200 0 V240 M320 0 V240" stroke="var(--jk-border-soft)" stroke-width="10" fill="none"/>
+            <path d="M0 210 C120 170 260 190 400 120" stroke="var(--jk-accent)" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+            <rect x="96" y="86" width="88" height="48" rx="6" fill="none" stroke="var(--jk-border)"/>
+            <rect x="216" y="16" width="88" height="38" rx="6" fill="none" stroke="var(--jk-border)"/>
+            <rect x="96" y="166" width="88" height="34" rx="6" fill="none" stroke="var(--jk-border)"/>
+          </svg>
+          <div class="jk-map-placeholder__pin"><span data-jazz-icon="map-pin" data-size="36"></span></div>
+          <div class="jk-map-placeholder__zoom">
+            <button type="button" aria-label="Zoom in" data-zoom="in">+</button>
+            <button type="button" aria-label="Zoom out" data-zoom="out">−</button>
+          </div>
+          <span class="jk-map-placeholder__label"><span data-jazz-icon="map" data-size="14"></span> Al Muteena, Dubai · <span id="map-zoom">zoom 14</span></span>
+        </div>
+        <p class="jk-muted" style="margin-bottom:0">Placeholder only — swap in your map provider when ready.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Icon catalogue ===== -->
+  <section class="demo-section" id="icons" aria-labelledby="icons-h">
+    <h2 id="icons-h">Icon catalogue</h2>
+    <p>Original geometric stroke icons (24×24, 1.75 stroke, <code>currentColor</code>, MIT) from
+      <code>../icons/icons.js</code>. Search by name or tag — try “chat”, “flight” or “chart”.
+      Click an icon to copy its name.</p>
+    <div class="demo-icon-bar">
+      <div class="jk-field">
+        <label for="icon-search">Search icons</label>
+        <div class="jk-search">
+          <span class="jk-search__icon" data-jazz-icon="search" data-size="18"></span>
+          <input class="jk-input" id="icon-search" type="search" placeholder="Search 160 icons…"
+                 autocomplete="off" aria-describedby="icon-count">
+        </div>
+      </div>
+      <div class="demo-control">
+        <span id="icon-size-label">Preview size</span>
+        <div class="jk-segmented" role="group" aria-labelledby="icon-size-label" id="icon-size">
+          <button type="button" data-size="16" aria-pressed="false">16</button>
+          <button type="button" data-size="20" aria-pressed="true">20</button>
+          <button type="button" data-size="24" aria-pressed="false">24</button>
+        </div>
+      </div>
+    </div>
+    <p class="jk-muted" id="icon-count" role="status" aria-live="polite" style="margin:0"></p>
+    <div class="demo-icons" id="icon-grid"></div>
+    <div class="jk-empty" id="icon-empty" hidden>
+      <span data-jazz-icon="search" data-size="32"></span>
+      <p class="jk-empty__title">No icons match that search</p>
+      <p>Try a shorter word, like “arrow”, “user” or “file”.</p>
+      <button type="button" class="jk-button jk-button--primary jk-button--sm" id="icon-clear">Clear search</button>
+    </div>
+  </section>
+
+  <!-- ===== Templates preview ===== -->
+
+  <section class="demo-section" id="i18n" aria-labelledby="i18n-h">
+    <h2 id="i18n-h">i18n library — 22 languages</h2>
+    <p>English by default, mother-tongue picker, never auto-switch from device
+      locale. Pick a language: strings, plurals, number/date/currency and
+      direction (Arabic/Urdu = RTL) update live. Choice is persisted.</p>
+    <div class="jk-card">
+      <div class="jk-field">
+        <label for="demo-language" id="demo-language-label">Language</label>
+        <select class="jk-input" id="demo-language"></select>
+      </div>
+      <h3 class="jk-card__title" id="demo-welcome">Welcome, Jazz</h3>
+      <p class="jk-muted" id="demo-items"></p>
+      <p class="jk-muted" id="demo-formats"></p>
+      <p>
+        <button type="button" class="jk-button jk-button--primary" id="demo-save">Save</button>
+        <button type="button" class="jk-button" id="demo-cancel">Cancel</button>
+        <button type="button" class="jk-button" id="demo-search">Search</button>
+      </p>
+      <p class="jk-muted" id="demo-i18n-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="demo-section" id="variants" aria-labelledby="variants-h">
+    <h2 id="variants-h">Variant pack — simple, animated, dummy data</h2>
+    <p>52 ready-made variants: login, theme pickers, dashboard widgets, header,
+      footer, sidebar, navbar, breadcrumbs + animation presets. All dummy data,
+      all work with the 44 themes and 22 languages.</p>
+  </section>
+
+  <section class="demo-section" id="variants-animation" aria-labelledby="variants-animation-h">
+    <h2 id="variants-animation-h">Animation presets</h2>
+    <p>Reveal (fade / slide / scale / blur), Stagger, HoverLift, PageTransition,
+      AnimatedBackground. One-shot, ease-out, off under reduced-motion.</p>
+    <div class="jk-animated-bg" style="padding:24px">
+      <span class="jk-animated-bg__blob jk-animated-bg__blob--a" aria-hidden="true"></span>
+      <span class="jk-animated-bg__blob jk-animated-bg__blob--b" aria-hidden="true"></span>
+      <span class="jk-animated-bg__blob jk-animated-bg__blob--c" aria-hidden="true"></span>
+      <div class="jk-animated-bg__content demo-grid">
+        <div class="jk-reveal jk-reveal--fade"><div class="jk-card"><h3 class="jk-card__title">Fade</h3><p class="jk-muted">Reveal preset</p></div></div>
+        <div class="jk-reveal jk-reveal--slide-up" style="animation-delay:120ms"><div class="jk-card"><h3 class="jk-card__title">Slide up</h3><p class="jk-muted">Stagger delay</p></div></div>
+        <div class="jk-reveal jk-reveal--scale" style="animation-delay:240ms"><div class="jk-hover-lift"><div class="jk-card"><h3 class="jk-card__title">Scale + HoverLift</h3><p class="jk-muted">Hover me</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="variants-login" aria-labelledby="variants-login-h">
+    <h2 id="variants-login-h">Login variants (8)</h2>
+    <p>Split, GlassCard, OTP, Social, MagicLink, Biometric, Minimal, Animated.</p>
+    <div class="jk-login-split">
+      <div class="jk-login-split__art">
+        <div class="jk-login-brand">Jazz</div>
+        <h2>Beautiful. Fluid. Yours.</h2>
+        <ul class="jk-login-points"><li>✓ 44 themes</li><li>✓ 22 languages</li><li>✓ Accessible</li></ul>
+      </div>
+      <div class="jk-login-split__form">
+        <h2>Welcome back</h2><p class="jk-muted">LoginSplit · dummy data</p>
+        <form><div class="jk-field"><label for="v-email">Email address</label>
+          <input class="jk-input" id="v-email" type="email" placeholder="name@example.com"></div>
+          <div class="jk-field"><label for="v-pass">Password</label>
+          <input class="jk-input" id="v-pass" type="password" placeholder="••••••••"></div>
+          <button type="button" class="jk-button jk-button--primary jk-button--block">Sign in</button>
+        </form>
+      </div>
+    </div>
+    <div class="demo-grid">
+      <div class="jk-login-centre"><div class="jk-login-glass">
+        <div class="jk-login-brand">Jazz</div><h2>Enter your code</h2>
+        <p class="jk-muted">LoginOtp · code sent to your phone</p>
+        <div class="jk-row" aria-label="One-time code demo">
+          <input class="jk-input" style="width:52px;text-align:center" value="2" aria-label="Digit 1">
+          <input class="jk-input" style="width:52px;text-align:center" value="1" aria-label="Digit 2">
+          <input class="jk-input" style="width:52px;text-align:center" value="1" aria-label="Digit 3">
+          <input class="jk-input" style="width:52px;text-align:center" value="8" aria-label="Digit 4">
+        </div>
+        <button type="button" class="jk-button jk-button--primary jk-button--block">Verify and sign in</button>
+      </div></div>
+      <div class="jk-login-centre"><div class="jk-login-glass">
+        <div class="jk-login-brand">Jazz</div><h2>Welcome back</h2>
+        <p class="jk-muted">LoginSocial</p>
+        <div class="jk-login-social">
+          <button type="button" class="jk-button jk-button--block">Continue with Google</button>
+          <button type="button" class="jk-button jk-button--block">Continue with GitHub</button>
+          <button type="button" class="jk-button jk-button--block">Continue with Apple</button>
+        </div>
+      </div></div>
+      <div class="jk-login-centre"><div class="jk-login-glass jk-login-glass--centre">
+        <div class="jk-login-brand">Jazz</div>
+        <span class="jk-avatar jk-avatar--lg" role="img" aria-label="Jazz">SJ</span>
+        <h2>Welcome back, Jazz</h2><p class="jk-muted">LoginBiometric</p>
+        <button type="button" class="jk-biometric" aria-label="Sign in with fingerprint or face"><span aria-hidden="true">◎</span></button>
+        <button type="button" class="jk-button jk-button--ghost">Use password instead</button>
+      </div></div>
+      <div class="jk-login-centre"><div class="jk-login-glass">
+        <div class="jk-login-brand">Jazz</div><h2>Magic link</h2>
+        <p class="jk-muted">LoginMagicLink · no password needed</p>
+        <div class="jk-field"><label for="v-magic">Email address</label>
+          <input class="jk-input" id="v-magic" type="email" placeholder="name@example.com"></div>
+        <button type="button" class="jk-button jk-button--primary jk-button--block">Email me a sign-in link</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="variants-themes" aria-labelledby="variants-themes-h">
+    <h2 id="variants-themes-h">Theme picker variants (5 + gallery)</h2>
+    <p>Grid gallery (ThemePicker above), List, Dock, Floating, PreviewCard, SwitcherBar.
+      Click a dot — the whole page theme changes.</p>
+    <div class="jk-theme-bar" role="group" aria-label="Theme switcher demo">
+      <button type="button" class="jk-button jk-button--sm" id="v-theme-prev" aria-label="Previous theme">‹</button>
+      <span class="jk-theme-swatch" id="v-theme-swatch" style="background:#f59e0b" aria-hidden="true"></span>
+      <strong id="v-theme-name" aria-live="polite">Amber</strong>
+      <button type="button" class="jk-button jk-button--sm" id="v-theme-next" aria-label="Next theme">›</button>
+    </div>
+    <div class="demo-grid" id="v-theme-previews"></div>
+    <nav class="jk-theme-dock" id="v-theme-dock" aria-label="Theme dock demo"></nav>
+  </section>
+
+  <section class="demo-section" id="variants-dashboard" aria-labelledby="variants-dashboard-h">
+    <h2 id="variants-dashboard-h">Dashboard widgets (9)</h2>
+    <p>StatCard, KpiCard, ChartWidget, ActivityWidget, TableWidget, MapWidget,
+      CalendarWidget, ProgressWidget, QuickActions — dummy data.</p>
+    <div class="demo-grid">
+      <div class="jk-hover-lift"><div class="jk-card jk-stat-card">
+        <div class="jk-row jk-row--between"><span class="jk-muted">Revenue</span>
+        <span class="jk-badge jk-badge--success">▲ +12.4%</span></div>
+        <div class="jk-stat-card__value">AED 48,290</div>
+        <div class="jk-spark" aria-hidden="true"><span style="height:40%"></span><span style="height:60%"></span><span style="height:50%"></span><span style="height:80%"></span><span style="height:70%"></span><span style="height:100%"></span></div>
+      </div></div>
+      <div class="jk-card jk-kpi-card"><span class="jk-muted">Monthly goal</span>
+        <div class="jk-stat-card__value">72%</div>
+        <div class="jk-progress" role="progressbar" aria-label="Monthly goal" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span style="width:72%"></span></div>
+        <p class="jk-muted">AED 36k of AED 50k</p></div>
+      <div class="jk-card jk-widget"><h3 class="jk-card__title">Quick actions</h3>
+        <div class="jk-quick-actions">
+          <button type="button" class="jk-quick-action">New project</button>
+          <button type="button" class="jk-quick-action">Invite team</button>
+          <button type="button" class="jk-quick-action">Report</button>
+          <button type="button" class="jk-quick-action">Settings</button>
+        </div></div>
+      <div class="jk-card jk-widget"><h3 class="jk-card__title">Recent activity</h3>
+        <ul class="jk-list">
+          <li class="jk-list__item"><span class="jk-list__main"><span class="jk-list__title">New order #1042</span><span class="jk-list__sub">AED 149 · Dubai · 2m</span></span></li>
+          <li class="jk-list__item"><span class="jk-list__main"><span class="jk-list__title">Theme changed to Sapphire</span><span class="jk-list__sub">18m</span></span></li>
+          <li class="jk-list__item"><span class="jk-list__main"><span class="jk-list__title">Weekly report ready</span><span class="jk-list__sub">1h</span></span></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="variants-header" aria-labelledby="variants-header-h">
+    <h2 id="variants-header-h">Header variants (5)</h2>
+    <p>Simple, Glass, Centered, WithSearch, Announcement.</p>
+    <div class="jk-header-announce" role="note">New: 44 themes + /jazz-glass skill</div>
+    <header class="jk-header jk-header--glass" aria-label="Header demo">
+      <span class="jk-header__brand">Jazz</span>
+      <span class="jk-row"><a href="#variants" aria-current="page">Home</a><a href="#variants">Projects</a><a href="#variants">Themes</a><a href="#variants">Docs</a></span>
+      <button type="button" class="jk-button jk-button--sm jk-button--primary">Get started</button>
+    </header>
+    <header class="jk-header jk-header--centered" aria-label="Centered header demo">
+      <span class="jk-row"><a href="#variants">Home</a><a href="#variants">Projects</a></span>
+      <span class="jk-header__brand">Jazz</span>
+      <span class="jk-row"><a href="#variants">Themes</a><a href="#variants">Docs</a></span>
+    </header>
+  </section>
+
+  <section class="demo-section" id="variants-navbar" aria-labelledby="variants-navbar-h">
+    <h2 id="variants-navbar-h">Navbar variants (5)</h2>
+    <p>Pill, Glass, MegaMenu, MobileDrawer, BottomNav.</p>
+    <nav class="jk-navbar jk-navbar--pill" aria-label="Pill navbar demo">
+      <span class="jk-header__brand">Jazz</span>
+      <span class="jk-row"><a href="#variants" aria-current="page">Home</a><a href="#variants">Projects</a><a href="#variants">Docs</a></span>
+      <button type="button" class="jk-button jk-button--sm jk-button--primary">Get started</button>
+    </nav>
+    <nav class="jk-navbar jk-navbar--glass jk-navbar--drawer" aria-label="Mobile drawer navbar demo">
+      <span class="jk-header__brand">Jazz</span>
+      <span class="jk-navbar__desktop"><span class="jk-row"><a href="#variants">Home</a><a href="#variants">Projects</a></span></span>
+      <button type="button" class="jk-button jk-button--sm jk-navbar__burger" id="v-burger" aria-expanded="false" aria-label="Open menu">☰</button>
+      <div class="jk-navbar__drawer" id="v-drawer" hidden>
+        <a href="#variants" aria-current="page">Home</a><a href="#variants">Projects</a><a href="#variants">Themes</a><a href="#variants">Docs</a>
+      </div>
+    </nav>
+    <nav class="jk-bottom-nav" aria-label="Bottom navigation demo">
+      <a href="#variants" aria-current="page"><span aria-hidden="true">◆</span><span>Home</span></a>
+      <a href="#variants"><span aria-hidden="true">⌕</span><span>Search</span></a>
+      <a href="#variants"><span aria-hidden="true">◐</span><span>Themes</span></a>
+      <a href="#variants"><span aria-hidden="true">◎</span><span>Profile</span></a>
+    </nav>
+  </section>
+
+  <section class="demo-section" id="variants-sidebar" aria-labelledby="variants-sidebar-h">
+    <h2 id="variants-sidebar-h">Sidebar variants (5)</h2>
+    <p>Collapsed, Floating, Glass, Tree, Profile.</p>
+    <div class="demo-grid">
+      <aside class="jk-sidebar-v jk-sidebar-v--collapsed" aria-label="Collapsed sidebar demo">
+        <span class="jk-header__brand">J</span>
+        <a class="jk-sidebar-v__link" href="#variants" aria-current="page" aria-label="Dashboard" title="Dashboard"><span aria-hidden="true">◆</span></a>
+        <a class="jk-sidebar-v__link" href="#variants" aria-label="Projects" title="Projects"><span aria-hidden="true">▦</span></a>
+        <a class="jk-sidebar-v__link" href="#variants" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></a>
+      </aside>
+      <aside class="jk-sidebar-v jk-sidebar-v--glass" aria-label="Glass sidebar demo">
+        <span class="jk-header__brand">Jazz</span>
+        <a class="jk-sidebar-v__link" href="#variants" aria-current="page"><span aria-hidden="true">◆</span><span>Dashboard</span></a>
+        <a class="jk-sidebar-v__link" href="#variants"><span aria-hidden="true">▦</span><span>Projects</span></a>
+        <a class="jk-sidebar-v__link" href="#variants"><span aria-hidden="true">◐</span><span>Themes</span></a>
+        <div class="jk-sidebar-v__profile"><span class="jk-avatar" role="img" aria-label="Saurabh Jaju">SJ</span>
+          <span><strong>Saurabh Jaju</strong><span class="jk-muted">Senior Software Engineer</span></span></div>
+      </aside>
+      <aside class="jk-sidebar-v jk-sidebar-v--floating" aria-label="Tree sidebar demo">
+        <span class="jk-header__brand">Docs</span>
+        <a class="jk-sidebar-v__link" href="#variants"><span aria-hidden="true">▾</span><span>Getting started</span></a>
+        <a class="jk-sidebar-v__link" href="#variants" style="margin-inline-start:24px"><span>Install</span></a>
+        <a class="jk-sidebar-v__link" href="#variants" style="margin-inline-start:24px"><span>Themes</span></a>
+        <a class="jk-sidebar-v__link" href="#variants"><span aria-hidden="true">▸</span><span>Components</span></a>
+        <a class="jk-sidebar-v__link" href="#variants"><span aria-hidden="true">◆</span><span>AI skill /jazz-glass</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="demo-section" id="variants-breadcrumbs" aria-labelledby="variants-breadcrumbs-h">
+    <h2 id="variants-breadcrumbs-h">Breadcrumb variants (5 + classic)</h2>
+    <p>Pill, Glass, Dropdown, Steps, Back.</p>
+    <nav class="jk-breadcrumb-v jk-breadcrumb-v--pill" aria-label="Pill breadcrumb demo">
+      <ol class="jk-crumb-trail"><li><a href="#variants">Home</a></li>
+      <li><span class="jk-crumb-sep" aria-hidden="true">›</span><a href="#variants">Components</a></li>
+      <li><span class="jk-crumb-sep" aria-hidden="true">›</span><span aria-current="page">Login variants</span></li></ol>
+    </nav>
+    <nav class="jk-breadcrumb-v jk-breadcrumb-v--glass" aria-label="Glass breadcrumb demo">
+      <ol class="jk-crumb-trail"><li><a href="#variants">Home</a></li>
+      <li><span class="jk-crumb-sep" aria-hidden="true">/</span><a href="#variants">Dashboard</a></li>
+      <li><span class="jk-crumb-sep" aria-hidden="true">/</span><span aria-current="page">Widgets</span></li></ol>
+    </nav>
+    <nav class="jk-breadcrumb-v jk-breadcrumb-v--steps" aria-label="Progress demo">
+      <ol class="jk-crumb-steps">
+        <li data-state="done"><span class="jk-crumb-steps__dot" aria-hidden="true">✓</span><span>Cart</span></li>
+        <li data-state="current" aria-current="step"><span class="jk-crumb-steps__dot" aria-hidden="true">2</span><span>Details</span></li>
+        <li data-state="todo"><span class="jk-crumb-steps__dot" aria-hidden="true">3</span><span>Payment</span></li>
+        <li data-state="todo"><span class="jk-crumb-steps__dot" aria-hidden="true">4</span><span>Done</span></li>
+      </ol>
+    </nav>
+    <nav class="jk-breadcrumb-v jk-breadcrumb-v--back" aria-label="Back breadcrumb demo">
+      <a href="#variants"><span aria-hidden="true">‹</span> Back</a>
+      <span class="jk-crumb-sep" aria-hidden="true">/</span>
+      <span aria-current="page">Login variants</span>
+    </nav>
+  </section>
+
+  <section class="demo-section" id="variants-footer" aria-labelledby="variants-footer-h">
+    <h2 id="variants-footer-h">Footer variants (5)</h2>
+    <p>Simple, Columns, Glass, Newsletter, Minimal.</p>
+    <div class="jk-footer-glass">
+      <footer class="jk-footer-v jk-footer-v--columns">
+        <div><div class="jk-header__brand">Jazz</div>
+          <p class="jk-muted">Liquid-glass design system for every website.</p></div>
+        <nav aria-label="Product"><h3>Product</h3><a href="#variants">Components</a><a href="#variants">Themes</a><a href="#variants">Templates</a></nav>
+        <nav aria-label="Resources"><h3>Resources</h3><a href="#variants">Docs</a><a href="#variants">Icons</a><a href="#variants">i18n</a></nav>
+        <nav aria-label="Company"><h3>Company</h3><a href="#variants">About</a><a href="#variants">GitHub</a><a href="#variants">Contact</a></nav>
+        <p class="jk-footer-v__note jk-muted">© 2026 Saurabh Jaju · MIT · dummy data</p>
+      </footer>
+    </div>
+    <footer class="jk-footer-v jk-footer-v--minimal">
+      <span class="jk-header__brand">Jazz</span>
+      <span class="jk-muted">© 2026 Saurabh Jaju · MIT</span>
+    </footer>
+  </section>
+
+  <section class="demo-section" id="templates" aria-labelledby="templates-h">
+    <h2 id="templates-h">Templates preview</h2>
+    <p>Ready-made page templates live in <code>../templates/</code>. Open the folder to preview
+      each one — they all share this theme, gem and icon system.</p>
+    <div class="demo-grid">
+      <article class="jk-card jk-card--hover">
+        <div class="demo-template-mock" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3 class="jk-card__title">Landing</h3>
+        <p class="jk-muted">Hero over wallpaper, feature cards, pricing, footer.</p>
+        <a class="jk-button jk-button--sm" href="../templates/landing.html">Preview templates <span data-jazz-icon="external" data-size="15"></span></a>
+      </article>
+      <article class="jk-card jk-card--hover">
+        <div class="demo-template-mock" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3 class="jk-card__title">Dashboard</h3>
+        <p class="jk-muted">Sidebar, stats, charts, table and dock navigation.</p>
+        <a class="jk-button jk-button--sm" href="../templates/dashboard.html">Preview templates <span data-jazz-icon="external" data-size="15"></span></a>
+      </article>
+      <article class="jk-card jk-card--hover">
+        <div class="demo-template-mock" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3 class="jk-card__title">Portfolio</h3>
+        <p class="jk-muted">Name-first hero, project grid, timeline, contact card.</p>
+        <a class="jk-button jk-button--sm" href="../templates/portfolio.html">Preview templates <span data-jazz-icon="external" data-size="15"></span></a>
+      </article>
+      <article class="jk-card jk-card--hover">
+        <div class="demo-template-mock" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3 class="jk-card__title">Auth &amp; forms</h3>
+        <p class="jk-muted">Sign-in, multi-step signup with stepper, validation states.</p>
+        <a class="jk-button jk-button--sm" href="../templates/login.html">Preview templates <span data-jazz-icon="external" data-size="15"></span></a>
+      </article>
+    </div>
+  </section>
+
+  <nav class="jk-dock" aria-label="Quick links">
+    <a href="#top"><span data-jazz-icon="home" data-size="18"></span>Home</a>
+    <a href="#components"><span data-jazz-icon="layout" data-size="18"></span>Components</a>
+    <a href="#icons"><span data-jazz-icon="grid" data-size="18"></span>Icons</a>
+    <a href="#templates"><span data-jazz-icon="layers" data-size="18"></span>Templates</a>
+  </nav>
+
+  <footer class="demo-footer">
+    Jazz UI Kit demo · Icons &amp; wallpapers: original, MIT · No CDN, no external fonts, no tracking.
+  </footer>
+</div>
+
+<!-- Modal + toast -->
+<div class="jk-modal-backdrop" id="modal-backdrop" hidden>
+  <div class="jk-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 class="jk-modal__title" id="modal-title">Modal on the Reading tier</h2>
+    <p class="jk-muted">Decisions get the most opaque glass. Press Escape or use the buttons below.
+      The destructive action stays separated from the primary one.</p>
+    <div class="jk-modal__actions">
+      <button type="button" class="jk-button jk-button--danger" id="modal-delete" style="margin-inline-end:auto">
+        <span data-jazz-icon="trash" data-size="17"></span>Delete</button>
+      <button type="button" class="jk-button" id="modal-cancel">Cancel</button>
+      <button type="button" class="jk-button jk-button--primary" id="modal-ok">Got it</button>
+    </div>
+  </div>
+</div>
+<div class="jk-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="../icons/icons.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  /* Icons: fill every [data-jazz-icon] slot */
+  if (window.JazzIcons) JazzIcons.mount();
+
+  /* Toast */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+  }
+
+  /* Theme switch: Dark / Day / System (selected = filled + bold + aria-pressed) */
+  var themeBtns = document.querySelectorAll("[data-theme-value]");
+  function setTheme(value, announce) {
+    root.dataset.theme = value;
+    themeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.themeValue === value));
+    });
+    try { localStorage.setItem("jazz-demo-theme", value); } catch (e) {}
+    if (announce) showToast("Theme: " + value.charAt(0).toUpperCase() + value.slice(1));
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(b.dataset.themeValue, true); });
+  });
+  setTheme(root.dataset.theme || "dark", false);
+
+  /* Gem picker (legacy data-gem, 14 gems). Picking a gem clears the
+     44-theme preset so the gem actually shows. */
+  var gems = [
+    ["amber", "#f59e0b"], ["ruby", "#e11d48"], ["emerald", "#10b981"],
+    ["sapphire", "#2563eb"], ["amethyst", "#9333ea"], ["topaz", "#f97316"],
+    ["aquamarine", "#14b8a6"], ["rose", "#f472b6"], ["onyx", "#26221f"],
+    ["pearl", "#e7d8b7"], ["rubellite", "#c2185b"], ["peridot", "#a3c614"],
+    ["tourmaline", "#0f766e"], ["diamond", "#dbeafe"]
+  ];
+  var gemPicker = document.getElementById("gem-picker");
+  gems.forEach(function (pair) {
+    var name = pair[0], color = pair[1];
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "demo-gem";
+    btn.dataset.gemValue = name;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="demo-dot" style="background:' + color + '"></span>' +
+      name.charAt(0).toUpperCase() + name.slice(1) +
+      '<span class="demo-check">' + (window.JazzIcons ? JazzIcons.render("check", { size: 15 }) : "") + "</span>";
+    btn.addEventListener("click", function () {
+      delete root.dataset.jkTheme;
+      root.dataset.gem = name;
+      gemPicker.querySelectorAll(".demo-gem").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      document.querySelectorAll(".jk-theme-card").forEach(function (b) {
+        b.setAttribute("aria-pressed", "false");
+      });
+      try { localStorage.setItem("jazz-ui-theme-preset", name); } catch (e) {}
+      showToast("Gem accent: " + name + " (one accent per site)");
+    });
+    gemPicker.appendChild(btn);
+  });
+
+  /* Wallpaper switcher */
+  var hero = document.querySelector(".demo-hero");
+  function setWallpaper(file) {
+    hero.style.backgroundImage = 'url("../assets/wallpapers/' + file + '")';
+    document.querySelectorAll(".demo-wall").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.wall === file));
+    });
+  }
+  document.querySelectorAll(".demo-wall").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setWallpaper(btn.dataset.wall);
+      showToast("Wallpaper: " + btn.dataset.wallName);
+    });
+  });
+
+  /* Theme gallery: all 44 themes, live switching + persistence.
+     [id, name, category, accent, description, wallpaper?] */
+  var THEMES = [
+    ["amber","Amber","gem","#f59e0b","Warm gold, the kit default.","warm-classical.webp"],
+    ["ruby","Ruby","gem","#e11d48","Deep red jewel."],
+    ["emerald","Emerald","gem","#10b981","Green jewel, finance and growth."],
+    ["sapphire","Sapphire","gem","#2563eb","Trust blue, enterprise.","dubai-night.webp"],
+    ["amethyst","Amethyst","gem","#9333ea","Violet jewel, creative AI."],
+    ["topaz","Topaz","gem","#f97316","Orange jewel, energy."],
+    ["aquamarine","Aquamarine","gem","#14b8a6","Teal water jewel."],
+    ["rose","Rose Quartz","gem","#f472b6","Soft pink quartz."],
+    ["onyx","Onyx","gem","#e5e7eb","Monochrome black jewel."],
+    ["pearl","Pearl","gem","#e7c98a","Ivory champagne."],
+    ["rubellite","Rubellite","gem","#c2185b","Hot pink tourmaline."],
+    ["peridot","Peridot","gem","#a3c614","Lime-green jewel, fresh."],
+    ["tourmaline","Tourmaline","gem","#0f766e","Teal-pink watermelon jewel."],
+    ["diamond","Diamond","gem","#dbeafe","Ice-white sparkle."],
+    ["neumorphic","Neumorphic","material","#4f5bd5","Soft extruded, dual shadow."],
+    ["skeuomorphic","Skeuomorphic","material","#8a5f1a","Leather, brass and bevel."],
+    ["material-dark","Dark Material","material","#f5f5f4","Near-black opaque material."],
+    ["soft","Soft","material","#f9a8d4","Pillow-soft pastel glass."],
+    ["frosted","Frosted","material","#0369a1","Milky frosted glass, high blur."],
+    ["chrome","Chrome","material","#cbd5e1","Polished metal edge."],
+    ["acrylic","Acrylic","material","#2563eb","Blur plus grain feel."],
+    ["clay","Clay","material","#c2410c","Matte claymorphism."],
+    ["glossy","Glossy","material","#0e7490","Wet-look gloss."],
+    ["iridescent","Iridescent","material","#9333ea","Oil-slick rainbow sheen."],
+    ["liquid-glass","Liquid Glass","scene","#f59e0b","Transparent shell over rich art.","classical-painting.webp"],
+    ["classical-painting","Classical Painting","scene","#b45309","Golden oil-painting valley.","classical-painting.webp"],
+    ["dubai-night","Dubai Night","scene","#0369a1","Skyline glow, cyan waves.","dubai-night.webp"],
+    ["marble","Marble","scene","#7c3aed","Molten marble swirls.","marble-glass.webp"],
+    ["sunset","Sunset","scene","#e11d48","Coral dusk over violet."],
+    ["ocean","Ocean","scene","#0f766e","Deep sea teal to blue."],
+    ["forest","Forest","scene","#15803d","Canopy greens, calm."],
+    ["rose-gold","Rose Gold","scene","#e8a2a2","Blush metal, premium."],
+    ["midnight","Midnight","scene","#4f46e5","Indigo night."],
+    ["arctic","Arctic","scene","#0369a1","Ice light, pale blue."],
+    ["desert","Desert","scene","#b45309","Dune gold, terracotta."],
+    ["neon-cyber","Neon Cyber","scene","#22ffcc","Optional neon, sparingly."],
+    ["pastel","Pastel","scene","#db2777","Candy pastel, friendly."],
+    ["mono","Mono","scene","#111827","Neutral, zero colour."],
+    ["royal","Royal","scene","#facc15","Purple and gold."],
+    ["coffee","Coffee","scene","#7c4a1e","Espresso browns."],
+    ["mint","Mint","scene","#047857","Fresh mint light."],
+    ["lavender","Lavender","scene","#7c3aed","Soft violet fields."],
+    ["coral","Coral","scene","#e11d48","Warm coral reef light."],
+    ["indigo","Indigo","scene","#4f46e5","Deep indigo, SaaS."]
+  ];
+  var gallery = document.getElementById("theme-gallery");
+  var themeSearch = document.getElementById("theme-search");
+  var themeEmpty = document.getElementById("theme-empty");
+  var themeCat = "all";
+  function currentTheme() { return root.dataset.jkTheme || root.dataset.gem || "liquid-glass"; }
+  function renderThemes() {
+    var q = themeSearch.value.trim().toLowerCase();
+    gallery.innerHTML = "";
+    var shown = 0;
+    ["gem", "material", "scene"].forEach(function (cat) {
+      var items = THEMES.filter(function (t) {
+        return t[2] === cat && (themeCat === "all" || themeCat === cat) &&
+          (!q || t[1].toLowerCase().indexOf(q) > -1 || t[0].indexOf(q) > -1 ||
+           t[4].toLowerCase().indexOf(q) > -1);
+      });
+      if (!items.length) return;
+      shown += items.length;
+      var group = document.createElement("div");
+      group.className = "jk-theme-gallery__group";
+      var h = document.createElement("h3");
+      h.textContent = cat === "gem" ? "Gem (14)" : cat === "material" ? "Material (10)" : "Scene (20)";
+      group.appendChild(h);
+      var gridEl = document.createElement("div");
+      gridEl.className = "jk-theme-gallery__grid";
+      items.forEach(function (t) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "jk-theme-card";
+        btn.dataset.themeId = t[0];
+        btn.setAttribute("aria-pressed", String(currentTheme() === t[0]));
+        btn.style.setProperty("--jk-theme-accent", t[3]);
+        btn.style.setProperty("--jk-theme-a", t[3]);
+        btn.innerHTML =
+          '<span class="jk-theme-card__scene" aria-hidden="true">' +
+          '<span class="jk-theme-card__glass"></span></span>' +
+          '<span class="jk-theme-card__meta">' +
+          '<span class="jk-theme-card__dot" aria-hidden="true"></span>' +
+          "<span>" + t[1] + "</span>" +
+          '<span class="jk-theme-card__check" aria-hidden="true">✓</span></span>' +
+          '<span class="jk-theme-card__desc">' + t[4] + "</span>";
+        btn.addEventListener("click", function () {
+          delete root.dataset.gem;
+          root.dataset.jkTheme = t[0];
+          gemPicker.querySelectorAll(".demo-gem").forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+          });
+          gallery.querySelectorAll(".jk-theme-card").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          if (t[5]) setWallpaper(t[5]);
+          try { localStorage.setItem("jazz-ui-theme-preset", t[0]); } catch (e) {}
+          showToast("Theme: " + t[1]);
+        });
+        gridEl.appendChild(btn);
+      });
+      group.appendChild(gridEl);
+      gallery.appendChild(group);
+    });
+    themeEmpty.hidden = shown > 0;
+  }
+  themeSearch.addEventListener("input", renderThemes);
+  document.querySelectorAll("#theme-cats .jk-pill").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      themeCat = btn.dataset.cat;
+      document.querySelectorAll("#theme-cats .jk-pill").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderThemes();
+    });
+  });
+  document.getElementById("theme-clear").addEventListener("click", function () {
+    themeSearch.value = ""; themeCat = "all";
+    document.querySelectorAll("#theme-cats .jk-pill").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.cat === "all"));
+    });
+    renderThemes();
+  });
+  renderThemes();
+
+  /* Icon catalogue with live search */
+  var grid = document.getElementById("icon-grid");
+  var count = document.getElementById("icon-count");
+  var empty = document.getElementById("icon-empty");
+  var search = document.getElementById("icon-search");
+  var iconSize = 20;
+
+  function renderIcons() {
+    if (!window.JazzIcons) {
+      count.textContent = "Icon data failed to load — check ../icons/icons.js exists.";
+      return;
+    }
+    var results = JazzIcons.search(search.value);
+    grid.innerHTML = "";
+    results.forEach(function (icon) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "demo-icon";
+      btn.title = icon.name + " — tags: " + icon.tags.join(", ") + ". Click to copy name.";
+      btn.setAttribute("aria-label", "Copy icon name " + icon.name);
+      btn.innerHTML = JazzIcons.render(icon.name, { size: iconSize }) +
+        "<code>" + icon.name + "</code>";
+      btn.addEventListener("click", function () {
+        var done = function () { showToast('Copied "' + icon.name + '" — JazzIcons.render("' + icon.name + '")'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(icon.name).then(done, done);
+        } else { done(); }
+      });
+      grid.appendChild(btn);
+    });
+    count.textContent = "Showing " + results.length + " of " +
+      JazzIcons.icons.length + " icons" +
+      (search.value.trim() ? ' for "' + search.value.trim() + '"' : "") +
+      ". Click an icon to copy its name.";
+    empty.hidden = results.length !== 0;
+    grid.hidden = results.length === 0;
+  }
+  search.addEventListener("input", renderIcons);
+  document.getElementById("icon-clear").addEventListener("click", function () {
+    search.value = ""; renderIcons(); search.focus();
+  });
+  document.querySelectorAll("#icon-size button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      iconSize = Number(btn.dataset.size);
+      document.querySelectorAll("#icon-size button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderIcons();
+    });
+  });
+  renderIcons();
+
+  /* Form validation: error explains the fix */
+  var form = document.getElementById("demo-form");
+  var email = document.getElementById("demo-email");
+  var emailError = document.getElementById("email-error");
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var value = email.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    if (!ok) {
+      email.setAttribute("aria-invalid", "true");
+      emailError.textContent = value
+        ? "That email looks incomplete — it needs an @ and a domain, like you@example.com."
+        : "Enter your email address so we know where to send the link.";
+      emailError.hidden = false;
+      email.focus();
+      return;
+    }
+    email.removeAttribute("aria-invalid");
+    emailError.hidden = true;
+    showToast("Link sent to " + value + " (demo only — nothing was sent).");
+  });
+  email.addEventListener("input", function () {
+    if (!emailError.hidden) { emailError.hidden = true; email.removeAttribute("aria-invalid"); }
+  });
+
+  /* Switch state text (not colour alone) */
+  var sw = document.getElementById("demo-switch");
+  var swState = document.getElementById("switch-state");
+  sw.addEventListener("change", function () {
+    swState.textContent = sw.checked ? "(on)" : "(off)";
+    showToast("Glass blur effects " + (sw.checked ? "on" : "off") + " (demo).");
+  });
+
+  /* Modal */
+  var backdrop = document.getElementById("modal-backdrop");
+  var lastFocus = null;
+  function openModal() {
+    lastFocus = document.activeElement;
+    backdrop.hidden = false;
+    document.getElementById("modal-ok").focus();
+  }
+  function closeModal(msg) {
+    backdrop.hidden = true;
+    if (lastFocus) lastFocus.focus();
+    if (msg) showToast(msg);
+  }
+  document.getElementById("open-modal").addEventListener("click", openModal);
+  document.getElementById("modal-cancel").addEventListener("click", function () { closeModal("Cancelled — nothing changed."); });
+  document.getElementById("modal-ok").addEventListener("click", function () { closeModal("Got it."); });
+  document.getElementById("modal-delete").addEventListener("click", function () { closeModal("Delete is a demo — nothing was deleted."); });
+  backdrop.addEventListener("click", function (ev) { if (ev.target === backdrop) closeModal(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !backdrop.hidden) closeModal();
+  });
+
+  document.getElementById("show-toast").addEventListener("click", function () {
+    showToast("Toast on the Reading tier — readable over any wallpaper.");
+  });
+  document.getElementById("empty-cta").addEventListener("click", function () {
+    showToast("Create project is a demo action.");
+  });
+  /* ===== Forms extra ===== */
+  var pw = document.getElementById("demo-password");
+  var pwToggle = document.getElementById("pw-toggle");
+  if (pw && pwToggle) {
+    var syncPw = function () {
+      var v = pw.value, score = 0;
+      if (v.length >= 8) score++; if (/\d/.test(v)) score++;
+      if (/[A-Z]/.test(v)) score++; if (/[^A-Za-z0-9]/.test(v)) score++;
+      var labels = ["weak — use 8+ characters with a number", "weak — add a number or capital",
+        "fair — add a capital or symbol", "good — add a symbol to make it strong", "strong"];
+      document.getElementById("pw-meter").style.width = (score * 25) + "%";
+      document.getElementById("pw-strength").textContent = "Strength: " + labels[score] + ".";
+    };
+    pw.addEventListener("input", syncPw); syncPw();
+    pwToggle.addEventListener("click", function () {
+      var show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      pwToggle.setAttribute("aria-pressed", String(show));
+      pwToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      if (window.JazzIcons) pwToggle.innerHTML = JazzIcons.render(show ? "eye-off" : "eye", { size: 20 });
+    });
+  }
+  var otp = document.getElementById("demo-otp");
+  if (otp) {
+    var otpInputs = Array.prototype.slice.call(otp.querySelectorAll("input"));
+    var otpStatus = document.getElementById("otp-status");
+    var syncOtp = function () {
+      var n = otpInputs.filter(function (i) { return i.value; }).length;
+      otpStatus.textContent = n === 6 ? "Code complete — ready to verify (demo)."
+        : n + " of 6 digits entered.";
+    };
+    otpInputs.forEach(function (input, idx) {
+      input.addEventListener("input", function () {
+        input.value = input.value.replace(/\D/g, "").slice(-1);
+        if (input.value && idx < 5) otpInputs[idx + 1].focus();
+        syncOtp();
+      });
+      input.addEventListener("keydown", function (ev) {
+        if (ev.key === "Backspace" && !input.value && idx > 0) otpInputs[idx - 1].focus();
+      });
+      input.addEventListener("paste", function (ev) {
+        ev.preventDefault();
+        var text = ((ev.clipboardData || {}).getData ? ev.clipboardData.getData("text") : "").replace(/\D/g, "");
+        text.split("").slice(0, 6).forEach(function (ch, i) { otpInputs[i].value = ch; });
+        otpInputs[Math.min(text.length, 5)].focus(); syncOtp();
+      });
+    });
+  }
+  var ms = document.getElementById("demo-multiselect");
+  if (ms) ms.addEventListener("change", function () {
+    var picked = Array.prototype.slice.call(ms.querySelectorAll("input:checked"))
+      .map(function (i) { return i.value; });
+    document.getElementById("ms-summary").textContent = picked.length
+      ? picked.length + " selected: " + picked.join(", ") : "None selected — pick at least one skill.";
+  });
+  var tagBox = document.getElementById("demo-tags");
+  var tagInput = document.getElementById("demo-tag-input");
+  if (tagBox && tagInput) {
+    var addTag = function (label) {
+      label = label.trim(); if (!label) return;
+      var chip = document.createElement("span"); chip.className = "jk-tag";
+      chip.innerHTML = "<span></span>";
+      chip.firstChild.textContent = label;
+      var rm = document.createElement("button"); rm.type = "button";
+      rm.setAttribute("aria-label", "Remove tag " + label);
+      rm.innerHTML = window.JazzIcons ? JazzIcons.render("close", { size: 14 }) : "×";
+      rm.addEventListener("click", function () { chip.remove(); tagInput.focus(); });
+      chip.appendChild(rm); tagBox.insertBefore(chip, tagInput);
+    };
+    ["Java", "MCP", "Dubai"].forEach(addTag);
+    tagInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === ",") { ev.preventDefault(); addTag(tagInput.value); tagInput.value = ""; }
+    });
+  }
+  var color = document.getElementById("demo-color"), colorHex = document.getElementById("demo-color-hex");
+  if (color && colorHex) {
+    color.addEventListener("input", function () { colorHex.value = color.value; });
+    colorHex.addEventListener("change", function () {
+      if (/^#[0-9a-f]{6}$/i.test(colorHex.value.trim())) color.value = colorHex.value.trim();
+      else { colorHex.value = color.value; showToast("Use a hex colour like #f59e0b."); }
+    });
+    document.querySelectorAll("#demo-swatches button").forEach(function (b) {
+      b.addEventListener("click", function () { color.value = b.dataset.color; colorHex.value = b.dataset.color; });
+    });
+  }
+  var rMin = document.getElementById("range-min"), rMax = document.getElementById("range-max");
+  if (rMin && rMax) {
+    var syncRange = function (moved) {
+      if (Number(rMin.value) > Number(rMax.value)) {
+        if (moved === rMin) rMax.value = rMin.value; else rMin.value = rMax.value;
+      }
+      document.getElementById("range-min-out").textContent = "AED " + rMin.value;
+      document.getElementById("range-max-out").textContent = "AED " + rMax.value;
+      document.getElementById("range-status").textContent =
+        "Showing items from AED " + rMin.value + " to AED " + rMax.value + ".";
+    };
+    rMin.addEventListener("input", function () { syncRange(rMin); });
+    rMax.addEventListener("input", function () { syncRange(rMax); });
+  }
+  var qty = document.getElementById("demo-quantity");
+  if (qty) {
+    var stepQty = function (d) {
+      qty.value = Math.min(99, Math.max(1, (Number(qty.value) || 1) + d));
+    };
+    document.getElementById("qty-minus").addEventListener("click", function () { stepQty(-1); });
+    document.getElementById("qty-plus").addEventListener("click", function () { stepQty(1); });
+  }
+
+  /* ===== Data extra: full DataGrid demo (dummy data) ===== */
+  var gridBody = document.getElementById("grid-body");
+  if (gridBody) {
+    var GRID_COLS = [
+      { key: "project", header: "Project", filter: "text" },
+      { key: "owner", header: "Owner", filter: "select" },
+      { key: "status", header: "Status", filter: "select" },
+      { key: "score", header: "Score", numeric: true },
+      { key: "updated", header: "Updated" }
+    ];
+    var GRID_ROWS = [
+      ["VaultFind","Jazz","Live",92,"20 Dec"],["Beacon","Jazz","Live",88,"18 Dec"],
+      ["Glass UI Showcase","Jazz","Local only",85,"17 Dec"],["Jazz UI Kit","Jazz","Building",90,"20 Dec"],
+      ["Portfolio","Jazz","Live",89,"20 Dec"],["Payment Chase","Asha","Building",74,"15 Dec"],
+      ["Enterprise MCP Gateway","Jazz","Building",86,"19 Dec"],["LeetCode Solutions","Jazz","Live",95,"15 Dec"],
+      ["Software Mastery","Ravi","Live",91,"18 Dec"],["Jarvis Cofounder","Jazz","Building",70,"18 Dec"],
+      ["CodeWithJazz","Meera","Live",83,"20 Dec"],["AI Lounge Launch","Jazz","Live",80,"20 Dec"]
+    ].map(function (r, i) { return { id: "r" + i, project: r[0], owner: r[1],
+      status: r[2], score: r[3], updated: r[4] }; });
+    var gSort = null, gPage = 1, gHidden = {}, gSel = {};
+    var esc = function (v) { return String(v).replace(/[&<>"']/g, function (c) {
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); };
+    var visibleCols = function () { return GRID_COLS.filter(function (c) { return !gHidden[c.key]; }); };
+    var filteredRows = function () {
+      var q = document.getElementById("grid-search").value.trim().toLowerCase();
+      return GRID_ROWS.filter(function (r) {
+        if (q && !GRID_COLS.some(function (c) {
+          return String(r[c.key]).toLowerCase().indexOf(q) >= 0; })) return false;
+        return GRID_COLS.every(function (c) {
+          var el = document.getElementById("grid-filter-" + c.key);
+          if (!el || !el.value) return true;
+          return c.filter === "select" ? String(r[c.key]) === el.value
+            : String(r[c.key]).toLowerCase().indexOf(el.value.toLowerCase()) >= 0;
+        });
+      }).sort(function (a, b) {
+        if (!gSort) return 0;
+        var va = a[gSort.key], vb = b[gSort.key];
+        var cmp = typeof va === "number" ? va - vb
+          : String(va).localeCompare(String(vb), undefined, { numeric: true });
+        return cmp * gSort.dir;
+      });
+    };
+    var renderGrid = function () {
+      var cols = visibleCols(), rows = filteredRows();
+      var size = Number(document.getElementById("grid-size").value);
+      var pages = Math.max(1, Math.ceil(rows.length / size));
+      gPage = Math.min(gPage, pages);
+      var pageRows = rows.slice((gPage - 1) * size, gPage * size);
+      document.getElementById("grid-head").innerHTML =
+        '<th scope="col"><input class="jk-checkbox" type="checkbox" id="grid-all" aria-label="Select all rows on this page"></th>' +
+        cols.map(function (c) {
+          var active = gSort && gSort.key === c.key;
+          return '<th scope="col"' + (active ? ' aria-sort="' +
+            (gSort.dir === 1 ? "ascending" : "descending") + '"' : "") +
+            '><button type="button" data-grid-sort="' + c.key +
+            '" aria-label="Sort by ' + c.header + '">' + c.header +
+            ' <span aria-hidden="true">' + (active ? (gSort.dir === 1 ? "↑" : "↓") : "↕") +
+            "</span></button></th>";
+        }).join("");
+      document.getElementById("grid-filters").innerHTML = "<th></th>" + cols.map(function (c) {
+        if (c.filter === "select") {
+          var vals = GRID_ROWS.map(function (r) { return r[c.key]; })
+            .filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+          var cur = (document.getElementById("grid-filter-" + c.key) || {}).value || "";
+          return '<th scope="col"><select class="jk-input" id="grid-filter-' + c.key +
+            '" aria-label="Filter by ' + c.header + '"><option value="">All</option>' +
+            vals.map(function (v) { return '<option' + (v === cur ? " selected" : "") +
+              ">" + esc(v) + "</option>"; }).join("") + "</select></th>";
+        }
+        if (c.filter === "text") {
+          var cur2 = (document.getElementById("grid-filter-" + c.key) || {}).value || "";
+          return '<th scope="col"><input class="jk-input" type="search" id="grid-filter-' +
+            c.key + '" aria-label="Filter by ' + c.header + '" value="' + esc(cur2) + '"></th>';
+        }
+        return "<th></th>";
+      }).join("");
+      gridBody.innerHTML = pageRows.length ? pageRows.map(function (r) {
+        return "<tr" + (gSel[r.id] ? ' aria-selected="true"' : "") +
+          '><td><input class="jk-checkbox" type="checkbox" data-grid-sel="' + r.id +
+          '" aria-label="Select row ' + esc(r.project) + '"' +
+          (gSel[r.id] ? " checked" : "") + "></td>" +
+          cols.map(function (c) { return '<td data-label="' + c.header + '"' +
+            (c.numeric ? ' style="text-align:end"' : "") + ">" + esc(r[c.key]) + "</td>"; }).join("") + "</tr>";
+      }).join("") : '<tr><td colspan="' + (cols.length + 1) +
+        '">No rows match your search or filters. <button type="button" class="jk-button jk-button--sm" id="grid-clear">Clear search &amp; filters</button></td></tr>';
+      var nSel = Object.keys(gSel).filter(function (k) { return gSel[k]; }).length;
+      document.getElementById("grid-status").textContent =
+        rows.length + " results · " + nSel + " selected";
+      document.getElementById("grid-range").textContent = rows.length
+        ? ((gPage - 1) * size + 1) + "–" + Math.min(gPage * size, rows.length) +
+          " of " + rows.length : "0 of 0";
+      document.getElementById("grid-page").textContent = "Page " + gPage + " of " + pages;
+      document.getElementById("grid-prev").disabled = gPage <= 1;
+      document.getElementById("grid-next").disabled = gPage >= pages;
+      var all = document.getElementById("grid-all");
+      all.checked = pageRows.length > 0 && pageRows.every(function (r) { return gSel[r.id]; });
+      all.indeterminate = pageRows.some(function (r) { return gSel[r.id]; }) && !all.checked;
+      all.addEventListener("change", function () {
+        pageRows.forEach(function (r) { gSel[r.id] = all.checked; }); renderGrid();
+      });
+      document.querySelectorAll("[data-grid-sort]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var k = btn.dataset.gridSort;
+          gSort = gSort && gSort.key === k
+            ? (gSort.dir === 1 ? { key: k, dir: -1 } : null) : { key: k, dir: 1 };
+          renderGrid();
+        });
+      });
+      GRID_COLS.forEach(function (c) {
+        var el = document.getElementById("grid-filter-" + c.key);
+        if (el) el.addEventListener("input", function () { gPage = 1; renderGrid();
+          var again = document.getElementById("grid-filter-" + c.key);
+          if (again && again.type === "search") { again.focus();
+            again.setSelectionRange(again.value.length, again.value.length); } });
+      });
+      gridBody.querySelectorAll("[data-grid-sel]").forEach(function (box) {
+        box.addEventListener("change", function () {
+          gSel[box.dataset.gridSel] = box.checked; renderGrid(); });
+      });
+      var clear = document.getElementById("grid-clear");
+      if (clear) clear.addEventListener("click", function () {
+        document.getElementById("grid-search").value = "";
+        GRID_COLS.forEach(function (c) { var el =
+          document.getElementById("grid-filter-" + c.key); if (el) el.value = ""; });
+        gPage = 1; renderGrid();
+      });
+    };
+    document.getElementById("grid-columns").innerHTML = GRID_COLS.map(function (c) {
+      return '<label><input class="jk-checkbox" type="checkbox" data-grid-col="' +
+        c.key + '" checked> ' + c.header + "</label>";
+    }).join("");
+    document.querySelectorAll("[data-grid-col]").forEach(function (box) {
+      box.addEventListener("change", function () {
+        if (!box.checked && visibleCols().length <= 1) { box.checked = true; return; }
+        gHidden[box.dataset.gridCol] = !box.checked; renderGrid();
+      });
+    });
+    document.getElementById("grid-search").addEventListener("input", function () {
+      gPage = 1; renderGrid(); });
+    document.getElementById("grid-size").addEventListener("change", function () {
+      gPage = 1; renderGrid(); });
+    document.getElementById("grid-prev").addEventListener("click", function () {
+      gPage--; renderGrid(); });
+    document.getElementById("grid-next").addEventListener("click", function () {
+      gPage++; renderGrid(); });
+    document.getElementById("grid-export").addEventListener("click", function () {
+      var cols = visibleCols();
+      var cell = function (v) { var s = String(v);
+        if (/^[=+\-@]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"'; };
+      var csv = [cols.map(function (c) { return cell(c.header); }).join(",")]
+        .concat(filteredRows().map(function (r) {
+          return cols.map(function (c) { return cell(r[c.key]); }).join(","); }))
+        .join("\r\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8" }));
+      a.download = "projects-dummy.csv"; a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("CSV exported (filtered rows, visible columns).");
+    });
+    renderGrid();
+  }
+  var calGrid = document.getElementById("cal-grid");
+  if (calGrid) {
+    var calDate = new Date(); calDate.setDate(1);
+    var renderCal = function () {
+      var y = calDate.getFullYear(), m = calDate.getMonth();
+      document.getElementById("cal-title").textContent =
+        calDate.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      var first = (new Date(y, m, 1).getDay() + 6) % 7; /* Monday-first */
+      var days = new Date(y, m + 1, 0).getDate();
+      var today = new Date();
+      calGrid.innerHTML = ["Mo","Tu","We","Th","Fr","Sa","Su"]
+        .map(function (d) { return "<span>" + d + "</span>"; }).join("");
+      for (var i = 0; i < first; i++) calGrid.appendChild(document.createElement("span"));
+      for (var d = 1; d <= days; d++) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "jk-calendar__day"; b.textContent = d;
+        b.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-label", d + " " + document.getElementById("cal-title").textContent);
+        if (y === today.getFullYear() && m === today.getMonth() && d === today.getDate())
+          b.classList.add("jk-calendar__day--today");
+        b.addEventListener("click", function () {
+          calGrid.querySelectorAll(".jk-calendar__day").forEach(function (x) {
+            x.setAttribute("aria-pressed", String(x === b)); });
+          document.getElementById("cal-status").textContent =
+            "Selected: " + b.getAttribute("aria-label") + ".";
+        });
+        calGrid.appendChild(b);
+      }
+    };
+    document.getElementById("cal-prev").addEventListener("click", function () {
+      calDate.setMonth(calDate.getMonth() - 1); renderCal(); });
+    document.getElementById("cal-next").addEventListener("click", function () {
+      calDate.setMonth(calDate.getMonth() + 1); renderCal(); });
+    renderCal();
+  }
+  var codeCopy = document.getElementById("code-copy");
+  if (codeCopy) codeCopy.addEventListener("click", function () {
+    var done = function () { showToast("Code copied."); };
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText('JazzIcons.render("qr-code", { size: 20 })').then(done, done);
+    else done();
+  });
+
+  /* ===== Media & social ===== */
+  var chatForm = document.getElementById("chat-form");
+  if (chatForm) chatForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var input = document.getElementById("chat-input");
+    if (!input.value.trim()) return;
+    var msg = document.createElement("div");
+    msg.className = "jk-chat__msg jk-chat__msg--me";
+    msg.textContent = input.value.trim();
+    var meta = document.createElement("span");
+    meta.className = "jk-chat__meta"; meta.textContent = "You · just now";
+    msg.appendChild(meta);
+    var thread = document.getElementById("chat-thread");
+    thread.appendChild(msg); thread.scrollTop = thread.scrollHeight;
+    input.value = ""; input.focus();
+  });
+  var fakePlayer = function (btnId, total, onTick) {
+    var btn = document.getElementById(btnId); if (!btn) return;
+    var playing = false, elapsed = 0, timer = null;
+    btn.addEventListener("click", function () {
+      playing = !playing;
+      btn.setAttribute("aria-pressed", String(playing));
+      if (window.JazzIcons && btnId !== "music-play")
+        btn.innerHTML = JazzIcons.render(playing ? "pause" : "play", { size: 24 });
+      if (btnId === "music-play")
+        btn.innerHTML = (window.JazzIcons ? JazzIcons.render(playing ? "pause-circle" : "play-circle", { size: 20 }) : "") +
+          (playing ? "Pause" : "Play");
+      clearInterval(timer);
+      if (playing) timer = setInterval(function () {
+        elapsed = Math.min(total, elapsed + 1); onTick(elapsed);
+        if (elapsed >= total) { clearInterval(timer); playing = false;
+          btn.setAttribute("aria-pressed", "false"); }
+      }, 1000);
+    });
+  };
+  var fmt = function (s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  fakePlayer("video-play", 90, function (s) {
+    document.getElementById("video-time").textContent = fmt(s) + " / 1:30";
+    document.getElementById("video-fill").style.width = (s / 90 * 100) + "%";
+    document.getElementById("video-progress").setAttribute("aria-valuenow", s);
+  });
+  var wave = document.getElementById("audio-wave");
+  if (wave) [14,26,38,22,34,44,28,18,36,42,24,32,16,28,40,20,30,12]
+    .forEach(function (h) { var i = document.createElement("i"); i.style.height = h + "px"; wave.appendChild(i); });
+  fakePlayer("audio-play", 45, function (s) {
+    document.getElementById("audio-time").textContent = fmt(s);
+    if (wave) Array.prototype.forEach.call(wave.children, function (bar, i) {
+      bar.dataset.played = String(i / wave.children.length <= s / 45); });
+  });
+  fakePlayer("music-play", 222, function () {});
+  var follow = document.getElementById("follow-btn");
+  if (follow) follow.addEventListener("click", function () {
+    var on = follow.getAttribute("aria-pressed") !== "true";
+    follow.setAttribute("aria-pressed", String(on));
+    document.getElementById("follow-label").textContent = on ? "Following ✓" : "Follow";
+    showToast(on ? "Following Saurabh Jaju (demo)." : "Unfollowed (demo).");
+  });
+  var news = document.getElementById("newsletter-form");
+  if (news) news.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = document.getElementById("newsletter-email").value.trim();
+    var ok = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);
+    document.getElementById("newsletter-status").textContent = ok
+      ? "Subscribed " + v + " (demo — nothing was sent)."
+      : "That email looks incomplete — it needs an @ and a domain, like you@example.com.";
+  });
+  var notifRead = document.getElementById("notif-read");
+  if (notifRead) notifRead.addEventListener("click", function () {
+    document.querySelectorAll(".jk-notification-center__unread").forEach(function (d) {
+      d.style.background = "transparent"; d.removeAttribute("aria-label"); });
+    document.getElementById("notif-count").textContent = "All read";
+    showToast("All notifications marked read.");
+  });
+  ["invoice-dl", "checkout-btn"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function () {
+      showToast(id === "invoice-dl" ? "Receipt download is a demo." : "Checkout is a demo — no payment taken.");
+    });
+  });
+  var cd = document.getElementById("demo-countdown");
+  if (cd) {
+    var target = Date.now() + (2 * 24 * 3600 + 7 * 3600 + 42 * 60) * 1000;
+    var tick = function () {
+      var left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      var vals = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24,
+                   m: Math.floor(left / 60) % 60, s: left % 60 };
+      Object.keys(vals).forEach(function (k) {
+        cd.querySelector('[data-cd="' + k + '"]').textContent = vals[k]; });
+    };
+    tick(); setInterval(tick, 1000);
+  }
+  var track = document.getElementById("carousel-track");
+  if (track) {
+    var slides = track.children.length, idx = 0;
+    var dots = document.getElementById("carousel-dots");
+    var go = function (n) {
+      idx = (n + slides) % slides;
+      var rtl = document.documentElement.dir === "rtl";
+      track.style.transform = "translateX(" + ((rtl ? idx : -idx) * 100) + "%)";
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.setAttribute("aria-current", String(i === idx)); });
+      document.getElementById("carousel-status").textContent =
+        "Slide " + (idx + 1) + " of " + slides + ".";
+    };
+    for (var i = 0; i < slides; i++) {
+      var dot = document.createElement("button");
+      dot.type = "button"; dot.textContent = i + 1;
+      dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+      (function (n) { dot.addEventListener("click", function () { go(n); }); })(i);
+      dots.appendChild(dot);
+    }
+    document.getElementById("carousel-prev").addEventListener("click", function () { go(idx - 1); });
+    document.getElementById("carousel-next").addEventListener("click", function () { go(idx + 1); });
+    go(0);
+  }
+  var thumbs = document.getElementById("gallery-thumbs");
+  if (thumbs) thumbs.querySelectorAll("button").forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      thumbs.querySelectorAll("button").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b)); });
+      document.getElementById("gallery-title").textContent = b.dataset.title;
+      document.getElementById("gallery-sub").textContent =
+        "Wallpaper " + (i + 1) + " of 4 — CSS placeholder, no external image.";
+    });
+  });
+  var zoom = 14;
+  document.querySelectorAll("[data-zoom]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      zoom = Math.min(19, Math.max(3, zoom + (b.dataset.zoom === "in" ? 1 : -1)));
+      document.getElementById("map-zoom").textContent = "zoom " + zoom;
+    });
+  });
+
+})();
+</script>
+
+<script type="module">
+import { createI18n, localeJsonLoader, LANGUAGE_PICKER_OPTIONS }
+  from "../src/i18n.vanilla.js";
+const i18n = createI18n({ loadMessages: localeJsonLoader("../locales") });
+const picker = document.getElementById("demo-language");
+for (const option of LANGUAGE_PICKER_OPTIONS) {
+  const el = document.createElement("option");
+  el.value = option.value; el.textContent = option.nativeLabel;
+  el.lang = option.value; el.dir = option.dir;
+  picker.appendChild(el);
+}
+function renderI18n() {
+  picker.value = i18n.locale;
+  document.getElementById("demo-language-label").textContent = i18n.t("language");
+  document.getElementById("demo-welcome").textContent =
+    i18n.t("welcome", { name: "Jazz" });
+  document.getElementById("demo-items").textContent =
+    i18n.plural("items", 1) + " · " + i18n.plural("items", 5);
+  document.getElementById("demo-formats").textContent = [
+    i18n.formatNumber(1234567.89),
+    i18n.formatCurrency(149, "AED"),
+    i18n.formatDate(new Date(2026, 11, 20)),
+  ].join(" · ");
+  document.getElementById("demo-save").textContent = i18n.t("save");
+  document.getElementById("demo-cancel").textContent = i18n.t("cancel");
+  document.getElementById("demo-search").textContent = i18n.t("search");
+  document.getElementById("demo-i18n-status").textContent =
+    i18n.locale + " · dir=" + i18n.dir;
+}
+picker.addEventListener("change", async () => {
+  await i18n.setLocale(picker.value); renderI18n();
+});
+i18n.subscribe(renderI18n);
+if (i18n.locale !== "en") await i18n.loadLocale(i18n.locale);
+renderI18n();
+</script>
+<script>
+/* VARIANTS-DEMO-JS: theme dock/preview/switcher + mobile drawer (dummy data) */
+(function(){
+  "use strict";
+  var themes=[["amber","Amber","#f59e0b"],["ruby","Ruby","#e11d48"],["emerald","Emerald","#10b981"],
+    ["sapphire","Sapphire","#2563eb"],["amethyst","Amethyst","#9333ea"],["aquamarine","Aquamarine","#14b8a6"],
+    ["liquid-glass","Liquid Glass","#38bdf8"],["classical-painting","Classical Painting","#d9a441"],
+    ["dubai-night","Dubai Night","#818cf8"],["marble","Marble","#34d399"],["sunset","Sunset","#fb7185"],
+    ["ocean","Ocean","#0ea5e9"]];
+  var idx=0, dock=document.getElementById("v-theme-dock"),
+      prev=document.getElementById("v-theme-previews"),
+      name=document.getElementById("v-theme-name"), sw=document.getElementById("v-theme-swatch");
+  function apply(i){
+    idx=(i+themes.length)%themes.length;
+    document.documentElement.dataset.jkTheme=themes[idx][0];
+    try{localStorage.setItem("jazz-ui-theme-preset",themes[idx][0]);}catch(e){}
+    if(name)name.textContent=themes[idx][1];
+    if(sw)sw.style.background=themes[idx][2];
+    if(dock)Array.prototype.forEach.call(dock.children,function(d,j){
+      d.setAttribute("aria-pressed",String(j===idx));});
+    if(prev)Array.prototype.forEach.call(prev.children,function(d,j){
+      d.setAttribute("aria-pressed",String(j===idx%4));});
+  }
+  if(dock)themes.forEach(function(t,i){
+    var b=document.createElement("button");b.type="button";b.className="jk-theme-dock__dot";
+    b.style.background=t[2];b.title=t[1];b.setAttribute("aria-label",t[1]+" theme");
+    b.setAttribute("aria-pressed",String(i===0));
+    b.addEventListener("click",function(){apply(i);});dock.appendChild(b);});
+  if(prev)themes.slice(0,4).forEach(function(t,i){
+    var b=document.createElement("button");b.type="button";b.className="jk-theme-preview";
+    b.style.setProperty("--jk-theme-accent",t[2]);b.setAttribute("aria-pressed",String(i===0));
+    b.innerHTML='<span class="jk-theme-preview__scene" aria-hidden="true"><span class="jk-theme-preview__nav"></span><span class="jk-theme-preview__card"></span><span class="jk-theme-preview__btn"></span></span><span class="jk-theme-preview__meta"><strong></strong><span class="jk-muted">ThemePreviewCard</span></span>';
+    b.querySelector("strong").textContent=t[1];
+    b.addEventListener("click",function(){apply(i);});prev.appendChild(b);});
+  var p=document.getElementById("v-theme-prev"),n=document.getElementById("v-theme-next");
+  if(p)p.addEventListener("click",function(){apply(idx-1);});
+  if(n)n.addEventListener("click",function(){apply(idx+1);});
+  var burger=document.getElementById("v-burger"),drawer=document.getElementById("v-drawer");
+  if(burger&&drawer)burger.addEventListener("click",function(){
+    var open=drawer.hidden;drawer.hidden=!open;
+    burger.setAttribute("aria-expanded",String(open));
+    burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+    burger.textContent=open?"\u2715":"\u2630";});
+})();
+</script>
+</body>
+</html>

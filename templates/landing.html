@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="system" data-jk-theme="liquid-glass">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,40 50,95 5,40' fill='%23f59e0b'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing — Jazz UI Kit template</title>
+<meta name="description" content="Product landing template: hero, features, get-started.">
+<!-- Jazz UI Kit: tokens first, then components. Wallpaper = .jk-scene
+     (pure CSS gradients tinted by data-gem; swap in
+     ../assets/wallpapers/*.webp if you want a photo scene).
+     No external assets: no fonts, CDNs or remote images. -->
+<link rel="stylesheet" href="../src/tokens.css">
+<link rel="stylesheet" href="../src/themes.css">
+<link rel="stylesheet" href="../src/components.css">
+<style>
+  /* Template layout only — components come from ../src/components.css */
+  body{margin:0}
+  .tpl-skip{position:absolute;inset-inline-start:16px;top:-64px;z-index:200;background:var(--jk-solid);color:var(--jk-text);padding:12px 16px;border-radius:0 0 12px 12px;transition:top var(--jk-motion)}
+  .tpl-skip:focus{top:0}
+  .tpl-wrap{padding-block:var(--jk-space-4) var(--jk-space-6);display:grid;gap:var(--jk-space-5)}
+  .tpl-grid{display:grid;gap:var(--jk-space-4)}
+  .tpl-grid--2{grid-template-columns:repeat(2,1fr)}
+  .tpl-grid--3{grid-template-columns:repeat(3,1fr)}
+  .tpl-grid--4{grid-template-columns:repeat(4,1fr)}
+  .tpl-split{display:grid;grid-template-columns:260px 1fr;gap:var(--jk-space-5);align-items:start}
+  .tpl-centre{display:grid;place-items:center;min-height:calc(100dvh - 180px)}
+  .tpl-narrow{width:min(440px,100%)}
+  .tpl-form{display:grid;gap:var(--jk-space-4)}
+  .tpl-actions{display:flex;gap:var(--jk-space-3);flex-wrap:wrap;align-items:center}
+  .tpl-actions--end{justify-content:flex-end}
+  .tpl-section-title{font-size:var(--jk-text-xl);margin:0 0 var(--jk-space-2)}
+  .tpl-lead{color:var(--jk-text-muted);max-width:var(--jk-measure);margin:0}
+  .tpl-price{font-size:var(--jk-text-3xl);font-weight:var(--jk-weight-bold);line-height:1.1}
+  .tpl-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--jk-space-2)}
+  .tpl-list li{display:flex;gap:var(--jk-space-2);align-items:flex-start}
+  .tpl-list .jk-icon{color:var(--jk-success);margin-top:3px}
+  .tpl-danger{border-color:var(--jk-danger)}
+  .tpl-avatar-lg{width:88px;height:88px;font-size:var(--jk-text-2xl)}
+  [dir="rtl"] .tpl-flip{transform:scaleX(-1)}
+  @media (max-width:900px){.tpl-grid--3,.tpl-grid--4{grid-template-columns:repeat(2,1fr)}.tpl-split{grid-template-columns:1fr}.jk-sidebar{width:100%}}
+  @media (max-width:560px){.tpl-grid--2,.tpl-grid--3,.tpl-grid--4{grid-template-columns:1fr}.tpl-actions .jk-button{flex:1}}
+</style>
+</head>
+<body class="jk-scene">
+<div class="jk-container" style="padding-top:16px"><div class="jk-card" role="note" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;justify-content:space-between"><span><strong>Demo template</strong> <span class="jk-badge jk-badge--warning">Dummy data</span><br><span class="jk-muted">All names, numbers and prices on this page are sample data for preview only.</span></span><span style="display:flex;gap:12px;flex-wrap:wrap"><label>Theme<br><select class="jk-input" id="tpl-theme" aria-label="Theme"><option value="liquid-glass">Liquid Glass</option><option value="classical-painting">Classical Painting</option><option value="dubai-night">Dubai Night</option><option value="marble">Marble</option><option value="amber">Amber</option><option value="ruby">Ruby</option><option value="emerald">Emerald</option><option value="sapphire">Sapphire</option><option value="amethyst">Amethyst</option><option value="topaz">Topaz</option><option value="aquamarine">Aquamarine</option><option value="rose">Rose</option><option value="onyx">Onyx</option><option value="pearl">Pearl</option><option value="rubellite">Rubellite</option><option value="peridot">Peridot</option><option value="tourmaline">Tourmaline</option><option value="diamond">Diamond</option><option value="neumorphic">Neumorphic</option><option value="skeuomorphic">Skeuomorphic</option><option value="material-dark">Material Dark</option><option value="soft">Soft</option><option value="frosted">Frosted</option><option value="chrome">Chrome</option><option value="acrylic">Acrylic</option><option value="clay">Clay</option><option value="glossy">Glossy</option><option value="iridescent">Iridescent</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="rose-gold">Rose Gold</option><option value="midnight">Midnight</option><option value="arctic">Arctic</option><option value="desert">Desert</option><option value="neon-cyber">Neon Cyber</option><option value="pastel">Pastel</option><option value="mono">Mono</option><option value="royal">Royal</option><option value="coffee">Coffee</option><option value="mint">Mint</option><option value="lavender">Lavender</option><option value="coral">Coral</option><option value="indigo">Indigo</option></select></label><label>Mode<br><select class="jk-input" id="tpl-mode" aria-label="Mode"><option value="system">System</option><option value="dark">Dark</option><option value="day">Day</option></select></label><label>Language<br><select class="jk-input" id="tpl-lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="bn">বাংলা</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ru">Русский</option><option value="it">Italiano</option><option value="tr">Türkçe</option></select></label></span></div></div>
+<script>
+(function(){var r=document.documentElement,t=document.getElementById('tpl-theme'),m=document.getElementById('tpl-mode'),l=document.getElementById('tpl-lang');
+try{t.value=localStorage.getItem('jazz-ui-theme-preset')||'liquid-glass';m.value=localStorage.getItem('jazz-ui-mode')||'system';l.value=localStorage.getItem('jazz-ui-language')||'en';}catch(e){}
+function apply(){r.dataset.jkTheme=t.value;r.dataset.theme=m.value;r.lang=l.value;r.dir=['ar','ur'].includes(l.value)?'rtl':'ltr';try{localStorage.setItem('jazz-ui-theme-preset',t.value);localStorage.setItem('jazz-ui-mode',m.value);localStorage.setItem('jazz-ui-language',l.value);}catch(e){}}
+[t,m,l].forEach(function(el){el.addEventListener('change',apply)});apply();})();
+</script>
+
+<a class="tpl-skip" href="#main">Skip to main content</a>
+<div class="jk-container tpl-wrap" style="padding-bottom:0">
+  <header><nav class="jk-nav" aria-label="Primary">
+    <a class="jk-nav__brand" href="#"><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l2.5-6M12 21l4-12-2.5-6"/></svg>Jazz UI Kit</a>
+    <span class="jk-row"><a href="#features">Features</a><a href="../docs/components.md">Components</a><a href="pricing.html">Pricing</a></span><a class="jk-button jk-button--primary jk-button--sm" href="#get-started">Get started</a>
+  </nav></header>
+</div>
+<main id="main" class="jk-container tpl-wrap">
+  <section class="jk-hero">
+    <span class="jk-badge jk-badge--accent">110 components · 160 icons · MIT</span>
+    <h1 class="jk-hero__title">Liquid glass for every site you ship.</h1>
+    <p class="jk-hero__sub">One design system in React and vanilla CSS: Dark, Day and
+    System themes, ten gem accents, English, Hindi and Arabic with full RTL —
+    and zero external assets.</p>
+    <div class="tpl-actions">
+      <a class="jk-button jk-button--primary" href="#get-started">Get started <svg class="jk-icon tpl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="jk-button" href="../docs/components.md">Browse components</a>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <h2 class="tpl-section-title" id="features-title">Why teams pick it</h2>
+    <p class="tpl-lead">Rules baked in, not bolted on: labels above fields, errors that
+    explain the fix, selected states that are never colour alone.</p>
+    <div class="tpl-grid tpl-grid--3" style="margin-top:16px">
+      <article class="jk-card"><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><h3 class="jk-card__title">Zero dependencies</h3>
+        <p class="jk-card__body">Copy two CSS files or import the React components.
+        No fonts, CDNs or icon packs to load.</p></article>
+      <article class="jk-card"><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg><h3 class="jk-card__title">Accessible by default</h3>
+        <p class="jk-card__body">WCAG 2.2 AA target, visible focus, 48px targets,
+        reduced-motion and reduced-transparency fallbacks.</p></article>
+      <article class="jk-card"><svg class="jk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><h3 class="jk-card__title">No language barrier</h3>
+        <p class="jk-card__body">English by default, Hindi and Arabic one tap away.
+        Never auto-switched from the device locale.</p></article>
+    </div>
+  </section>
+
+  <section class="jk-reading" id="get-started" aria-labelledby="start-title" style="max-width:none">
+    <h2 class="jk-card__title" id="start-title">Start in two lines</h2>
+    <p class="jk-muted">Load tokens, then components — in React or plain HTML:</p>
+    <pre style="overflow:auto;background:var(--jk-sunken);padding:16px;border-radius:12px"><code>import "jazz-ui-kit/tokens.css";
+import "jazz-ui-kit/components.css";</code></pre>
+    <div class="tpl-actions">
+      <a class="jk-button jk-button--primary" href="../README.md">Read the README</a>
+      <a class="jk-button jk-button--ghost" href="dashboard.html">See the dashboard template</a>
+    </div>
+  </section>
+</main>
+<div class="jk-container"><footer class="jk-footer">
+  <span>Built with Jazz UI Kit — liquid glass, one accent, no external assets.</span>
+  <span class="jk-row"><a href="../README.md">Docs</a><a href="../docs/components.md">Components</a><a href="../LICENSE">MIT Licence</a></span>
+</footer></div>
+
+<script>
+  // Theme + language: apply the user's stored choice. English is the
+  // default and is NEVER auto-switched from the device locale.
+  (function () {
+    var root = document.documentElement;
+    var theme = localStorage.getItem("jazz-ui-theme");
+    if (theme) root.dataset.theme = theme;
+    var gem = localStorage.getItem("jazz-ui-gem");
+    if (gem) root.dataset.gem = gem;
+    var lang = localStorage.getItem("jazz-ui-lang");
+    if (lang) { root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; }
+    document.querySelectorAll("[data-set-theme]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.dataset.theme = b.dataset.setTheme;
+        localStorage.setItem("jazz-ui-theme", b.dataset.setTheme);
+        document.querySelectorAll("[data-set-theme]").forEach(function (x) {
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+      });
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (sel) {
+      if (lang) sel.value = lang;
+      sel.addEventListener("change", function () {
+        root.lang = sel.value;
+        root.dir = sel.value === "ar" ? "rtl" : "ltr";
+        localStorage.setItem("jazz-ui-lang", sel.value);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

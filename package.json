@@ -1,0 +1,63 @@
+{
+  "author": "Saurabh Jaju",
+  "description": "Jazz UI Kit — liquid-glass design system: 163 accessible React + CSS components (incl. 52 login/theme/dashboard/header/footer/sidebar/navbar/breadcrumb variants), 160 original icons, 44 themes, Dark/Day/System, i18n 22 languages RTL.",
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "typescript": "5.7.2"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./components.css": "./src/components.css",
+    "./themes.css": "./src/themes.css",
+    "./tokens.css": "./src/tokens.css",
+    "./i18n": "./src/i18n.ts",
+    "./i18n.vanilla.js": "./src/i18n.vanilla.js",
+    "./locales/*.json": "./locales/*.json",
+    "./security": "./src/security.ts",
+    "./variants.css": "./src/variants.css",
+    "./variants": "./src/variants.tsx"
+  },
+  "files": [
+    "src",
+    "locales",
+    "icons",
+    "ai",
+    "SECURITY.md",
+    "LICENSE",
+    "README.md",
+    "scripts",
+    "docs"
+  ],
+  "keywords": [
+    "ui-kit",
+    "liquid-glass",
+    "react",
+    "design-system",
+    "accessibility",
+    "rtl",
+    "i18n"
+  ],
+  "license": "MIT",
+  "main": "src/index.ts",
+  "name": "jazz-ui-kit",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "scripts": {
+    "demo": "node -e \"console.log('Open demo/index.html (built separately) or import src/tokens.css + src/components.css in any page. React: import { Button } from \\\"jazz-ui-kit\\\".')\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test tests/security.test.mjs tests/datagrid.test.mjs tests/pick.test.mjs",
+    "pick": "node scripts/pick.mjs"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "type": "module",
+  "types": "src/index.ts",
+  "version": "1.4.0",
+  "bin": {
+    "jazz-pick": "scripts/pick.mjs"
+  }
+}

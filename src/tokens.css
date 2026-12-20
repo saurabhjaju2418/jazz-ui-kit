@@ -1,0 +1,324 @@
+/* Jazz UI Kit — design tokens (original, zero-dependency)
+   Expanded from liquid-glass-ui tokens.css (same opacity ladder).
+   Load BEFORE components.css.
+   Mode:   <html data-theme="dark" | "day" | "system">
+   Theme:  <html data-jk-theme="…"> 44 presets in themes.css (load next)
+   Gem:    <html data-gem="amber|ruby|emerald|sapphire|amethyst|topaz|
+                         aquamarine|rose|onyx|pearl|rubellite|peridot|
+                         tourmaline|diamond"> (legacy, 14 gems)
+   One accent at a time (the gem). --lg-* aliases kept for drop-in
+   compatibility with liquid-glass-ui markup. */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Surfaces: Shell = atmosphere, Card = information,
+          Reading = focus (text/forms/decisions), Solid = fallback ---- */
+  --jk-shell: rgba(20, 16, 12, .28);
+  --jk-card: rgba(15, 12, 10, .55);
+  --jk-reading: rgba(10, 8, 7, .82);
+  --jk-solid: #171310;
+  --jk-sunken: rgba(0, 0, 0, .28);
+  --jk-scrim: rgba(10, 8, 7, .45);
+  --jk-page: #f4f5f8; /* neutral page base under the scene */
+
+  /* ---- Glass optics ---- */
+  --jk-blur-shell: 14px;
+  --jk-blur-card: 18px;
+  --jk-blur-reading: 20px;
+  --jk-saturate: 1.25;
+  --jk-brightness: 1.04;
+
+  /* ---- Border / specular / shadow (soft, never neon) ---- */
+  --jk-border: rgba(255, 235, 200, .42);
+  --jk-border-soft: rgba(255, 235, 200, .22);
+  --jk-specular: inset 0 1px 0 rgba(255, 255, 255, .38);
+  --jk-inner-shadow: inset 0 -1px 0 rgba(0, 0, 0, .18);
+  --jk-shadow: 0 24px 60px rgba(0, 0, 0, .42);
+  --jk-shadow-sm: 0 10px 28px rgba(0, 0, 0, .32);
+  --jk-shadow-pop: 0 16px 40px rgba(0, 0, 0, .38);
+
+  /* ---- Accent (gem-driven; amber is the default gem) ---- */
+  --jk-accent: #f59e0b;
+  --jk-accent-strong: #d97706;
+  --jk-accent-soft: rgba(245, 158, 11, .16);
+  --jk-accent-contrast: #1a1206;
+  --jk-gem-a: rgba(217, 164, 65, .85);   /* scene glow 1 */
+  --jk-gem-b: rgba(138, 90, 43, .55);
+  --jk-gem-c: rgba(91, 58, 110, .8);     /* scene glow 2 */
+  --jk-gem-d: rgba(43, 33, 24, .6);
+  --jk-gem-base: #3a2a1a;
+
+  /* ---- Semantic status ---- */
+  --jk-success: #22c55e; --jk-success-soft: rgba(34, 197, 94, .16);
+  --jk-danger: #ef4444;  --jk-danger-soft: rgba(239, 68, 68, .16);
+  --jk-warning: #eab308; --jk-warning-soft: rgba(234, 179, 8, .16);
+  --jk-info: #38bdf8;    --jk-info-soft: rgba(56, 189, 248, .16);
+
+  /* ---- Text ---- */
+  --jk-text: #ffffff;
+  --jk-text-muted: rgba(255, 255, 255, .76);
+  --jk-text-faint: rgba(255, 255, 255, .58);
+  --jk-link: var(--jk-accent);
+
+  /* ---- Type ---- */
+  --jk-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
+  --jk-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --jk-text-xs: .75rem;    /* 12 */
+  --jk-text-sm: .8125rem;  /* 13 */
+  --jk-text-md: .9375rem;  /* 15 */
+  --jk-text-base: 1rem;    /* 16 */
+  --jk-text-lg: 1.125rem;  /* 18 */
+  --jk-text-xl: 1.375rem;  /* 22 */
+  --jk-text-2xl: 1.75rem;  /* 28 */
+  --jk-text-3xl: 2.5rem;   /* 40 */
+  --jk-leading-tight: 1.2;
+  --jk-leading: 1.5;
+  --jk-leading-reading: 1.65;
+  --jk-weight-normal: 400;
+  --jk-weight-medium: 600;
+  --jk-weight-bold: 700;
+  --jk-tracking-label: .06em;
+  --jk-measure: 70ch; /* readable line length cap */
+
+  /* ---- Spacing: grouping 2-4 / 8-12 / 24+ ---- */
+  --jk-space-0: 0;
+  --jk-space-1: 4px;  --jk-space-2: 8px;  --jk-space-3: 12px;
+  --jk-space-4: 16px; --jk-space-5: 24px; --jk-space-6: 32px;
+  --jk-space-7: 48px; --jk-space-8: 64px;
+
+  /* ---- Radius: nested radius = outer - padding ---- */
+  --jk-radius-xs: 6px;
+  --jk-radius-sm: 8px;
+  --jk-radius-control: 12px;
+  --jk-radius-card: 16px;
+  --jk-radius-shell: 22px;
+  --jk-radius-pill: 999px;
+
+  /* ---- Controls / layout ---- */
+  --jk-target: 48px;        /* min touch target */
+  --jk-target-sm: 48px; /* 48px min tap target, incl. small variants */
+  --jk-icon: 18px;          /* Lucide line icons 16-20px */
+  --jk-icon-stroke: 1.75;
+  --jk-sidebar-w: 260px;
+  --jk-content-w: 1200px;
+  --jk-z-nav: 50; --jk-z-drawer: 90; --jk-z-modal: 100;
+  --jk-z-toast: 110; --jk-z-pop: 120; --jk-z-command: 130;
+
+  /* ---- Motion: user-action / one-shot only, 150-250ms ease-out.
+          (Spinner/skeleton are functional loading states.) ---- */
+  --jk-motion-fast: 150ms cubic-bezier(.22, .8, .32, 1);
+  --jk-motion: 200ms cubic-bezier(.22, .8, .32, 1);
+  --jk-motion-slow: 250ms cubic-bezier(.22, .8, .32, 1);
+  --jk-focus-ring: 0 0 0 2px var(--jk-solid), 0 0 0 4px var(--jk-accent);
+
+  /* ---- Scene (pure CSS backdrop, CSP-safe; no image needed) ---- */
+  --jk-scene:
+    radial-gradient(circle at 18% 12%, var(--jk-gem-a) 0, var(--jk-gem-b) 30%, transparent 58%),
+    radial-gradient(circle at 86% 82%, var(--jk-gem-c) 0, var(--jk-gem-d) 46%, transparent 72%),
+    linear-gradient(135deg, var(--jk-gem-base), var(--jk-solid) 60%, var(--jk-gem-base));
+
+  /* ---- liquid-glass-ui compatibility aliases ---- */
+  --lg-shell: var(--jk-shell); --lg-card: var(--jk-card);
+  --lg-reading: var(--jk-reading); --lg-solid: var(--jk-solid);
+  --lg-scrim: var(--jk-scrim);
+  --lg-blur-shell: var(--jk-blur-shell); --lg-blur-card: var(--jk-blur-card);
+  --lg-blur-reading: var(--jk-blur-reading);
+  --lg-saturate: var(--jk-saturate); --lg-brightness: var(--jk-brightness);
+  --lg-border: var(--jk-border); --lg-border-soft: var(--jk-border-soft);
+  --lg-specular: var(--jk-specular); --lg-inner-shadow: var(--jk-inner-shadow);
+  --lg-shadow: var(--jk-shadow); --lg-shadow-sm: var(--jk-shadow-sm);
+  --lg-accent: var(--jk-accent); --lg-accent-contrast: var(--jk-accent-contrast);
+  --lg-success: var(--jk-success); --lg-danger: var(--jk-danger);
+  --lg-warning: var(--jk-warning);
+  --lg-text: var(--jk-text); --lg-text-muted: var(--jk-text-muted);
+  --lg-text-faint: var(--jk-text-faint);
+  --lg-radius-shell: var(--jk-radius-shell);
+  --lg-radius-card: var(--jk-radius-card);
+  --lg-radius-control: var(--jk-radius-control);
+  --lg-radius-pill: var(--jk-radius-pill);
+  --lg-space-1: var(--jk-space-1); --lg-space-2: var(--jk-space-2);
+  --lg-space-3: var(--jk-space-3); --lg-space-4: var(--jk-space-4);
+  --lg-space-5: var(--jk-space-5); --lg-space-6: var(--jk-space-6);
+  --lg-motion: var(--jk-motion); --lg-focus-ring: var(--jk-focus-ring);
+  --lg-scene: var(--jk-scene);
+}
+
+/* ================= Day (light) theme ================= */
+:root[data-theme="day"] {
+  color-scheme: light;
+  --jk-shell: rgba(255, 255, 255, .35);
+  --jk-card: rgba(255, 255, 255, .62);
+  --jk-reading: rgba(255, 255, 255, .88);
+  --jk-solid: #ffffff;
+  --jk-sunken: rgba(60, 45, 25, .08);
+  --jk-scrim: rgba(60, 45, 25, .28);
+  --jk-border: rgba(146, 104, 40, .38);
+  --jk-border-soft: rgba(146, 104, 40, .2);
+  --jk-specular: inset 0 1px 0 rgba(255, 255, 255, .85);
+  --jk-shadow: 0 24px 60px rgba(80, 55, 20, .22);
+  --jk-shadow-sm: 0 10px 28px rgba(80, 55, 20, .16);
+  --jk-shadow-pop: 0 16px 40px rgba(80, 55, 20, .2);
+  --jk-text: #1c150c;
+  --jk-text-muted: rgba(28, 21, 12, .78);
+  --jk-text-faint: rgba(28, 21, 12, .6);
+  --jk-gem-a: rgba(252, 211, 106, .9);
+  --jk-gem-b: rgba(217, 164, 65, .45);
+  --jk-gem-c: rgba(196, 181, 253, .75);
+  --jk-gem-d: rgba(251, 207, 232, .5);
+  --jk-gem-base: #fdf6e9;
+}
+
+/* ================= System theme follows the OS ================= */
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    color-scheme: light;
+    --jk-shell: rgba(255, 255, 255, .35);
+    --jk-card: rgba(255, 255, 255, .62);
+    --jk-reading: rgba(255, 255, 255, .88);
+    --jk-solid: #ffffff;
+    --jk-sunken: rgba(60, 45, 25, .08);
+    --jk-scrim: rgba(60, 45, 25, .28);
+    --jk-border: rgba(146, 104, 40, .38);
+    --jk-border-soft: rgba(146, 104, 40, .2);
+    --jk-specular: inset 0 1px 0 rgba(255, 255, 255, .85);
+    --jk-shadow: 0 24px 60px rgba(80, 55, 20, .22);
+    --jk-shadow-sm: 0 10px 28px rgba(80, 55, 20, .16);
+    --jk-shadow-pop: 0 16px 40px rgba(80, 55, 20, .2);
+    --jk-text: #1c150c;
+    --jk-text-muted: rgba(28, 21, 12, .78);
+    --jk-text-faint: rgba(28, 21, 12, .6);
+    --jk-gem-a: rgba(252, 211, 106, .9);
+    --jk-gem-b: rgba(217, 164, 65, .45);
+    --jk-gem-c: rgba(196, 181, 253, .75);
+    --jk-gem-d: rgba(251, 207, 232, .5);
+    --jk-gem-base: #fdf6e9;
+  }
+}
+
+/* ================= 10 gem themes (data-gem) =================
+   Each gem sets ONE accent + its scene tints. Works in dark/day/system;
+   day variants below only soften the scene, accent stays readable. */
+:root[data-gem="amber"] { /* default — warm gold */
+  --jk-accent: #f59e0b; --jk-accent-strong: #d97706;
+  --jk-accent-soft: rgba(245, 158, 11, .16); --jk-accent-contrast: #1a1206;
+}
+:root[data-gem="ruby"] {
+  --jk-accent: #e11d48; --jk-accent-strong: #be123c;
+  --jk-accent-soft: rgba(225, 29, 72, .16); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(225, 29, 72, .8); --jk-gem-b: rgba(136, 19, 55, .55);
+  --jk-gem-c: rgba(124, 58, 237, .65); --jk-gem-d: rgba(40, 16, 28, .6);
+  --jk-gem-base: #2a1018; --jk-border: rgba(255, 205, 215, .4);
+  --jk-border-soft: rgba(255, 205, 215, .2);
+}
+:root[data-gem="emerald"] {
+  --jk-accent: #10b981; --jk-accent-strong: #059669;
+  --jk-accent-soft: rgba(16, 185, 129, .16); --jk-accent-contrast: #04150e;
+  --jk-gem-a: rgba(16, 185, 129, .75); --jk-gem-b: rgba(6, 78, 59, .55);
+  --jk-gem-c: rgba(14, 116, 144, .7); --jk-gem-d: rgba(12, 34, 28, .6);
+  --jk-gem-base: #0c211a; --jk-border: rgba(200, 255, 230, .4);
+  --jk-border-soft: rgba(200, 255, 230, .2);
+}
+:root[data-gem="sapphire"] {
+  --jk-accent: #2563eb; --jk-accent-strong: #1d4ed8;
+  --jk-accent-soft: rgba(37, 99, 235, .18); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(59, 130, 246, .8); --jk-gem-b: rgba(30, 58, 138, .55);
+  --jk-gem-c: rgba(124, 58, 237, .65); --jk-gem-d: rgba(15, 23, 42, .6);
+  --jk-gem-base: #101a30; --jk-border: rgba(200, 220, 255, .42);
+  --jk-border-soft: rgba(200, 220, 255, .2);
+}
+:root[data-gem="amethyst"] {
+  --jk-accent: #9333ea; --jk-accent-strong: #7e22ce;
+  --jk-accent-soft: rgba(147, 51, 234, .18); --jk-accent-contrast: #ffffff;
+  --jk-gem-a: rgba(168, 85, 247, .8); --jk-gem-b: rgba(88, 28, 135, .55);
+  --jk-gem-c: rgba(219, 39, 119, .6); --jk-gem-d: rgba(30, 16, 44, .6);
+  --jk-gem-base: #1e1230; --jk-border: rgba(230, 210, 255, .42);
+  --jk-border-soft: rgba(230, 210, 255, .2);
+}
+:root[data-gem="topaz"] {
+  --jk-accent: #f97316; --jk-accent-strong: #ea580c;
+  --jk-accent-soft: rgba(249, 115, 22, .16); --jk-accent-contrast: #1c0e02;
+  --jk-gem-a: rgba(249, 115, 22, .8); --jk-gem-b: rgba(154, 52, 18, .55);
+  --jk-gem-c: rgba(190, 24, 93, .6); --jk-gem-d: rgba(44, 24, 12, .6);
+  --jk-gem-base: #2c180a; --jk-border: rgba(255, 225, 195, .42);
+  --jk-border-soft: rgba(255, 225, 195, .2);
+}
+:root[data-gem="aquamarine"] {
+  --jk-accent: #14b8a6; --jk-accent-strong: #0d9488;
+  --jk-accent-soft: rgba(20, 184, 166, .16); --jk-accent-contrast: #031816;
+  --jk-gem-a: rgba(20, 184, 166, .75); --jk-gem-b: rgba(19, 78, 74, .55);
+  --jk-gem-c: rgba(2, 132, 199, .65); --jk-gem-d: rgba(10, 32, 36, .6);
+  --jk-gem-base: #0a2226; --jk-border: rgba(195, 250, 240, .4);
+  --jk-border-soft: rgba(195, 250, 240, .2);
+}
+:root[data-gem="rose"] { /* rose quartz */
+  --jk-accent: #f472b6; --jk-accent-strong: #ec4899;
+  --jk-accent-soft: rgba(244, 114, 182, .16); --jk-accent-contrast: #20060f;
+  --jk-gem-a: rgba(244, 114, 182, .75); --jk-gem-b: rgba(157, 23, 77, .5);
+  --jk-gem-c: rgba(168, 85, 247, .6); --jk-gem-d: rgba(44, 18, 34, .6);
+  --jk-gem-base: #2a1220; --jk-border: rgba(255, 215, 235, .42);
+  --jk-border-soft: rgba(255, 215, 235, .2);
+}
+:root[data-gem="onyx"] { /* monochrome — one dark/light accent, no colour */
+  --jk-accent: #e5e7eb; --jk-accent-strong: #ffffff;
+  --jk-accent-soft: rgba(229, 231, 235, .14); --jk-accent-contrast: #111111;
+  --jk-gem-a: rgba(120, 125, 135, .7); --jk-gem-b: rgba(55, 58, 66, .55);
+  --jk-gem-c: rgba(80, 84, 94, .65); --jk-gem-d: rgba(18, 19, 22, .6);
+  --jk-gem-base: #17181c; --jk-border: rgba(235, 238, 245, .4);
+  --jk-border-soft: rgba(235, 238, 245, .2);
+}
+:root[data-gem="pearl"] { /* soft ivory / champagne */
+  --jk-accent: #e7c98a; --jk-accent-strong: #d4af5f;
+  --jk-accent-soft: rgba(231, 201, 138, .18); --jk-accent-contrast: #221806;
+  --jk-gem-a: rgba(231, 201, 138, .8); --jk-gem-b: rgba(160, 130, 80, .5);
+  --jk-gem-c: rgba(196, 181, 253, .6); --jk-gem-d: rgba(46, 38, 28, .6);
+  --jk-gem-base: #2e261c; --jk-border: rgba(255, 246, 225, .45);
+  --jk-border-soft: rgba(255, 246, 225, .22);
+}
+/* Day/system-light: keep gem accent, soften scene + border for contrast */
+:root[data-theme="day"][data-gem="ruby"],
+:root[data-theme="day"][data-gem="emerald"],
+:root[data-theme="day"][data-gem="sapphire"],
+:root[data-theme="day"][data-gem="amethyst"],
+:root[data-theme="day"][data-gem="topaz"],
+:root[data-theme="day"][data-gem="aquamarine"],
+:root[data-theme="day"][data-gem="rose"],
+:root[data-theme="day"][data-gem="pearl"] {
+  --jk-gem-a: color-mix(in srgb, var(--jk-accent) 45%, white);
+  --jk-gem-b: color-mix(in srgb, var(--jk-accent) 22%, transparent);
+  --jk-gem-c: rgba(196, 181, 253, .6);
+  --jk-gem-d: rgba(251, 207, 232, .45);
+  --jk-gem-base: #fdf8ef;
+  --jk-border: color-mix(in srgb, var(--jk-accent) 45%, rgba(90, 70, 40, .35));
+  --jk-border-soft: color-mix(in srgb, var(--jk-accent) 25%, rgba(90, 70, 40, .2));
+}
+:root[data-theme="day"][data-gem="onyx"] {
+  --jk-accent: #1f2430; --jk-accent-strong: #000000;
+  --jk-accent-contrast: #ffffff; --jk-accent-soft: rgba(31, 36, 48, .1);
+  --jk-gem-a: rgba(180, 186, 198, .8); --jk-gem-b: rgba(148, 155, 170, .4);
+  --jk-gem-c: rgba(205, 210, 220, .7); --jk-gem-d: rgba(230, 232, 238, .5);
+  --jk-gem-base: #f4f5f8;
+  --jk-border: rgba(31, 36, 48, .35); --jk-border-soft: rgba(31, 36, 48, .18);
+}
+
+/* Mobile: cheaper blur */
+@media (max-width: 640px) {
+  :root { --jk-blur-shell: 10px; --jk-blur-card: 12px; --jk-blur-reading: 14px; }
+}
+
+/* Reduced transparency -> solid fallback, glass becomes opaque */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --jk-shell: var(--jk-solid); --jk-card: var(--jk-solid);
+    --jk-reading: var(--jk-solid);
+    --jk-blur-shell: 0px; --jk-blur-card: 0px; --jk-blur-reading: 0px;
+  }
+}
+
+/* Reduced motion: kill transitions/animations (spinner becomes static) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --jk-motion-fast: 0ms; --jk-motion: 0ms; --jk-motion-slow: 0ms;
+  }
+}
