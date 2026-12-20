@@ -56,14 +56,17 @@ transition:transform var(--jk-motion),border-color var(--jk-motion)}
 .jk-reading{background:var(--jk-reading);border-radius:var(--jk-radius-card);padding:var(--jk-space-5);
 line-height:var(--jk-leading-reading);max-width:var(--jk-measure);
 -webkit-backdrop-filter:blur(var(--jk-blur-reading));backdrop-filter:blur(var(--jk-blur-reading))}
-.jk-nav{position:sticky;top:12px;z-index:var(--jk-z-nav);display:flex;align-items:center;justify-content:space-between;
-gap:var(--jk-space-3);flex-wrap:wrap;background:var(--jk-card);border-radius:var(--jk-radius-pill);
-padding:var(--jk-space-2) var(--jk-space-4);-webkit-backdrop-filter:blur(var(--jk-blur-card));backdrop-filter:blur(var(--jk-blur-card))}
-.jk-nav__brand{font-weight:var(--jk-weight-bold);display:inline-flex;align-items:center;gap:var(--jk-space-2);color:var(--jk-text);text-decoration:none}
+.jk-nav{position:sticky;top:8px;z-index:var(--jk-z-nav);display:flex;align-items:center;justify-content:space-between;
+gap:var(--jk-space-2);flex-wrap:nowrap;background:var(--jk-card);border-radius:20px;
+padding:6px var(--jk-space-3);-webkit-backdrop-filter:blur(var(--jk-blur-card));backdrop-filter:blur(var(--jk-blur-card))}
+.jk-nav>*{min-width:0}.jk-nav nav{display:flex;align-items:center;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}
+.jk-nav nav::-webkit-scrollbar{display:none}.jk-nav .jk-segmented{flex:none;flex-wrap:nowrap}
+.jk-nav .jk-segmented button{padding:0 var(--jk-space-3);white-space:nowrap}
+.jk-nav__brand{font-weight:var(--jk-weight-bold);display:inline-flex;align-items:center;gap:var(--jk-space-2);color:var(--jk-text);text-decoration:none;flex:none;white-space:nowrap;min-height:var(--jk-target)}
 .jk-nav a:not(.jk-nav__brand),.jk-dock a{color:var(--jk-text-muted);text-decoration:none;min-height:var(--jk-target);
-display:inline-flex;align-items:center;gap:var(--jk-space-2);padding:0 var(--jk-space-3);border-radius:var(--jk-radius-pill)}
-.jk-dock{position:sticky;bottom:12px;z-index:var(--jk-z-nav);display:flex;justify-content:center;gap:var(--jk-space-1);
-flex-wrap:wrap;width:fit-content;max-width:calc(100vw - 32px);margin-inline:auto;background:var(--jk-card);
+display:inline-flex;align-items:center;gap:var(--jk-space-2);padding:0 10px;border-radius:var(--jk-radius-pill);white-space:nowrap;flex:none}
+.jk-dock{position:sticky;bottom:8px;z-index:var(--jk-z-nav);display:flex;justify-content:flex-start;gap:var(--jk-space-1);
+flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:fit-content;max-width:calc(100vw - 32px);margin-inline:auto;background:var(--jk-card);
 border-radius:var(--jk-radius-pill);padding:var(--jk-space-1);-webkit-backdrop-filter:blur(var(--jk-blur-card));backdrop-filter:blur(var(--jk-blur-card))}
 .jk-hero{background:var(--jk-shell);border-radius:var(--jk-radius-shell);padding:var(--jk-space-7) var(--jk-space-5);
 -webkit-backdrop-filter:blur(var(--jk-blur-shell));backdrop-filter:blur(var(--jk-blur-shell))}
@@ -159,14 +162,16 @@ margin-inline:auto;background:var(--jk-reading);border-radius:var(--jk-radius-pi
 <style>
 /* Demo-only layout (prefix: demo-). Uses kit tokens with safe fallbacks. */
 *{box-sizing:border-box}
+html{scroll-padding-top:84px}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 color:var(--jk-text,#fff);background:var(--jk-scene,#171310);background-attachment:fixed;line-height:1.55}
 .demo-wrap{max-width:1180px;margin-inline:auto;padding:16px 16px 48px;display:grid;gap:28px}
+.demo-wrap>*{min-width:0;max-width:100%}
 .demo-hero{border-radius:var(--jk-radius-shell,22px);padding:10px;
 background:#241a12 url("../assets/wallpapers/classical-painting.webp") center/cover no-repeat;
 transition:background-image 200ms ease-out}
 .demo-hero .jk-hero{margin:18px}
-.demo-section{display:grid;gap:16px;scroll-margin-top:96px}
+.demo-section{display:grid;gap:16px;scroll-margin-top:84px}
 .demo-section>h2{margin:0;font-size:1.6rem}
 .demo-section>p{margin:0;color:var(--jk-text-muted,rgba(255,255,255,.78));max-width:68ch}
 .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
@@ -206,7 +211,14 @@ background:var(--jk-sunken,rgba(0,0,0,.28));padding:12px;display:grid;gap:8px;al
 display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .demo-footer{color:var(--jk-text-faint,rgba(255,255,255,.6));font-size:.875rem;text-align:center}
 svg{flex:none}
-@media(max-width:640px){.demo-hero .jk-hero{margin:6px}.demo-wall img{width:104px;height:62px}.jk-nav{border-radius:20px;padding:10px 14px;gap:6px}.jk-nav a:not(.jk-nav__brand){min-height:48px;padding:4px 8px}.jk-dock{border-radius:20px;flex-wrap:wrap;justify-content:center}}
+.jk-nav__brand [data-jazz-icon]{display:inline-grid;place-items:center;line-height:0;flex:none}
+.jk-nav__brand svg{display:block}
+.jk-nav a[aria-current="page"],.demo-wrap>.jk-dock a[aria-current="page"]{color:var(--jk-accent,#f59e0b);background:var(--jk-accent-soft,rgba(245,158,11,.16));font-weight:700;text-decoration:underline;text-underline-offset:4px}
+/* Dock is a phone shortcut; on wide/landscape screens the header nav
+   already covers it, and a sticky dock would overlap content. */
+@media(min-width:701px){.demo-wrap>.jk-dock{display:none}}
+@media(max-width:700px){.demo-wrap{padding-bottom:104px}.demo-wrap>.jk-dock{max-width:calc(100vw - 24px)}}
+@media(max-width:640px){.jk-nav__brand{font-size:.95rem;gap:6px}.jk-nav .jk-segmented button{font-size:0;gap:0;padding:0 12px}.jk-nav .jk-segmented button svg{width:18px;height:18px}.demo-hero .jk-hero{margin:6px}.demo-wall img{width:104px;height:62px}.jk-nav{border-radius:16px;padding:6px 10px;gap:6px}.jk-nav a:not(.jk-nav__brand){min-height:48px;padding:4px 8px}.jk-nav .jk-segmented button{padding:0 10px}.jk-dock{border-radius:20px}}
 
 /* ===== New component examples (forms-extra / data-extra / media-social) =====
    Demo fallback styles for the jk-* classes; src/components.css overrides. */
@@ -880,7 +892,7 @@ console.log(JazzIcons.names().length); // 160</code></pre>
         <h3 class="jk-card__title" style="margin:12px 0 2px">Saurabh Jaju</h3>
         <p class="jk-muted" style="margin:0">Senior Software Engineer · Dubai</p>
         <div class="jk-profile-card__stats">
-          <div><div class="jk-stat__value">111</div><div class="jk-stat__label">Components</div></div>
+          <div><div class="jk-stat__value">172</div><div class="jk-stat__label">Components</div></div>
           <div><div class="jk-stat__value">160</div><div class="jk-stat__label">Icons</div></div>
           <div><div class="jk-stat__value">330</div><div class="jk-stat__label">LeetCode</div></div>
         </div>
@@ -1186,7 +1198,7 @@ console.log(JazzIcons.names().length); // 160</code></pre>
       labelled demo passwords; reduced-motion gets a still state.</p>
     <div class="demo-grid">
       <section class="jk-la jk-la--otp jk-la--idle" data-jk-la data-demo-password="123456" aria-label="OTP fingerprint demo">
-        <svg class="jk-la-fingerprint" viewBox="0 0 100 100" aria-hidden="true"><path d="M 8 88 V 52 a 42 42 0 0 1 84 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 16 88 V 52 a 34 34 0 0 1 68 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 24 88 V 52 a 26 26 0 0 1 52 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 32 88 V 52 a 18 18 0 0 1 36 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 40 88 V 52 a 10 10 0 0 1 20 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/></svg>
+        <svg class="jk-la-fingerprint" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 84 C17 66 19 42 31 28 C43 14 63 12 75 24" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M79 32 C85 48 84 67 76 82" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M30 89 C24 70 27 47 38 34 C49 22 66 22 75 34" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M78 46 C79 61 75 76 67 88" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M37 91 C32 74 35 53 45 42 C55 32 69 36 72 49" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M71 61 C69 73 63 84 56 91" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M44 89 C41 76 43 60 50 52 C57 45 66 50 65 60 C64 69 58 76 52 80" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M50 58 C54 55 59 59 58 65 C57 71 51 72 48 68" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M18 58 C18 68 20 77 24 85" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M83 55 C83 65 81 74 77 82" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/><path d="M33 93 C38 90 44 90 48 93" fill="none" stroke-width="3.4" stroke-linecap="round" pathLength="100"/></svg>
         <h2>Verify it's you</h2><p class="jk-muted">OtpFingerprintLogin · fingerprint draws as you type. Demo only — code is “123456” (dummy data).</p>
         <form novalidate><div class="jk-la-otp" role="group" aria-label="6-digit code"><input inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 2 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 3 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 4 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 5 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 6 of 6"></div>
         <p class="jk-error" id="la-otp-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
@@ -2393,5 +2405,55 @@ renderI18n();
 </script>
 <script src="../src/aurora.vanilla.js"></script>
 <script src="../src/login-animations.vanilla.js"></script>
+<script>
+/* Scrollspy: highlight the current section in header nav + dock. */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(
+    '.demo-wrap > .jk-nav nav a[href^="#"], .demo-wrap > .jk-dock a[href^="#"]'));
+  var ids = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    if (id && ids.indexOf(id) < 0 && document.getElementById(id)) ids.push(id);
+  });
+  /* Sections without their own nav link highlight their parent concept. */
+  var spyMap = { 'i18n': 'icons', 'variants': 'components',
+    'aurora-login': 'components', 'login-animations': 'components' };
+  Object.keys(spyMap).forEach(function (id) {
+    if (document.getElementById(id) && ids.indexOf(id) < 0) ids.push(id);
+  });
+  if (!ids.length) return;
+  ids.sort(function (a, b) {
+    return document.getElementById(a).offsetTop - document.getElementById(b).offsetTop;
+  });
+  var current = null;
+  function setCurrent(id) {
+    if (id === current) return;
+    current = id;
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) {
+        a.setAttribute('aria-current', 'page');
+        var strip = a.parentElement;
+        if (strip && strip.scrollWidth > strip.clientWidth)
+          strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.clientWidth / 2,
+            behavior: 'smooth' });
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() {
+    var line = 180; /* just below the sticky header */
+    var active = ids[0];
+    ids.forEach(function (id) {
+      if (document.getElementById(id).getBoundingClientRect().top <= line) active = id;
+    });
+    /* Bottom of page: last section wins even if short. */
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+      active = ids[ids.length - 1];
+    setCurrent(spyMap[active] || active);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
 </body>
 </html>

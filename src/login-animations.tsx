@@ -135,9 +135,23 @@ export function OtpFingerprintLogin(props: OtpFingerprintLoginProps) {
     <Shell kind="otp" state={state} className={props.className} label={text.title}>
       <svg className="jk-la-fingerprint" viewBox="0 0 100 100" aria-hidden="true"
         style={{ "--jk-la-draw": filled / length } as React.CSSProperties}>
-        {[42, 34, 26, 18, 10].map((r) => (
-          <path key={r} d={`M ${50 - r} 88 V 52 a ${r} ${r} 0 0 1 ${r * 2} 0 V 88`}
-            fill="none" strokeWidth="4" strokeLinecap="round" pathLength={100} />
+        {/* Whorl fingerprint: offset core, ridge endings and gaps —
+            not concentric arches. */}
+        {[
+          "M24 84 C17 66 19 42 31 28 C43 14 63 12 75 24",
+          "M79 32 C85 48 84 67 76 82",
+          "M30 89 C24 70 27 47 38 34 C49 22 66 22 75 34",
+          "M78 46 C79 61 75 76 67 88",
+          "M37 91 C32 74 35 53 45 42 C55 32 69 36 72 49",
+          "M71 61 C69 73 63 84 56 91",
+          "M44 89 C41 76 43 60 50 52 C57 45 66 50 65 60 C64 69 58 76 52 80",
+          "M50 58 C54 55 59 59 58 65 C57 71 51 72 48 68",
+          "M18 58 C18 68 20 77 24 85",
+          "M83 55 C83 65 81 74 77 82",
+          "M33 93 C38 90 44 90 48 93",
+        ].map((d) => (
+          <path key={d} d={d} fill="none" strokeWidth="3.4"
+            strokeLinecap="round" pathLength={100} />
         ))}
       </svg>
       <h2>{text.title}</h2>
