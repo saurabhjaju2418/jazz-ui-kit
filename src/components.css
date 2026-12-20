@@ -80,6 +80,13 @@
   flex-wrap: nowrap; gap: 2px; overflow-x: auto; overflow-y: hidden;
   scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .jk-nav nav::-webkit-scrollbar, .jk-nav .jk-row::-webkit-scrollbar { display: none; }
+/* Fade hint: trailing edge fades so a scrollable strip reads as scrollable */
+.jk-nav nav, .jk-nav .jk-row, .jk-dock {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); }
+[dir="rtl"] .jk-nav nav, [dir="rtl"] .jk-nav .jk-row, [dir="rtl"] .jk-dock {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 18px), transparent); }
 .jk-nav .jk-segmented { flex: none; flex-wrap: nowrap; }
 .jk-nav .jk-segmented button { padding: 0 var(--jk-space-3); white-space: nowrap; }
 .jk-nav__brand { font-weight: var(--jk-weight-bold); display: inline-flex;
@@ -235,7 +242,7 @@ button.jk-pill[aria-pressed="true"], button.jk-chip[aria-pressed="true"] {
 /* Checkbox / Radio / Switch / Slider — native inputs, 48px label rows */
 .jk-check { display: flex; align-items: center; gap: var(--jk-space-3);
   min-height: var(--jk-target); cursor: pointer; }
-.jk-checkbox, .jk-radio { width: 22px; height: 22px; flex: none;
+.jk-checkbox, .jk-radio { width: 24px; height: 24px; flex: none;
   accent-color: var(--jk-accent); cursor: pointer; margin: 0; }
 .jk-switch { position: relative; display: inline-flex; align-items: center;
   gap: var(--jk-space-3); min-height: var(--jk-target); cursor: pointer; }

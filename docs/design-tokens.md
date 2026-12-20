@@ -23,9 +23,9 @@ Glass has three tiers. Opacity increases as content gets more important:
 
 | Tier | Token (Dark) | Blur | Used for |
 |---|---|---|---|
-| **Shell** — atmosphere | `--jk-shell: rgba(20,16,12,.28)` | `--jk-blur-shell: 14px` | Page frame, hero backdrop. **No body text directly on Shell.** |
-| **Card** — information | `--jk-card: rgba(15,12,10,.55)` | `--jk-blur-card: 18px` | Cards, nav, dock, tiles, short text. |
-| **Reading** — focus | `--jk-reading: rgba(10,8,7,.82)` | `--jk-blur-reading: 20px` | Long text, forms, dialogs, approve/reject. |
+| **Shell** — atmosphere | `--jk-shell: rgba(20,16,12,.28)` | `--jk-blur-shell: 10px` | Page frame, hero backdrop. **No body text directly on Shell.** |
+| **Card** — information | `--jk-card: rgba(15,12,10,.55)` | `--jk-blur-card: 12px` | Cards, nav, dock, tiles, short text. |
+| **Reading** — focus | `--jk-reading: rgba(10,8,7,.82)` | `--jk-blur-reading: 14px` | Long text, forms, dialogs, approve/reject. |
 | Solid fallback | `--jk-solid: #171310` | — | Reduced transparency, no `backdrop-filter`. |
 | Scrim | `--jk-scrim: rgba(10,8,7,.45)` | — | Local darkening where contrast fails; modal backdrop. |
 

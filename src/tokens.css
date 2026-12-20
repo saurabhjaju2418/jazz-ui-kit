@@ -23,9 +23,9 @@
   --jk-page: #f4f5f8; /* neutral page base under the scene */
 
   /* ---- Glass optics ---- */
-  --jk-blur-shell: 14px;
-  --jk-blur-card: 18px;
-  --jk-blur-reading: 20px;
+  --jk-blur-shell: 10px;
+  --jk-blur-card: 12px;
+  --jk-blur-reading: 14px;
   --jk-saturate: 1.25;
   --jk-brightness: 1.04;
 
@@ -304,7 +304,7 @@
 
 /* Mobile: cheaper blur */
 @media (max-width: 640px) {
-  :root { --jk-blur-shell: 10px; --jk-blur-card: 12px; --jk-blur-reading: 14px; }
+  :root { --jk-blur-shell: 8px; --jk-blur-card: 10px; --jk-blur-reading: 12px; }
 }
 
 /* Reduced transparency -> solid fallback, glass becomes opaque */

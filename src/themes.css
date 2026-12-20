@@ -354,8 +354,8 @@
   --jk-card: rgba(15,12,10,.46);
   --jk-reading: rgba(10,8,7,.8);
   --jk-blur-shell: 8px;
-  --jk-blur-card: 16px;
-  --jk-blur-reading: 20px;
+  --jk-blur-card: 12px;
+  --jk-blur-reading: 14px;
   --jk-saturate: 1.3;
 }
 /* Classical Painting (scene) — Golden oil-painting valley behind glass. Recommended: dark. */
@@ -725,3 +725,12 @@
 @media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="coral"] { --jk-accent: #be123c; --jk-accent-contrast: #ffffff; } }
 :root[data-theme="day"][data-jk-theme="indigo"] { --jk-accent: #4338ca; --jk-accent-contrast: #ffffff; }
 @media (prefers-color-scheme: light) { :root[data-theme="system"][data-jk-theme="indigo"] { --jk-accent: #4338ca; --jk-accent-contrast: #ffffff; } }
+
+/* Mobile: cheaper blur for the default liquid-glass theme (themes.css
+   loads after tokens.css, so the token step-down needs restating here).
+   Frosted/Acrylic keep their intentionally higher blur. */
+@media (max-width: 640px) {
+  :root[data-jk-theme="liquid-glass"] {
+    --jk-blur-shell: 6px; --jk-blur-card: 10px; --jk-blur-reading: 12px;
+  }
+}
