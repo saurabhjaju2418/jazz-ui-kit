@@ -154,5 +154,83 @@ function apply(){r.dataset.jkTheme=t.value;r.dataset.theme=m.value;r.lang=l.valu
   })();
 </script>
 
+<script>
+/* Demo template behaviour: forms never navigate, buttons give feedback,
+   dashboard search filters, language picker translates UI chrome using
+   the kit locale files (English default, never auto-switched). */
+(function () {
+  var status = document.createElement("div");
+  status.className = "jk-toast"; status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite"); status.hidden = true;
+  status.style.cssText = "position:fixed;inset-inline:16px;bottom:16px;z-index:999;width:fit-content;max-width:min(480px,calc(100vw - 32px));padding:12px 16px;border-radius:14px;background:var(--jk-reading,#222);color:var(--jk-text,#fff);border:1px solid var(--jk-border,#555)";
+  document.body.appendChild(status);
+  var timer = null;
+  function toast(msg) {
+    status.textContent = msg; status.hidden = false;
+    clearTimeout(timer); timer = setTimeout(function () { status.hidden = true; }, 3200);
+  }
+  document.querySelectorAll("form").forEach(function (f) {
+    if (f.hasAttribute("data-jk-aurora-form")) return;
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      toast("Saved (demo only — nothing was sent).");
+    });
+  });
+  document.querySelectorAll('button[type="button"]').forEach(function (b) {
+    b.addEventListener("click", function () {
+      var label = (b.getAttribute("aria-label") || b.textContent || "Action")
+        .trim().replace(/\s+/g, " ").slice(0, 48);
+      if (label) toast(label + " (demo).");
+    });
+  });
+  var dashSearch = document.getElementById("dash-search");
+  if (dashSearch) dashSearch.addEventListener("input", function () {
+    var q = dashSearch.value.trim().toLowerCase(), shown = 0;
+    document.querySelectorAll("tbody tr").forEach(function (tr) {
+      var hit = !q || tr.textContent.toLowerCase().includes(q);
+      tr.hidden = !hit; if (hit) shown++;
+    });
+    toast(q ? shown + " project(s) match \u201C" + dashSearch.value.trim() + "\u201D." : "Showing all projects.");
+  });
+  /* Language: translate picker labels + common UI words from locale files. */
+  var KEY_BY_TEXT = { "Theme": "theme", "Language": "language", "Search": "search",
+    "Settings": "settings", "Profile": "profile", "Sign in": "signIn",
+    "Save": "save", "Cancel": "cancel", "Delete": "delete", "Confirm": "confirm",
+    "Menu": "menu", "Close": "close", "Back": "back", "Next": "next" };
+  var targets = [];
+  document.querySelectorAll("button, a, h1, h2, label").forEach(function (el) {
+    if (el.querySelector("select, input")) {
+      var node = el.firstChild;
+      if (node && node.nodeType === 3 && KEY_BY_TEXT[node.textContent.trim()])
+        targets.push({ node: node, en: node.textContent.trim() });
+      return;
+    }
+    var t = el.textContent.trim();
+    if (KEY_BY_TEXT[t] && el.children.length === 0) targets.push({ el: el, en: t });
+  });
+  function applyLang(lang) {
+    if (!lang || lang === "en") {
+      targets.forEach(function (t) {
+        if (t.node) t.node.textContent = t.en; else t.el.textContent = t.en;
+      });
+      return;
+    }
+    fetch("../locales/" + lang + ".json").then(function (r) { return r.json(); })
+      .then(function (data) {
+        var msgs = data.messages || {};
+        targets.forEach(function (t) {
+          var v = msgs[KEY_BY_TEXT[t.en]];
+          if (!v) return;
+          if (t.node) t.node.textContent = v; else t.el.textContent = v;
+        });
+      }).catch(function () { /* locale file missing: English stays */ });
+  }
+  var langSel = document.getElementById("tpl-lang");
+  if (langSel) {
+    langSel.addEventListener("change", function () { applyLang(langSel.value); });
+    if (langSel.value && langSel.value !== "en") applyLang(langSel.value);
+  }
+})();
+</script>
 </body>
 </html>
