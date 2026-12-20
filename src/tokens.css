@@ -51,7 +51,7 @@
 
   /* ---- Semantic status ---- */
   --jk-success: #22c55e; --jk-success-soft: rgba(34, 197, 94, .16);
-  --jk-danger: #ef4444;  --jk-danger-soft: rgba(239, 68, 68, .16);
+  --jk-danger: #dc2626;  --jk-danger-soft: rgba(239, 68, 68, .16);
   --jk-warning: #eab308; --jk-warning-soft: rgba(234, 179, 8, .16);
   --jk-info: #38bdf8;    --jk-info-soft: rgba(56, 189, 248, .16);
 

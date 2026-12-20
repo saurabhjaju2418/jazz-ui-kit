@@ -28,8 +28,8 @@
   transition:stroke-dashoffset .45s ease-out,opacity .3s ease-out}
 .jk-la--otp.jk-la--success .jk-la-fingerprint path{opacity:1;stroke:var(--jk-success,#22c55e)}
 .jk-la--otp.jk-la--error .jk-la-fingerprint path{stroke:var(--jk-danger,#ef4444)}
-.jk-la-otp{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.jk-la-otp input{width:48px;height:56px;text-align:center;font-size:1.35rem;font-weight:700;
+.jk-la-otp{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap;max-width:100%}
+.jk-la-otp input{flex:1 1 0;min-width:0;max-width:48px;height:56px;text-align:center;font-size:1.35rem;font-weight:700;
   border-radius:12px;border:1px solid var(--jk-border,#ffffff55);
   background:var(--jk-reading,rgba(10,8,7,.85));color:inherit}
 .jk-la-otp input[aria-invalid="true"]{border-color:var(--jk-danger,#ef4444)}

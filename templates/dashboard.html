@@ -25,7 +25,7 @@
   .tpl-grid--2{grid-template-columns:repeat(2,1fr)}
   .tpl-grid--3{grid-template-columns:repeat(3,1fr)}
   .tpl-grid--4{grid-template-columns:repeat(4,1fr)}
-  .tpl-split{display:grid;grid-template-columns:260px 1fr;gap:var(--jk-space-5);align-items:start}
+  .tpl-split>*{min-width:0}.tpl-split{display:grid;grid-template-columns:260px 1fr;gap:var(--jk-space-5);align-items:start}
   .tpl-centre{display:grid;place-items:center;min-height:calc(100dvh - 180px)}
   .tpl-narrow{width:min(440px,100%)}
   .tpl-form{display:grid;gap:var(--jk-space-4)}
