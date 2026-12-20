@@ -2345,9 +2345,14 @@ export function Combobox({ label, options, value, defaultValue = "",
   const [active, setActive] = useState(0);
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
-  const filtered = options.filter((o) =>
-    o.label.toLowerCase().includes(text.trim().toLowerCase())
-    || o.value === current);
+  const query = text.trim().toLowerCase();
+  const selectedText = (options.find((o) => o.value === current)?.label ?? "")
+    .toLowerCase();
+  /* Empty query, or the untouched selected label, shows every option;
+     typing filters live (never keep a non-matching selection pinned). */
+  const filtered = (!query || query === selectedText)
+    ? options
+    : options.filter((o) => o.label.toLowerCase().includes(query));
   const choose = (o: OptionData | undefined) => {
     if (!o || o.disabled) return;
     setText(o.label); setOpen(false);
@@ -2370,12 +2375,17 @@ export function Combobox({ label, options, value, defaultValue = "",
           onBlur={() => window.setTimeout(() => setOpen(false), 120)}
           onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0); }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true);
-              setActive((a) => Math.min(a + 1, filtered.length - 1)); }
+            if (e.key === "ArrowDown") { e.preventDefault();
+              if (!open) { setOpen(true); setActive(0); }
+              else setActive((a) => Math.min(a + 1, filtered.length - 1)); }
             if (e.key === "ArrowUp") { e.preventDefault();
-              setActive((a) => Math.max(a - 1, 0)); }
+              if (!open) { setOpen(true); setActive(Math.max(filtered.length - 1, 0)); }
+              else setActive((a) => Math.max(a - 1, 0)); }
+            if (e.key === "Home" && open) { e.preventDefault(); setActive(0); }
+            if (e.key === "End" && open) { e.preventDefault();
+              setActive(Math.max(filtered.length - 1, 0)); }
             if (e.key === "Enter" && open) { e.preventDefault(); choose(filtered[active]); }
-            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Escape" || e.key === "Tab") setOpen(false);
           }} />
         <button type="button" className="jk-combobox__toggle" tabIndex={-1}
           aria-hidden="true" onMouseDown={(e) => { e.preventDefault();
@@ -2384,7 +2394,7 @@ export function Combobox({ label, options, value, defaultValue = "",
           <ul className="jk-listbox" role="listbox" id={listId} aria-label={label}>
             {filtered.length === 0
               ? <li className="jk-listbox__empty" aria-disabled="true">
-                  No matches. Try a different search.</li>
+                  No matches for “{text.trim()}”. Try a different search.</li>
               : filtered.map((o, i) => (
                 <li key={o.value} id={`${listId}-${o.value}`} role="option"
                   aria-selected={o.value === current}

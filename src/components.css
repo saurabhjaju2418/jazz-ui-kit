@@ -1050,7 +1050,11 @@ button.jk-pill[aria-pressed="true"], button.jk-chip[aria-pressed="true"] {
   overflow-y: auto; }
 
 /* ---- Combobox / MultiSelect / TagInput / listbox ---- */
+.jk-card:focus-within { position: relative; z-index: 30; }
 .jk-combobox { position: relative; display: block; }
+.jk-combobox .jk-input { width: 100%; box-sizing: border-box;
+  padding-inline-end: 52px; }
+.jk-listbox[hidden] { display: none; }
 .jk-combobox__toggle { position: absolute; inset-inline-end: var(--jk-space-2);
   top: 50%; transform: translateY(-50%); width: var(--jk-target-sm);
   min-height: var(--jk-target-sm); border: 0; background: none;
@@ -1058,7 +1062,10 @@ button.jk-pill[aria-pressed="true"], button.jk-chip[aria-pressed="true"] {
 .jk-listbox { position: absolute; z-index: var(--jk-z-pop);
   inset-inline: 0; top: calc(100% + 4px); list-style: none; margin: 0;
   padding: var(--jk-space-1); max-height: 280px; overflow-y: auto;
-  background: var(--jk-reading); border: 1px solid var(--jk-border);
+  /* Opaque: reading tier composited over solid, so text behind the
+     dropdown never bleeds through the glass. */
+  background: linear-gradient(var(--jk-reading), var(--jk-reading)), var(--jk-solid);
+  border: 1px solid var(--jk-border);
   border-radius: var(--jk-radius-control); box-shadow: var(--jk-shadow-pop); }
 .jk-listbox__option { min-height: var(--jk-target); display: flex;
   align-items: center; gap: var(--jk-space-1);
