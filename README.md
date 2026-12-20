@@ -2,13 +2,13 @@
 
 # Jazz UI Kit
 
-### Liquid-glass design system for the web — 165 components, 44 themes, 22 languages, one AI command
+### Liquid-glass design system for the web — 172 components, 44 themes, 22 languages, one AI command
 
 **React + TypeScript and vanilla CSS · zero runtime dependencies · accessible by default**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Version](https://img.shields.io/badge/version-1.4.0-blue.svg)](./package.json)
-[![Components](https://img.shields.io/badge/components-165-8b5cf6.svg)](#component-inventory-165-implemented)
+[![Components](https://img.shields.io/badge/components-172-8b5cf6.svg)](#component-inventory-172-implemented)
 [![Themes](https://img.shields.io/badge/themes-44-9333ea.svg)](#themes)
 [![Icons](https://img.shields.io/badge/icons-160%20original-0ea5e9.svg)](#icons)
 [![i18n](https://img.shields.io/badge/i18n-22%20languages%20(RTL)-f59e0b.svg)](#internationalisation)
@@ -42,7 +42,7 @@ server-rendered page, and a single self-contained HTML file.
 
 | Feature | What's included |
 |---|---|
-| Components | **165 implemented** — 111 core + 52 login/theme/dashboard/header/footer/sidebar/navbar/breadcrumb variants |
+| Components | **172 implemented** — 111 core + 52 variants + 2 aurora + 7 animated logins |
 | Icons | **160 original** SVG icons, 24×24, 1.75px stroke |
 | Themes | **44 themes** — 14 gem, 10 material, 20 scene; ThemePicker on every website |
 | Modes | Dark / Day / System, preserved user choice |
@@ -72,7 +72,7 @@ server-rendered page, and a single self-contained HTML file.
   theme pickers (list/dock/floating/preview/switcher), dashboard widgets,
   header, footer, sidebar, navbar, breadcrumbs + animation presets.
   See [docs/variants.md](./docs/variants.md).
-- **Honest status** — 165 components are implemented in `src/` (111 core in
+- **Honest status** — 172 components are implemented in `src/` (111 core in
   `src/components.tsx` + 52 variants in `src/variants.tsx`, React + `jk-*`
   CSS classes; Glass* aliases not counted). Nothing is dressed up as
   shipped when it is not.
@@ -259,14 +259,14 @@ Take only the components your site needs — not the whole kit:
 
 Full guide: [`docs/pick-what-you-need.md`](docs/pick-what-you-need.md).
 
-## Component inventory (165 implemented)
+## Component inventory (172 implemented)
 
 **How to read the Status column — this is the honest part:**
 
 - **✅ Implemented** — in `src/`: a React export from `src/index.ts`
   (components in `src/components.tsx`) with matching `jk-*` CSS classes in
-  `src/components.css` / `src/variants.css` for vanilla use. 165 exported
-  component functions (111 core + 52 variants + 2 aurora),
+  `src/components.css` / `src/variants.css` for vanilla use. 172 exported
+  component functions (111 core + 52 variants + 2 aurora + 7 animated logins),
   plus 9 `Glass*` aliases (`GlassShell`, `GlassCard`, `GlassButton`, …)
   for liquid-glass-ui compatibility — aliases are **not** counted.
 - The previously documented-only patterns (password, OTP, date/time,
@@ -440,9 +440,26 @@ Full guide: [`docs/pick-what-you-need.md`](docs/pick-what-you-need.md).
 | 163 | BreadcrumbBack | Breadcrumbs variant | ✅ Implemented |
 | 164 | AuroraBackground | Aurora login | ✅ Implemented |
 | 165 | AuroraLogin | Aurora login | ✅ Implemented |
+| 166 | OtpFingerprintLogin | Animated login | ✅ Implemented |
+| 167 | PasswordMorphLogin | Animated login | ✅ Implemented |
+| 168 | TorchHaloLogin | Animated login | ✅ Implemented |
+| 169 | LampPullLogin | Animated login | ✅ Implemented |
+| 170 | GlassParallaxLogin | Animated login | ✅ Implemented |
+| 171 | WaveLabelLogin | Animated login | ✅ Implemented |
+| 172 | ElectricBorderLogin | Animated login | ✅ Implemented |
 
 Full catalogue with markup, states and ARIA for every row:
 [docs/components.md](./docs/components.md).
+
+## Animated Login pack
+
+Seven sign-in animations where motion carries meaning — OTP fingerprint
+draw, password strength + morphing button, legible torch halo, lamp-pull
+theme flip, glass parallax success, wave floating labels and an electric
+embossed border (plus Aurora Login). Dummy demo passwords are labelled;
+real apps authenticate server-side. See
+[docs/login-animations.md](./docs/login-animations.md) and the
+[live demo section](https://saurabhjaju2418.github.io/jazz-ui-kit/demo/#login-animations).
 
 ## Icons
 
@@ -581,7 +598,7 @@ Details and customisation notes: [docs/templates.md](./docs/templates.md).
 | [docs/ui-rules.md](./docs/ui-rules.md) | The 7 UI design rules, with do/don't for each |
 | [docs/accessibility.md](./docs/accessibility.md) | Contrast, focus, keyboard, ARIA, reduced motion/transparency |
 | [docs/i18n.md](./docs/i18n.md) | i18n library: 22 languages, RTL, plurals, Intl formatting, React hook, vanilla JS |
-| [docs/components.md](./docs/components.md) | Full 165-component catalogue |
+| [docs/components.md](./docs/components.md) | Full 172-component catalogue |
 | [docs/templates.md](./docs/templates.md) | The six page templates |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How to contribute, and the rules a PR must pass |
 
@@ -604,7 +621,7 @@ Install into any project (never overwrites an existing `AGENTS.md`):
 ./ai/install.sh /path/to/your-project
 ```
 
-`ai/component-index.json` is the machine-readable catalogue: all 165
+`ai/component-index.json` is the machine-readable catalogue: all 172
 components with categories and CSS classes, 160 icon names, 44 themes,
 tokens and rules.
 

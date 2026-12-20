@@ -1,6 +1,6 @@
 # Component Catalogue
 
-165 components are **✅ implemented** in `src/` — React exports from
+172 components are **✅ implemented** in `src/` — React exports from
 `src/index.ts` (source: `src/components.tsx`, counted as exported
 component functions; 9 Glass* aliases not counted) with matching `jk-*`
 CSS classes in `src/components.css` for vanilla HTML. The patterns that
@@ -608,3 +608,19 @@ Living aurora login. Full guide: [docs/aurora.md](./aurora.md).
   explained `role="alert"` error; correct = colour flood + split-text
   welcome. Demo password `aurora` (labelled, dummy only) or wire
   `onAuthenticate` to a server. Vanilla: `src/aurora.vanilla.js`.
+
+## Animated login pack (7) — `src/login-animations.tsx` + `src/login-animations.css`
+
+- **OtpFingerprintLogin:** fingerprint strokes draw as the 6-digit code fills; paste, auto-advance, explained error.
+- **PasswordMorphLogin:** live strength meter; button morphs to a loader, then a success check.
+- **TorchHaloLogin:** pointer torch halo over a dark scene; the card surface stays legible.
+- **LampPullLogin:** pull the cord (a real button, `aria-pressed`) to flip lamp light/dark inside the card.
+- **GlassParallaxLogin:** glass orbs + card parallax with the pointer; success separates the layers.
+- **WaveLabelLogin:** floating labels wave up letter by letter on focus/fill.
+- **ElectricBorderLogin:** embossed card, travelling electric border that charges faster on focus.
+
+All seven: real labels, `aria-invalid` + explained `role="alert"` errors,
+`role="status"` success, show/hide password where applicable, 48px targets,
+labelled dummy demo passwords, `prefers-reduced-motion` still state and
+`prefers-reduced-transparency` solid fallback. Vanilla driver:
+`src/login-animations.vanilla.js`. Full guide: [login-animations.md](./login-animations.md).

@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,40 50,95 5,40' fill='%23f59e0b'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jazz UI Kit — Demo</title>
-<meta name="description" content="Jazz UI Kit demo: 163 liquid-glass components, 160 original icons, 44 themes with a live ThemePicker, wallpapers, Dark/Day/System modes. Zero dependencies, no CDN, no external fonts.">
+<meta name="description" content="Jazz UI Kit demo: 172 liquid-glass components, 160 original icons, 44 themes with a live ThemePicker, wallpapers, Dark/Day/System modes. Zero dependencies, no CDN, no external fonts.">
 <script>
 /* Restore saved mode/theme before first paint (demo only). */
 try {
@@ -154,6 +154,7 @@ margin-inline:auto;background:var(--jk-reading);border-radius:var(--jk-radius-pi
 <link rel="stylesheet" href="../src/components.css">
 <link rel="stylesheet" href="../src/variants.css">
 <link rel="stylesheet" href="../src/aurora.css">
+<link rel="stylesheet" href="../src/login-animations.css">
 
 <style>
 /* Demo-only layout (prefix: demo-). Uses kit tokens with safe fallbacks. */
@@ -1173,6 +1174,88 @@ console.log(JazzIcons.names().length); // 160</code></pre>
           </div>
         </section>
       </div>
+    </div>
+  </section>
+
+
+  <section class="demo-section" id="login-animations" aria-labelledby="login-animations-h">
+    <h2 id="login-animations-h">Animated Login pack (7)</h2>
+    <p>Animation that carries meaning: fingerprint OTP, morphing password
+      button, legible torch halo, lamp-pull theme flip, glass parallax,
+      wave labels and an electric embossed border. All dummy data with
+      labelled demo passwords; reduced-motion gets a still state.</p>
+    <div class="demo-grid">
+      <section class="jk-la jk-la--otp jk-la--idle" data-jk-la data-demo-password="123456" aria-label="OTP fingerprint demo">
+        <svg class="jk-la-fingerprint" viewBox="0 0 100 100" aria-hidden="true"><path d="M 8 88 V 52 a 42 42 0 0 1 84 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 16 88 V 52 a 34 34 0 0 1 68 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 24 88 V 52 a 26 26 0 0 1 52 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 32 88 V 52 a 18 18 0 0 1 36 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/><path d="M 40 88 V 52 a 10 10 0 0 1 20 0 V 88" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100"/></svg>
+        <h2>Verify it's you</h2><p class="jk-muted">OtpFingerprintLogin · fingerprint draws as you type. Demo only — code is “123456” (dummy data).</p>
+        <form novalidate><div class="jk-la-otp" role="group" aria-label="6-digit code"><input inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 2 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 3 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 4 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 5 of 6"><input inputmode="numeric" autocomplete="off" aria-label="Digit 6 of 6"></div>
+        <p class="jk-error" id="la-otp-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
+        <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
+        <button class="jk-button jk-button--primary jk-la-submit" type="submit" disabled>Verify</button></form></section>
+      <section class="jk-la jk-la--morph jk-la--idle" data-jk-la data-demo-password="Jazz@2026" aria-label="Password morph demo">
+        <h2>Welcome back</h2><p class="jk-muted">PasswordMorphLogin · strength meter, button morphs to loader then check.</p>
+        <form novalidate><div class="jk-field"><label for="la-morph-email">Email</label>
+          <input class="jk-input" id="la-morph-email" name="email" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+        <div class="jk-field"><label for="la-morph-password">Password</label>
+          <span class="jk-la-password"><input class="jk-input" id="la-morph-password" name="password" type="password" data-jk-la-password autocomplete="current-password" required aria-describedby="la-morph-hint la-morph-error">
+          <button type="button" class="jk-la-eye" aria-pressed="false" aria-label="Show password">Show</button></span>
+          <span class="jk-hint" id="la-morph-hint">Demo only — password is “Jazz@2026” (dummy data).</span></div>
+        <div class="jk-la-strength" aria-live="polite"><span class="jk-la-strength__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span data-jk-la-strength-text>Use 12+ characters with upper, lower, number and symbol.</span></div>
+        <p class="jk-error" id="la-morph-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
+        <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
+        <button class="jk-button jk-button--primary jk-la-morph-button" type="submit" aria-label="Sign in"><span class="jk-la-morph-button__label">Sign in</span></button></form></section>
+      <div class="jk-la-torch-wrap"><section class="jk-la jk-la--torch jk-la--idle" data-jk-la data-demo-password="torch" aria-label="Welcome back demo">
+        <span class="jk-la-halo" aria-hidden="true"></span><h2>Welcome back</h2><p class="jk-muted">TorchHaloLogin · move your pointer, form stays readable.</p>
+        <form novalidate><div class="jk-field"><label for="la-torch-email">Email</label>
+          <input class="jk-input" id="la-torch-email" name="email" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+        <div class="jk-field"><label for="la-torch-password">Password</label>
+          <span class="jk-la-password"><input class="jk-input" id="la-torch-password" name="password" type="password" data-jk-la-password autocomplete="current-password" required aria-describedby="la-torch-hint la-torch-error">
+          <button type="button" class="jk-la-eye" aria-pressed="false" aria-label="Show password">Show</button></span>
+          <span class="jk-hint" id="la-torch-hint">Demo only — password is “torch” (dummy data).</span></div><p class="jk-error" id="la-torch-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
+        <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
+        <button class="jk-button jk-button--primary jk-la-submit" type="submit">Sign in</button></form></section></div>
+      <section class="jk-la jk-la--lamp jk-la--idle" data-jk-la data-demo-password="lamp" aria-label="Welcome back demo">
+        <div class="jk-la-lamp" data-lit><span class="jk-la-lamp__shade" aria-hidden="true"></span><span class="jk-la-lamp__bulb" aria-hidden="true"></span>
+        <button type="button" class="jk-la-lamp__cord" aria-pressed="true" aria-label="Pull cord to turn the lamp off"><span aria-hidden="true"></span></button></div><h2>Welcome back</h2><p class="jk-muted">LampPullLogin · pull the cord to flip the light.</p>
+        <form novalidate><div class="jk-field"><label for="la-lamp-email">Email</label>
+          <input class="jk-input" id="la-lamp-email" name="email" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+        <div class="jk-field"><label for="la-lamp-password">Password</label>
+          <span class="jk-la-password"><input class="jk-input" id="la-lamp-password" name="password" type="password" data-jk-la-password autocomplete="current-password" required aria-describedby="la-lamp-hint la-lamp-error">
+          <button type="button" class="jk-la-eye" aria-pressed="false" aria-label="Show password">Show</button></span>
+          <span class="jk-hint" id="la-lamp-hint">Demo only — password is “lamp” (dummy data).</span></div><p class="jk-error" id="la-lamp-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
+        <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
+        <button class="jk-button jk-button--primary jk-la-submit" type="submit">Sign in</button></form></section>
+      <div class="jk-la-parallax-wrap"><span class="jk-la-orb jk-la-orb--a" aria-hidden="true"></span><span class="jk-la-orb jk-la-orb--b" aria-hidden="true"></span><section class="jk-la jk-la--parallax jk-la--idle" data-jk-la data-demo-password="glass" aria-label="Welcome back demo">
+        <h2>Welcome back</h2><p class="jk-muted">GlassParallaxLogin · glass layers drift with your pointer.</p>
+        <form novalidate><div class="jk-field"><label for="la-parallax-email">Email</label>
+          <input class="jk-input" id="la-parallax-email" name="email" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+        <div class="jk-field"><label for="la-parallax-password">Password</label>
+          <span class="jk-la-password"><input class="jk-input" id="la-parallax-password" name="password" type="password" data-jk-la-password autocomplete="current-password" required aria-describedby="la-parallax-hint la-parallax-error">
+          <button type="button" class="jk-la-eye" aria-pressed="false" aria-label="Show password">Show</button></span>
+          <span class="jk-hint" id="la-parallax-hint">Demo only — password is “glass” (dummy data).</span></div><p class="jk-error" id="la-parallax-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
+        <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
+        <button class="jk-button jk-button--primary jk-la-submit" type="submit">Sign in</button></form></section></div>
+      <section class="jk-la jk-la--wave jk-la--idle" data-jk-la data-demo-password="wave" aria-label="Wave label demo">
+        <h2>Welcome back</h2><p class="jk-muted">WaveLabelLogin · labels wave up letter by letter.</p>
+        <form novalidate><div class="jk-la-wave"><input id="la-wave-email" name="email" type="email" autocomplete="username" required placeholder=" " aria-describedby="la-wave-hint la-wave-error">
+        <label for="la-wave-email" aria-label="Email"><span aria-hidden="true" style="transition-delay:0ms">E</span><span aria-hidden="true" style="transition-delay:30ms">m</span><span aria-hidden="true" style="transition-delay:60ms">a</span><span aria-hidden="true" style="transition-delay:90ms">i</span><span aria-hidden="true" style="transition-delay:120ms">l</span></label></div>
+        <div class="jk-la-wave"><input id="la-wave-password" name="password" type="password" autocomplete="current-password" required placeholder=" " aria-describedby="la-wave-hint la-wave-error">
+        <label for="la-wave-password" aria-label="Password"><span aria-hidden="true" style="transition-delay:0ms">P</span><span aria-hidden="true" style="transition-delay:30ms">a</span><span aria-hidden="true" style="transition-delay:60ms">s</span><span aria-hidden="true" style="transition-delay:90ms">s</span><span aria-hidden="true" style="transition-delay:120ms">w</span><span aria-hidden="true" style="transition-delay:150ms">o</span><span aria-hidden="true" style="transition-delay:180ms">r</span><span aria-hidden="true" style="transition-delay:210ms">d</span></label></div>
+        <span class="jk-hint" id="la-wave-hint">Demo only — password is “wave” (dummy data).</span>
+        <p class="jk-error" id="la-wave-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
+        <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
+        <button class="jk-button jk-button--primary jk-la-submit" type="submit">Sign in</button></form></section>
+      <section class="jk-la jk-la--electric jk-la--idle" data-jk-la data-demo-password="electric" aria-label="Welcome back demo">
+        <svg class="jk-la-electric-svg" aria-hidden="true" preserveAspectRatio="none"><rect x="2" y="2" rx="20" fill="none" pathLength="100"/></svg><h2>Welcome back</h2><p class="jk-muted">ElectricBorderLogin · embossed card, border charges on focus.</p>
+        <form novalidate><div class="jk-field"><label for="la-electric-email">Email</label>
+          <input class="jk-input" id="la-electric-email" name="email" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+        <div class="jk-field"><label for="la-electric-password">Password</label>
+          <span class="jk-la-password"><input class="jk-input" id="la-electric-password" name="password" type="password" data-jk-la-password autocomplete="current-password" required aria-describedby="la-electric-hint la-electric-error">
+          <button type="button" class="jk-la-eye" aria-pressed="false" aria-label="Show password">Show</button></span>
+          <span class="jk-hint" id="la-electric-hint">Demo only — password is “electric” (dummy data).</span></div><p class="jk-error" id="la-electric-error" data-jk-la-error role="alert" hidden>That password does not match. Check it and try again.</p>
+        <p class="jk-la-success" data-jk-la-success role="status" hidden>✓ Signed in. Welcome!</p>
+        <button class="jk-button jk-button--primary jk-la-submit" type="submit">Sign in</button></form></section>
     </div>
   </section>
 
@@ -2309,5 +2392,6 @@ renderI18n();
 })();
 </script>
 <script src="../src/aurora.vanilla.js"></script>
+<script src="../src/login-animations.vanilla.js"></script>
 </body>
 </html>

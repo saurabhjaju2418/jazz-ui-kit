@@ -15,7 +15,7 @@ test("aurora exports both components, re-exported from index", () => {
     assert.ok(index.includes(name), `index: ${name}`);
     assert.ok(catalogue.components.some((c) => c.name === name), `catalogue: ${name}`);
   }
-  assert.equal(catalogue.components.length, 165);
+  assert.equal(catalogue.components.length, 172);
 });
 test("states: typing pulse, error storm+shake, success flood+split text", () => {
   for (const s of ['"idle"', '"typing"', '"error"', '"success"']) assert.ok(src.includes(s), s);

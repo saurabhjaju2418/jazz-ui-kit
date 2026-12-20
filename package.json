@@ -1,6 +1,6 @@
 {
   "author": "Saurabh Jaju",
-  "description": "Jazz UI Kit \u2014 liquid-glass design system: 165 accessible React + CSS components (incl. 52 login/theme/dashboard/header/footer/sidebar/navbar/breadcrumb variants), 160 original icons, 44 themes, Dark/Day/System, i18n 22 languages RTL.",
+  "description": "Jazz UI Kit — liquid-glass design system: 172 accessible React + CSS components (incl. 52 login/theme/dashboard/header/footer/sidebar/navbar/breadcrumb variants), 160 original icons, 44 themes, Dark/Day/System, i18n 22 languages RTL.",
   "devDependencies": {
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
@@ -19,7 +19,10 @@
     "./variants": "./src/variants.tsx",
     "./aurora.css": "./src/aurora.css",
     "./aurora": "./src/aurora.tsx",
-    "./aurora.vanilla.js": "./src/aurora.vanilla.js"
+    "./aurora.vanilla.js": "./src/aurora.vanilla.js",
+    "./login-animations.css": "./src/login-animations.css",
+    "./login-animations": "./src/login-animations.tsx",
+    "./login-animations.vanilla.js": "./src/login-animations.vanilla.js"
   },
   "files": [
     "src",
@@ -51,7 +54,7 @@
   "scripts": {
     "demo": "node -e \"console.log('Open demo/index.html (built separately) or import src/tokens.css + src/components.css in any page. React: import { Button } from \\\"jazz-ui-kit\\\".')\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --test tests/security.test.mjs tests/datagrid.test.mjs tests/pick.test.mjs tests/variants.test.mjs tests/aurora.test.mjs",
+    "test": "node --test tests/security.test.mjs tests/datagrid.test.mjs tests/pick.test.mjs tests/variants.test.mjs tests/aurora.test.mjs tests/login-animations.test.mjs",
     "pick": "node scripts/pick.mjs"
   },
   "sideEffects": [
@@ -59,7 +62,7 @@
   ],
   "type": "module",
   "types": "src/index.ts",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "bin": {
     "jazz-pick": "scripts/pick.mjs"
   }

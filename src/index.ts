@@ -5,6 +5,7 @@
      import "jazz-ui-kit/components.css";
      import "jazz-ui-kit/variants.css"; // variant pack (login/themes/dashboard/…)
      import "jazz-ui-kit/aurora.css"; // Aurora Login animation
+     import "jazz-ui-kit/login-animations.css"; // Animated Login pack
    Mode + theme: <html data-theme="dark|day|system" data-jk-theme="sapphire">
    (44 themes: 14 gem, 10 material, 20 scene — see src/themes.ts) */
 
@@ -91,3 +92,14 @@ export type {
 /* aurora pack (+2): living aurora background + reactive login */
 export { AuroraBackground, AuroraLogin } from "./aurora";
 export type { AuroraState, AuroraBackgroundProps, AuroraLoginProps, AuroraLoginLabels } from "./aurora";
+
+/* animated login pack (+7): fingerprint OTP, morph button, torch halo,
+   lamp pull, glass parallax, wave labels, electric border */
+export {
+  OtpFingerprintLogin, PasswordMorphLogin, TorchHaloLogin, LampPullLogin,
+  GlassParallaxLogin, WaveLabelLogin, ElectricBorderLogin,
+  passwordStrength, LOGIN_ANIMATION_NAMES,
+} from "./login-animations";
+export type {
+  LoginAnimState, LoginAnimLabels, AnimatedLoginProps, OtpFingerprintLoginProps,
+} from "./login-animations";
