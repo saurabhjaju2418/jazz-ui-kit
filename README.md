@@ -268,7 +268,7 @@ Full guide: [`docs/pick-what-you-need.md`](docs/pick-what-you-need.md).
 - **✅ Implemented** — in `src/`: a React export from `src/index.ts`
   (components in `src/components.tsx`) with matching `jk-*` CSS classes in
   `src/components.css` / `src/variants.css` for vanilla use. 182 exported
-  component functions (111 core + 52 variants + 2 aurora + 7 animated logins),
+  component functions (111 core + 52 variants + 2 aurora + 7 animated logins + 10 agent flow),
   plus 9 `Glass*` aliases (`GlassShell`, `GlassCard`, `GlassButton`, …)
   for liquid-glass-ui compatibility — aliases are **not** counted.
 - The previously documented-only patterns (password, OTP, date/time,

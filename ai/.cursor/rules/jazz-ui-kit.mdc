@@ -6,7 +6,7 @@ alwaysApply: true
 <!-- Skill: jazz-liquid-glass · Claude Code /jazz-glass (alias /jazz-ui) · Cursor /use-jazz-glass -->
 # Jazz UI Kit — AI agent guide
 
-Liquid-glass design system by Saurabh Jaju: **111 implemented React + CSS
+Liquid-glass design system by Saurabh Jaju: **182 implemented React + CSS
 components, 160 original icons, 44 themes** (14 gem, 10 material,
 20 scene) with a ThemePicker on every website, Dark/Day/System modes,
 i18n library in 22 languages (Arabic/Urdu RTL), zero runtime
@@ -48,7 +48,7 @@ Set once on `<html>`:
 44 theme presets below (default `liquid-glass`). Legacy `data-gem`
 (14 gems) still works; `data-jk-theme` wins if both are set.
 
-## Component catalogue (111)
+## Component catalogue (182)
 
 - **Layout & surfaces:** Scene, Container, Shell, Card, Reading, Divider, Sidebar, Hero, Footer
 - **Data display:** Kbd, Avatar, Table, Stat, ChartBars, DonutChart, List, Timeline, PricingCard, CalendarChip, Accordion

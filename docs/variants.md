@@ -2,8 +2,8 @@
 
 Simple, ready-made variants for the parts every website needs — with dummy
 data by default, so they render instantly; pass props to make them real.
-Import `src/variants.css` after `components.css`. Total kit: **165
-components** (111 core + 52 variants), 160 icons, 44 themes, 22 languages.
+Import `src/variants.css` after `components.css`. Total kit: **182
+components** (111 core + 52 variants + 2 aurora + 7 animated logins + 10 agent flow), 160 icons, 44 themes, 22 languages.
 
 ```tsx
 import "jazz-ui-kit/tokens.css";
