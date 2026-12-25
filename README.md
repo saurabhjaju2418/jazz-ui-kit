@@ -39,6 +39,61 @@ long text and forms, hairline borders, a specular top edge, soft shadows,
 components **and** plain CSS classes, so the same look works in a Vite app, a
 server-rendered page, and a single self-contained HTML file.
 
+## New here? Plain-English guide (no coding knowledge needed first)
+
+**What is this for?** Jazz UI Kit is a ready-made box of website building
+blocks — buttons, cards, forms, tables, menus and more — that already look
+beautiful together, like frosted glass over a painting. Instead of designing
+every button from zero, you pick a ready block and put it in your website.
+
+**Who should use it?** Anyone making a website or app: a student making a
+portfolio, a shop owner making a page, a developer making a dashboard, or a
+non-technical person asking an AI tool or a developer to build the site.
+You do **not** need to understand all 182 components. Start with one.
+
+**Step by step — copy one component (example: a login button)**
+
+1. Open the live demo: https://jazz-ui-kit.pages.dev/ (or the `demo/` folder).
+2. Scroll to **Component gallery** and find the block you like, for example a
+   button, a card or a login form. Tap it, type in it, resize your phone —
+   everything you see is a working example, not a picture.
+3. Under that block you will see four buttons:
+   - **Copy HTML** — use this for a normal web page (`.html` file). Paste the
+     copied code where you want the block to appear.
+   - **Copy React** — use this only if your project is a React app. Paste it
+     into a React component file (`.tsx` / `.jsx`).
+   - **Copy CSS** — this is the "look" (colours, glass, spacing). Paste it
+     into your stylesheet (`.css` file), or press **Download CSS** to get it
+     as a ready file and link that file from your page.
+   Simple rule: **HTML = the block itself, CSS = how it looks, React = the
+   same block for React apps.** A block needs its CSS once; after that you can
+   copy the HTML many times.
+4. Change the words inside the copied code (for example `Login` to
+   `Order now`). Keep the class names (words starting with `jk-`) as they are —
+   they connect the block to its look.
+5. Want a different colour mood? Pick one of the 44 themes and Dark / Day /
+   System at the top of the demo first, then copy — the copied CSS follows
+   your chosen theme. One theme per website keeps it calm and readable.
+6. Want another language? The kit speaks 22 languages (including Hindi,
+   Marathi and right-to-left Arabic/Urdu). English is the default; the
+   visitor picks their own mother tongue — the kit never switches by itself.
+
+**Background, in simple words:** the colourful painting sits *behind*
+everything. Blocks float above it on frosted glass, and long text sits on a
+more solid "reading" card, so words stay easy to read. The painting is
+decoration only — your text never sits directly on it.
+
+**Privacy:** browsing the demo and copying components uploads nothing. Copy
+buttons only put text on your own clipboard, and Download CSS only saves a
+file to your own device. There is no account, no tracking and no paid service.
+
+**Example journey:** "I need a login page for my shop." → Open the demo →
+find a login variant you like → press **Copy HTML** and paste it into
+`login.html` → press **Download CSS** once and link the file → change the
+heading to your shop name. Done — glass look, phone-friendly, no design work.
+
+---
+
 ## Features
 
 | Feature | What's included |
@@ -269,6 +324,7 @@ Full guide: [`docs/pick-what-you-need.md`](docs/pick-what-you-need.md).
   (components in `src/components.tsx`) with matching `jk-*` CSS classes in
   `src/components.css` / `src/variants.css` for vanilla use. 182 exported
   component functions (111 core + 52 variants + 2 aurora + 7 animated logins + 10 agent flow),
+
   plus 9 `Glass*` aliases (`GlassShell`, `GlassCard`, `GlassButton`, …)
   for liquid-glass-ui compatibility — aliases are **not** counted.
 - The previously documented-only patterns (password, OTP, date/time,
