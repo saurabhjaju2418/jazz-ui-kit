@@ -1,0 +1,67 @@
+# OPTIONAL / self-hosting only. Live site is Cloudflare Pages (free):
+# https://jazz-ui-kit.pages.dev/
+# Image "jazz-ui-kit:local" is the local Docker image name, so kind/minikube can
+# use it after `kind load docker-image` / `minikube image load`.
+# For a real cluster, push the image to a registry you own and change
+# the image name + tag below. No secrets are needed for this static site.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jazz-ui-kit
+  labels:
+    app: jazz-ui-kit
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jazz-ui-kit
+  template:
+    metadata:
+      labels:
+        app: jazz-ui-kit
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: jazz-ui-kit:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}

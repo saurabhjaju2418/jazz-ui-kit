@@ -1,0 +1,44 @@
+# Ready-to-use CI workflow for Jazz UI Kit.
+# WHY IS THIS IN docs/ci/ AND NOT .github/workflows/?
+# The Muse GitHub App cannot push files under .github/workflows/ via the API.
+# To enable CI, copy this file yourself (one time):
+#   mkdir -p .github/workflows && cp docs/ci/ci.yml .github/workflows/ci.yml
+# then commit and push. No secrets are needed; nothing is deployed by CI.
+# Live deploy stays Cloudflare Pages. CI only checks: build/test + Docker image.
+name: CI (build, test, docker)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dev dependencies (TypeScript types only)
+        run: npm install --no-audit --no-fund
+      - name: Run tests
+        run: npm test
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build Docker image
+        run: docker build -t jazz-ui-kit:ci .
+      - name: Run container and smoke-test it
+        run: |
+          docker run -d --name smoke -p 8080:8080 jazz-ui-kit:ci
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8080/healthz && break || sleep 1; done
+          curl -fsS http://127.0.0.1:8080/healthz && curl -fsS http://127.0.0.1:8080/demo/ | grep -qi "copy"
+          docker rm -f smoke

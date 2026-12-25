@@ -1,0 +1,23 @@
+# Example only — change the host to a domain you own, and only apply
+# this if your cluster has an ingress controller (e.g. ingress-nginx).
+# For local kind/minikube testing you do NOT need this file;
+# use `kubectl port-forward` instead (see the deployment guide).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jazz-ui-kit
+  labels:
+    app: jazz-ui-kit
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: jazz-ui-kit.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jazz-ui-kit
+                port:
+                  number: 80

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jazz-ui-kit
+  labels:
+    app: jazz-ui-kit
+spec:
+  type: ClusterIP
+  selector:
+    app: jazz-ui-kit
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
