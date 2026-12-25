@@ -215,6 +215,18 @@ background:var(--jk-sunken,rgba(0,0,0,.28));padding:12px;display:grid;gap:8px;al
 .demo-danger-zone{border-top:1px solid var(--jk-border-soft,rgba(255,235,200,.22));padding-top:16px;margin-top:16px;
 display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .demo-footer{color:var(--jk-text-faint,rgba(255,255,255,.6));font-size:.875rem;text-align:center}
+/* JK-COPY-BUTTONS v1: per-component copy/download toolbar (demo only).
+   Uses kit tokens so Dark/Day/System + every theme keep working. */
+.jk-copy-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;
+padding-top:12px;border-top:1px solid var(--jk-border-soft,rgba(255,235,200,.22))}
+.jk-copy-toolbar--section{margin-top:0;padding:10px 12px;border:1px solid var(--jk-border-soft,rgba(255,235,200,.22));
+border-radius:var(--jk-radius-card,16px);background:var(--jk-card,rgba(15,12,10,.55))}
+.jk-copy-toolbar__label{font-size:.875rem;font-weight:700;color:var(--jk-text-muted,rgba(255,255,255,.78));
+margin-inline-end:auto;overflow-wrap:anywhere}
+.jk-copy-toolbar .jk-button{min-height:48px}
+.jk-copy-toolbar .jk-button[aria-busy="true"]{opacity:.6;cursor:progress}
+@media(max-width:640px){.jk-copy-toolbar__label{flex:1 1 100%;margin-inline-end:0}
+.jk-copy-toolbar .jk-button{flex:1 1 42%}}
 svg{flex:none}
 .jk-nav__brand [data-jazz-icon]{display:inline-grid;place-items:center;line-height:0;flex:none}
 .jk-nav__brand svg{display:block}
@@ -468,7 +480,9 @@ svg{flex:none}
     <h2 id="components-h">Component gallery</h2>
     <p>111 core components (of 182 in the full kit) with live examples using the real <code>jk-*</code> classes from
       <code>../src/components.css</code> (with an inline fallback if that file is missing).
-      Switch Dark / Day / System and any theme above — every component follows.</p>
+      Switch Dark / Day / System and any theme above — every component follows.
+      Every section and component card has Copy HTML, Copy React, Copy CSS
+      and Download CSS buttons.</p>
 
     <div class="demo-grid demo-grid--wide">
       <article class="jk-card">
@@ -2731,6 +2745,568 @@ renderI18n();
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+})();
+</script>
+<script data-jk-copy-buttons="v1">
+/* ===== JK-COPY-BUTTONS v1 =====
+   Generic per-component copy/download toolbars for this demo.
+   Every .demo-section, every .demo-grid child (component card/block) and
+   every direct component block of a section gets one toolbar:
+     Copy HTML   - that block's markup, exactly as rendered (toolbar removed)
+     Copy React  - the same markup converted to JSX (className, htmlFor,
+                   style objects, defaultValue/defaultChecked, self-closing
+                   void elements) with the CSS imports to add
+     Copy CSS    - full tokens.css + themes.css (variables + all 44 themes)
+                   PLUS only the rules from the relevant src/*.css files
+                   whose selectors use a class present in that block,
+                   plus matching demo-* helper rules from this page.
+                   If no rule matches, the full relevant CSS bundle is
+                   used instead and the file header + toast say so.
+     Download CSS - the same CSS as a .css file named after the component.
+   Interactive elements (button/a/input/...) never get a nested toolbar;
+   their section toolbar covers them. Clipboard uses the async Clipboard
+   API with a textarea + execCommand fallback; feedback reuses #toast.
+   Theme/i18n state is never touched. */
+(function () {
+  "use strict";
+  var MARKER = "jk-copy-buttons-v1";
+  if (document.querySelector("[data-jk-copy-toolbar]")) return;
+
+  /* ---------- toast (reuses the demo toast, role=status) ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3600);
+  }
+
+  /* ---------- naming ---------- */
+  function slugify(s) {
+    return String(s || "component").toLowerCase()
+      .replace(/&[a-z]+;/g, " ").replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "").slice(0, 60) || "component";
+  }
+  function humanizeClass(cls) {
+    return cls.replace(/^jk-/, "").replace(/^demo-/, "")
+      .split(/--|-/).filter(Boolean)
+      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); })
+      .join(" ")
+      .replace(/^La /, "Animated login ")
+      .replace(/\b(Sidebar|Breadcrumb|Footer) V\b/, "$1")
+      .replace(/\bKpi\b/, "KPI")
+      .replace(/\bBg\b/, "Background");
+  }
+  var MONTH_YEAR = /^(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}$/i;
+  function headingText(el) {
+    var heads = el.querySelectorAll(".jk-card__title, h3, h4");
+    for (var i = 0; i < heads.length; i++) {
+      var h = heads[i];
+      if (/^demo-/.test(h.id || "")) continue;
+      var nestedCard = h.closest ? h.closest(".jk-card") : null;
+      if (nestedCard && nestedCard !== el) continue; /* inner card's title */
+      var clone = h.cloneNode(true);
+      clone.querySelectorAll(".jk-badge, .jk-pill, .jk-chip").forEach(function (b) { b.remove(); });
+      var t = clone.textContent.trim().replace(/\s+/g, " ");
+      if (t && !MONTH_YEAR.test(t)) return t;
+    }
+    return "";
+  }
+  function distinctiveClass(el) {
+    var classes = Array.prototype.slice.call(el.classList || []);
+    var pick = classes.filter(function (c) {
+      return /^(jk|demo)-/.test(c) &&
+        !/--(idle|success|error|loading|open|active)$/.test(c) &&
+        !/^(jk-card|jk-reading|demo-grid|jk-hover-lift|jk-reveal|jk-animated-bg__content)$/.test(c);
+    });
+    /* Prefer a --modifier class (jk-header--glass) over the base class. */
+    pick.sort(function (a, b) {
+      return (b.indexOf("--") > -1) - (a.indexOf("--") > -1) || b.length - a.length;
+    });
+    return pick[0] || "";
+  }
+  function nameFor(el, section, index) {
+    if (el.dataset && el.dataset.copyName) return el.dataset.copyName;
+    if (el.classList && el.classList.contains("demo-section")) {
+      var h2 = el.querySelector(":scope > h2");
+      if (h2) return h2.textContent.trim().replace(/\s+/g, " ");
+    }
+    if (el.id === "icon-grid") return "Icon grid";
+    var aria = el.getAttribute && el.getAttribute("aria-label");
+    var ariaClean = aria ? aria.trim().replace(/\s+demo$/i, "") : "";
+    if (ariaClean && !/^(welcome back|header)$/i.test(ariaClean)) return ariaClean;
+    var ownCls = distinctiveClass(el);
+    if (ownCls && /(theme-picker|footer-glass|animated-bg|aurora|marquee|table-wrap|data-grid|login-split|theme-bar|theme-dock)$/.test(ownCls))
+      return humanizeClass(ownCls);
+    var head = headingText(el);
+    if (head) return head;
+    var cls = distinctiveClass(el);
+    if (cls) return humanizeClass(cls);
+    var inner = el.querySelectorAll ? el.querySelectorAll("[class*='jk-']") : [];
+    for (var j = 0; j < Math.min(inner.length, 6); j++) {
+      var innerCls = distinctiveClass(inner[j]);
+      if (innerCls && /-(card|block|panel|grid|picker)$/.test(innerCls))
+        return humanizeClass(innerCls);
+    }
+    if (ariaClean) return ariaClean;
+    var secHead = section ? section.querySelector(":scope > h2") : null;
+    var base = secHead ? secHead.textContent.trim().replace(/\s+/g, " ") : "Component";
+    return base + " " + (index + 1);
+  }
+
+  /* ---------- clean clone for copying ---------- */
+  function cleanClone(el) {
+    var clone = el.cloneNode(true);
+    clone.querySelectorAll(".jk-copy-toolbar, script").forEach(function (n) { n.remove(); });
+    if (clone.removeAttribute) clone.removeAttribute("data-jk-copy-target");
+    clone.querySelectorAll("[data-jk-copy-target]").forEach(function (n) {
+      n.removeAttribute("data-jk-copy-target");
+    });
+    return clone;
+  }
+
+  /* ---------- which CSS files are relevant ---------- */
+  var CSS_ORDER = ["tokens.css", "themes.css", "components.css", "variants.css",
+    "aurora.css", "login-animations.css", "agent-flow.css"];
+  function cssFilesFor(el) {
+    var section = el.closest ? el.closest(".demo-section") : null;
+    var sid = section ? section.id : "";
+    var classes = [];
+    [el].concat(Array.prototype.slice.call(el.querySelectorAll("*"))).forEach(function (n) {
+      Array.prototype.forEach.call(n.classList || [], function (c) { classes.push(c); });
+    });
+    var has = function (re) { return classes.some(function (c) { return re.test(c); }); };
+    var files = ["tokens.css", "themes.css", "components.css"];
+    if (/^variants/.test(sid) || sid === "themes" ||
+        has(/^jk-(theme|login|header|navbar|bottom-nav|sidebar|footer|breadcrumb|stat|kpi|widget|quick|reveal|hover|animated|spark|list)/))
+      files.push("variants.css");
+    if (sid === "aurora-login" || has(/^jk-aurora/)) files.push("aurora.css");
+    if (sid === "login-animations" || has(/^jk-la(-|$)/)) files.push("login-animations.css");
+    if (sid === "agent-flow" || has(/^jk-af(-|$)/)) files.push("agent-flow.css");
+    return CSS_ORDER.filter(function (f) { return files.indexOf(f) > -1; });
+  }
+  function classSetFor(el) {
+    var set = {};
+    [el].concat(Array.prototype.slice.call(el.querySelectorAll("*"))).forEach(function (n) {
+      Array.prototype.forEach.call(n.classList || [], function (c) { set[c] = true; });
+    });
+    delete set["jk-copy-toolbar"];
+    delete set["jk-copy-toolbar__label"];
+    delete set["jk-copy-toolbar--section"];
+    return set;
+  }
+
+  /* ---------- HTML / React code ---------- */
+  function htmlCode(el, name) {
+    var files = cssFilesFor(el);
+    return "<!-- Jazz UI Kit (MIT) - " + name + "\n" +
+      "     Add the kit CSS once per page: " + files.join(", ") +
+      " (src/ in the jazz-ui-kit repo),\n" +
+      "     or use Copy CSS / Download CSS on this component for a ready file. -->\n" +
+      cleanClone(el).outerHTML + "\n";
+  }
+  var ATTR_MAP = {
+    "class": "className", "for": "htmlFor", "tabindex": "tabIndex",
+    "readonly": "readOnly", "maxlength": "maxLength", "minlength": "minLength",
+    "colspan": "colSpan", "rowspan": "rowSpan", "autocomplete": "autoComplete",
+    "autofocus": "autoFocus", "contenteditable": "contentEditable",
+    "spellcheck": "spellCheck", "crossorigin": "crossOrigin", "srcset": "srcSet",
+    "inputmode": "inputMode", "playsinline": "playsInline", "datetime": "dateTime",
+    "enctype": "encType", "novalidate": "noValidate", "hreflang": "hrefLang",
+    "allowfullscreen": "allowFullScreen", "frameborder": "frameBorder",
+    "stroke-width": "strokeWidth", "stroke-linecap": "strokeLinecap",
+    "stroke-linejoin": "strokeLinejoin", "stroke-dasharray": "strokeDasharray",
+    "stroke-dashoffset": "strokeDashoffset", "stroke-opacity": "strokeOpacity",
+    "fill-rule": "fillRule", "clip-rule": "clipRule", "clip-path": "clipPath",
+    "fill-opacity": "fillOpacity", "stop-color": "stopColor",
+    "stop-opacity": "stopOpacity", "text-anchor": "textAnchor",
+    "dominant-baseline": "dominantBaseline", "gradientunits": "gradientUnits",
+    "gradienttransform": "gradientTransform", "patternunits": "patternUnits",
+    "preserveaspectratio": "preserveAspectRatio", "viewbox": "viewBox",
+    "xlink:href": "xlinkHref"
+  };
+  var VOID_TAGS = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1,
+    input: 1, link: 1, meta: 1, param: 1, source: 1, track: 1, wbr: 1 };
+  var BOOL_ATTRS = { checked: 1, disabled: 1, hidden: 1, multiple: 1, open: 1,
+    readonly: 1, required: 1, selected: 1, autofocus: 1, autoplay: 1,
+    controls: 1, loop: 1, muted: 1, playsinline: 1, default: 1, novalidate: 1 };
+  function styleObject(cssText) {
+    var parts = [];
+    cssText.split(";").forEach(function (decl) {
+      var i = decl.indexOf(":");
+      if (i < 0) return;
+      var prop = decl.slice(0, i).trim();
+      var value = decl.slice(i + 1).trim();
+      if (!prop || !value) return;
+      var key = prop.indexOf("--") === 0 ? JSON.stringify(prop)
+        : prop.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); });
+      parts.push(key + ": " + JSON.stringify(value));
+    });
+    return parts.length ? "{{ " + parts.join(", ") + " }}" : null;
+  }
+  function jsxNode(node, depth) {
+    var pad = new Array(depth + 1).join("  ");
+    if (node.nodeType === 3) {
+      var text = node.textContent;
+      if (!text.trim()) return text.indexOf("\n") > -1 ? "" : " ";
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\{/g, "{'{'}" ).replace(/\}/g, "{'}'}");
+    }
+    if (node.nodeType !== 1) return "";
+    var tag = node.tagName.toLowerCase();
+    var attrs = [];
+    Array.prototype.forEach.call(node.attributes, function (attr) {
+      var name = attr.name, value = attr.value;
+      if (name === "xmlns" || /^on/i.test(name)) return;
+      if (name === "style") {
+        var obj = styleObject(value);
+        if (obj) attrs.push("style=" + obj);
+        return;
+      }
+      if (tag === "input" || tag === "textarea" || tag === "select" || tag === "option") {
+        if (name === "value") name = "defaultValue";
+        if (name === "checked") name = "defaultChecked";
+        if (name === "selected") name = "defaultSelected";
+      }
+      name = ATTR_MAP[name] || name;
+      if (BOOL_ATTRS[attr.name] && (value === "" || value === attr.name)) {
+        attrs.push(name);
+      } else {
+        attrs.push(name + '="' + value.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '"');
+      }
+    });
+    var open = "<" + tag + (attrs.length ? " " + attrs.join(" ") : "");
+    if (VOID_TAGS[tag]) return open + " />";
+    var kids = Array.prototype.map.call(node.childNodes, function (k) {
+      return jsxNode(k, depth + 1);
+    }).join("");
+    if (!kids.trim()) return open + "></" + tag + ">";
+    if (kids.indexOf("\n") === -1 && kids.length < 90)
+      return open + ">" + kids.trim() + "</" + tag + ">";
+    return open + ">\n" + pad + "  " + kids.trim() + "\n" + pad + "</" + tag + ">";
+  }
+  function reactCode(el, name) {
+    var files = cssFilesFor(el);
+    var imports = files.map(function (f) {
+      return 'import "jazz-ui-kit/' + f + '";';
+    }).join("\n");
+    return "// Jazz UI Kit (MIT) - " + name + " (JSX converted from the demo markup)\n" +
+      "// Add the kit CSS once in your app entry:\n" + imports + "\n" +
+      "// Paste the JSX inside your component's return ( ... ).\n" +
+      jsxNode(cleanClone(el), 0) + "\n";
+  }
+
+  /* ---------- CSS fetch + per-component extraction ---------- */
+  var cssCache = {};
+  function fetchCss(file) {
+    if (!cssCache[file]) {
+      cssCache[file] = fetch("../src/" + file).then(function (res) {
+        if (!res.ok) throw new Error(file + " HTTP " + res.status);
+        return res.text();
+      }).catch(function () {
+        /* Fallback (e.g. file://): serialize the already-loaded stylesheet. */
+        var sheets = Array.prototype.slice.call(document.styleSheets);
+        for (var i = 0; i < sheets.length; i++) {
+          var href = sheets[i].href || "";
+          if (href.slice(-("/src/" + file).length) === "/src/" + file) {
+            try {
+              return Array.prototype.map.call(sheets[i].cssRules, function (r) {
+                return r.cssText;
+              }).join("\n");
+            } catch (e) { /* cross-origin sheet: keep looking */ }
+          }
+        }
+        throw new Error("Could not load ../src/" + file);
+      });
+    }
+    return cssCache[file];
+  }
+  function splitTopLevel(s, sep) {
+    var out = [], depth = 0, cur = "", quote = null;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (quote) { cur += ch; if (ch === quote && s[i - 1] !== "\\") quote = null; continue; }
+      if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
+      if (ch === "(" || ch === "[") depth++;
+      if (ch === ")" || ch === "]") depth--;
+      if (ch === sep && depth === 0) { out.push(cur); cur = ""; continue; }
+      cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function selectorMatches(selector, classSet, requireClass) {
+    var classes = selector.match(/\.[A-Za-z0-9_-]+/g) || [];
+    if (!classes.length)
+      return !requireClass && !/#[A-Za-z0-9_-]+/.test(selector); /* element/:root rules */
+    return classes.some(function (c) { return classSet[c.slice(1)]; });
+  }
+  /* Keep rules whose selector uses a class in classSet; recurse into
+     @media/@supports/@layer/@container; keep @keyframes only when a kept
+     rule references the animation name. Returns {css, rules}. */
+  function extractCss(cssText, classSet, requireClass) {
+    var css = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
+    var animNames = {};
+    function scan(text, keepKeyframes) {
+      var out = [], rules = 0, i = 0;
+      while (i < text.length) {
+        while (i < text.length && /\s/.test(text[i])) i++;
+        if (i >= text.length) break;
+        var start = i, depth = 0, quote = null, prelude = null, kind = null;
+        while (i < text.length) {
+          var ch = text[i];
+          if (quote) { if (ch === quote && text[i - 1] !== "\\") quote = null; i++; continue; }
+          if (ch === '"' || ch === "'") { quote = ch; i++; continue; }
+          if (ch === "(" || ch === "[") depth++;
+          if (ch === ")" || ch === "]") depth--;
+          if (depth === 0 && ch === "{") { prelude = text.slice(start, i).trim(); kind = "block"; i++; break; }
+          if (depth === 0 && ch === ";") { prelude = text.slice(start, i).trim(); kind = "stmt"; i++; break; }
+          i++;
+        }
+        if (prelude === null) break;
+        if (kind === "stmt") {
+          if (/^@(charset|import)/i.test(prelude)) { out.push(prelude + ";"); rules++; }
+          continue;
+        }
+        var bodyStart = i, braceDepth = 1;
+        quote = null;
+        while (i < text.length && braceDepth > 0) {
+          var c2 = text[i];
+          if (quote) { if (c2 === quote && text[i - 1] !== "\\") quote = null; i++; continue; }
+          if (c2 === '"' || c2 === "'") { quote = c2; i++; continue; }
+          if (c2 === "{") braceDepth++;
+          if (c2 === "}") braceDepth--;
+          i++;
+        }
+        var body = text.slice(bodyStart, i - 1);
+        var at = prelude.match(/^@([a-z-]+)\s*(.*)$/i);
+        if (at && /^(media|supports|layer|container|scope)$/i.test(at[1])) {
+          var inner = scan(body, keepKeyframes);
+          if (inner.rules) {
+            out.push(prelude + " {\n" + inner.css + "\n}");
+            rules += inner.rules;
+          }
+        } else if (at && /keyframes$/i.test(at[1])) {
+          var kfName = (at[2] || "").trim().split(/\s+/)[0];
+          if (keepKeyframes && animNames[kfName]) {
+            out.push(prelude + " {" + body + "}");
+            rules++;
+          }
+        } else if (at) {
+          if (/^(font-face|page|property)$/i.test(at[1])) {
+            out.push(prelude + " {" + body + "}");
+            rules++;
+          }
+        } else {
+          var kept = splitTopLevel(prelude, ",").map(function (s) { return s.trim(); })
+            .filter(function (s) { return s && selectorMatches(s, classSet, requireClass); });
+          if (kept.length) {
+            out.push(kept.join(",\n") + " {" + body + "}");
+            rules++;
+            var anim = body.match(/animation(?:-name)?\s*:\s*([^;}]+)/g) || [];
+            anim.forEach(function (decl) {
+              decl.split(":").slice(1).join(":").split(/[\s,]+/).forEach(function (tok) {
+                if (/^[A-Za-z_-][A-Za-z0-9_-]*$/.test(tok)) animNames[tok] = true;
+              });
+            });
+          }
+        }
+      }
+      return { css: out.join("\n"), rules: rules };
+    }
+    var first = scan(css, false);
+    if (!first.rules) return first;
+    var withKeyframes = scan(css, true);
+    return withKeyframes.rules > first.rules ? withKeyframes : first;
+  }
+  function buildCss(el, name) {
+    var files = cssFilesFor(el);
+    var classSet = classSetFor(el);
+    var extractFiles = files.filter(function (f) {
+      return f !== "tokens.css" && f !== "themes.css";
+    });
+    return Promise.all(files.map(fetchCss)).then(function (texts) {
+      var byFile = {};
+      files.forEach(function (f, i) { byFile[f] = texts[i]; });
+      var matched = [], matchedRules = 0;
+      extractFiles.forEach(function (f) {
+        var r = extractCss(byFile[f], classSet);
+        if (r.rules) {
+          matched.push("/* --- matched rules from src/" + f + " (" + r.rules + ") --- */\n" + r.css);
+          matchedRules += r.rules;
+        }
+      });
+      /* demo-* helper rules live in this page's inline <style> blocks. */
+      var inlineCss = Array.prototype.map.call(
+        document.querySelectorAll("style"), function (s) { return s.textContent; }
+      ).join("\n");
+      /* Only demo-* classes, so the demo fallback duplicates of src
+         jk-* rules do not bloat the file. */
+      var demoClassSet = {};
+      Object.keys(classSet).forEach(function (c) {
+        if (c.indexOf("demo-") === 0) demoClassSet[c] = true;
+      });
+      var demoKept = Object.keys(demoClassSet).length
+        ? extractCss(inlineCss, demoClassSet, true).css.trim() : "";
+      var fallback = matchedRules === 0;
+      var header = "/* Jazz UI Kit (MIT) - " + name + " CSS\n" +
+        "   Includes FULL src/tokens.css + src/themes.css (variables + all 44 themes)\n" +
+        (fallback
+          ? "   + FULL " + extractFiles.map(function (f) { return "src/" + f; }).join(" + ") +
+            " (fallback: no per-component rules matched this block).\n"
+          : "   + " + matchedRules + " matched rule(s) extracted from " +
+            extractFiles.map(function (f) { return "src/" + f; }).join(", ") +
+            " (selectors using a class in this component).\n") +
+        "   Set data-theme=\"dark|day|system\" and data-jk-theme=\"<theme>\" on <html>. */\n";
+      var parts = [header,
+        "/* ===== src/tokens.css (full) ===== */\n" + byFile["tokens.css"].trim(),
+        "/* ===== src/themes.css (full) ===== */\n" + byFile["themes.css"].trim()];
+      if (fallback) {
+        extractFiles.forEach(function (f) {
+          parts.push("/* ===== src/" + f + " (full, fallback) ===== */\n" + byFile[f].trim());
+        });
+      } else {
+        parts.push(matched.join("\n\n"));
+        if (demoKept && /demo-/.test(demoKept))
+          parts.push("/* --- demo-page helper rules (demo-* classes) --- */\n" + demoKept);
+      }
+      return { css: parts.join("\n\n") + "\n", matchedRules: matchedRules, fallback: fallback };
+    });
+  }
+
+  /* ---------- clipboard with fallback ---------- */
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+        function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+  function copyAndToast(text, okMsg) {
+    return copyText(text).then(function (ok) {
+      toast(ok ? okMsg : "Copy failed — your browser blocked the clipboard. Try Download CSS instead.");
+      return ok;
+    });
+  }
+
+  /* ---------- toolbar ---------- */
+  function makeButton(label, title, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "jk-button jk-button--sm";
+    b.textContent = label;
+    b.title = title;
+    b.addEventListener("click", function () { onClick(b); });
+    return b;
+  }
+  function setBusy(btn, busy) {
+    if (busy) { btn.setAttribute("aria-busy", "true"); btn.disabled = true; }
+    else { btn.removeAttribute("aria-busy"); btn.disabled = false; }
+  }
+  function toolbarFor(el, name, isSection) {
+    var bar = document.createElement("div");
+    bar.className = "jk-copy-toolbar" + (isSection ? " jk-copy-toolbar--section" : "");
+    bar.setAttribute("data-jk-copy-toolbar", MARKER);
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Copy or download " + name);
+    var label = document.createElement("span");
+    label.className = "jk-copy-toolbar__label";
+    label.textContent = name;
+    bar.appendChild(label);
+    bar.appendChild(makeButton("Copy HTML",
+      "Copy the " + name + " HTML markup",
+      function () { copyAndToast(htmlCode(el, name), name + " HTML copied."); }));
+    bar.appendChild(makeButton("Copy React",
+      "Copy the " + name + " markup as React JSX with CSS imports",
+      function () { copyAndToast(reactCode(el, name), name + " React JSX copied."); }));
+    bar.appendChild(makeButton("Copy CSS",
+      "Copy CSS for " + name + ": full tokens + themes + matched component rules",
+      function (btn) {
+        setBusy(btn, true);
+        buildCss(el, name).then(function (r) {
+          return copyAndToast(r.css, r.fallback
+            ? name + " CSS copied (full bundle — no per-component rules matched)."
+            : name + " CSS copied (tokens + themes + " + r.matchedRules + " matched rules).");
+        }).catch(function (err) {
+          toast("CSS copy failed: " + err.message);
+        }).then(function () { setBusy(btn, false); });
+      }));
+    bar.appendChild(makeButton("Download CSS",
+      "Download a .css file for " + name + " (tokens + themes + matched rules)",
+      function (btn) {
+        setBusy(btn, true);
+        buildCss(el, name).then(function (r) {
+          var url = URL.createObjectURL(new Blob([r.css], { type: "text/css;charset=utf-8" }));
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "jazz-" + slugify(name) + ".css";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          toast(r.fallback
+            ? a.download + " downloaded (full bundle — no per-component rules matched)."
+            : a.download + " downloaded (tokens + themes + " + r.matchedRules + " matched rules).");
+        }).catch(function (err) {
+          toast("CSS download failed: " + err.message);
+        }).then(function () { setBusy(btn, false); });
+      }));
+    return bar;
+  }
+
+  /* ---------- generic injection: sections, grid cards, direct blocks ---------- */
+  var INTERACTIVE = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|LABEL|SUMMARY)$/;
+  var SKIP_DIRECT = ".demo-grid, .demo-icon-bar, .jk-copy-toolbar";
+  var count = 0;
+  document.querySelectorAll(".demo-section").forEach(function (section) {
+    var sectionName = nameFor(section, section, 0);
+    var intro = section.querySelector(":scope > p") || section.querySelector(":scope > h2");
+    var sectionBar = toolbarFor(section, sectionName, true);
+    if (intro) intro.insertAdjacentElement("afterend", sectionBar);
+    else section.insertBefore(sectionBar, section.firstChild);
+    count++;
+
+    /* Component cards/blocks inside grids: toolbar as card footer. */
+    section.querySelectorAll(".demo-grid > *").forEach(function (child, i) {
+      if (INTERACTIVE.test(child.tagName) || child.hidden) return;
+      if (child.querySelector(":scope > .jk-copy-toolbar")) return;
+      child.setAttribute("data-jk-copy-target", MARKER);
+      child.appendChild(toolbarFor(child, nameFor(child, section, i), false));
+      count++;
+    });
+
+    /* Direct component blocks (theme picker, data grid, headers, navbars,
+       breadcrumbs, footers, login split, aurora, icon grid, ...):
+       toolbar as the next row after the block. Snapshot first, because
+       inserting toolbars changes the live child list. */
+    Array.prototype.slice.call(section.children).forEach(function (child, i) {
+      if (/^(H2|P|SCRIPT)$/.test(child.tagName) || child.hidden) return;
+      if (child.matches(SKIP_DIRECT)) return;
+      if (INTERACTIVE.test(child.tagName)) return;
+      if (child.getAttribute("data-jk-copy-target")) return;
+      child.setAttribute("data-jk-copy-target", MARKER);
+      child.insertAdjacentElement("afterend",
+        toolbarFor(child, nameFor(child, section, i), false));
+      count++;
+    });
+  });
+  document.documentElement.setAttribute("data-jk-copy-toolbars", String(count));
 })();
 </script>
 </body>
